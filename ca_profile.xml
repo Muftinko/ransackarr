@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CommunityApplications>
+  <Profile>MJMProject makes Ransackarr, one app for movies and series in place of Prowlarr, Radarr and Sonarr. It is vibe coded: an AI writes the code, I decide what it should do and run it on my own Unraid server.</Profile>
+  <Icon>https://raw.githubusercontent.com/Muftinko/ransackarr/main/static/icon.png</Icon>
+  <WebPage>https://github.com/Muftinko/ransackarr</WebPage>
+</CommunityApplications>
