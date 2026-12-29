@@ -1,0 +1,38 @@
+/// Client name for other servers. It deliberately does not reveal the name of the app.
+pub(crate) const AGENT: &str = "Mozilla/5.0 (compatible)";
+
+pub mod auth;
+pub mod backup;
+pub mod decide;
+pub mod engine;
+pub mod events;
+pub mod files;
+pub mod health;
+pub mod ical;
+pub mod jellyfin;
+pub mod lang;
+pub mod legacy;
+pub mod library;
+pub mod lists;
+pub mod login;
+pub mod manage;
+pub mod matcher;
+pub mod names;
+pub mod parser;
+pub mod plex;
+pub mod profile;
+pub mod prowlarr;
+pub mod qbit;
+pub mod remove;
+pub mod settings;
+pub mod store;
+pub mod sync;
+pub mod tmdb;
+pub mod trakt;
+pub mod web;
+pub mod probe;
+pub mod trash;
+pub mod tvmaze;
+pub mod roots;
+pub mod torrent;
+pub mod tracker;

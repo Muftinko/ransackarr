@@ -1,0 +1,60 @@
+# A general Torznab source: Jackett, Prowlarr and others. Part of Ransackarr.
+id: torznab
+name: Torznab
+description: "Jackett, Prowlarr or another source with its own address"
+language: en-US
+type: semi-private
+encoding: UTF-8
+links:
+  - http://torznab.invalid/
+caps:
+  categorymappings:
+    - {id: 2000, cat: Movies, desc: "Movies"}
+    - {id: 2010, cat: Movies/Foreign, desc: "Movies foreign"}
+    - {id: 2020, cat: Movies/Other, desc: "Movies other"}
+    - {id: 2030, cat: Movies/SD, desc: "Movies SD"}
+    - {id: 2040, cat: Movies/HD, desc: "Movies HD"}
+    - {id: 2045, cat: Movies/UHD, desc: "Movies UHD"}
+    - {id: 2050, cat: Movies/BluRay, desc: "Movies Blu-ray"}
+    - {id: 2060, cat: Movies/3D, desc: "Movies 3D"}
+    - {id: 2070, cat: Movies/DVD, desc: "Movies DVD"}
+    - {id: 2080, cat: Movies/WEB-DL, desc: "Movies WEB-DL"}
+    - {id: 5000, cat: TV, desc: "TV"}
+    - {id: 5010, cat: TV/WEB-DL, desc: "TV WEB-DL"}
+    - {id: 5020, cat: TV/Foreign, desc: "TV foreign"}
+    - {id: 5030, cat: TV/SD, desc: "TV SD"}
+    - {id: 5040, cat: TV/HD, desc: "TV HD"}
+    - {id: 5045, cat: TV/UHD, desc: "TV UHD"}
+    - {id: 5050, cat: TV/Other, desc: "TV other"}
+    - {id: 5060, cat: TV/Sport, desc: "Sport"}
+    - {id: 5070, cat: TV/Anime, desc: "Anime"}
+    - {id: 5080, cat: TV/Documentary, desc: "Documentaries"}
+  modes:
+    search: [q]
+settings:
+  - {name: apikey, type: password, label: "API key"}
+search:
+  paths:
+    - path: api
+      response: {type: xml}
+  inputs:
+    t: search
+    apikey: "{{ .Config.apikey }}"
+    q: "{{ .Keywords }}"
+    cat: "{{ join .Categories \",\" }}"
+    extended: 1
+    limit: 100
+  rows:
+    selector: rss > channel > item
+  fields:
+    title: {selector: title}
+    details: {selector: comments, optional: true}
+    category: {selector: "[name=category]", attribute: value, optional: true}
+    download: {selector: enclosure, attribute: url, optional: true}
+    magnet: {selector: "[name=magneturl]", attribute: value, optional: true}
+    infohash: {selector: "[name=infohash]", attribute: value, optional: true}
+    size_enclosure: {selector: enclosure, attribute: length, optional: true}
+    size: {selector: size, optional: true, default: "{{ .Result.size_enclosure }}"}
+    date: {selector: pubDate, optional: true}
+    seeders: {selector: "[name=seeders]", attribute: value, optional: true, default: 0}
+    leechers: {selector: "[name=leechers]", attribute: value, optional: true, default: 0}

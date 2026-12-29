@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ransackarr</title>
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/touch.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ransackarr">
+<meta name="theme-color" id="tint" content="#000000">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<aside>
+  <button id="back" aria-label="Back" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4L7 12L15 20"/></svg></button>
+  <a class="logo" href="#overview"><img src="/icon.png" alt="" width="36" height="36"><span>Ransackarr</span></a>
+  <label class="hide" for="q">Search for a movie or series</label>
+  <input id="q" type="search" enterkeyhint="search" placeholder="Movie or series" autocomplete="off">
+  <nav id="nav" aria-label="Main menu"></nav>
+  <p class="note" id="mode"></p>
+</aside>
+<main id="main" tabindex="-1"></main>
+<dialog id="win" aria-labelledby="wintitle">
+  <header><div class="grow"><h2 id="wintitle"></h2><p class="sub" id="winsub"></p></div><button class="close" data-close aria-label="Close">✕</button></header>
+  <div id="winbody"></div>
+</dialog>
+<div id="bulk" role="toolbar" aria-label="Selected titles" hidden></div>
+<p id="toast" role="status"></p>
+<script src="/app.js"></script>
+</body>
+</html>

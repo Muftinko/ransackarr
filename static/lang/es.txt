@@ -1,0 +1,1509 @@
+# Spanish translation. The English source text on the left, the translation on the right, ⇒ between them.
+# [page]: texts from app.js and index.html. A line starting with ! replaces that exact piece of the source, other lines only a whole text.
+# A [page] translation must not contain a straight apostrophe or quote, it becomes part of the page source.
+# [server]: messages from the server, {} stands for a value; {2} takes the second value when the order differs.
+[page]
+!T('movie') ⇒ T('película')
+!('en-GB' ⇒ ('es-ES'
+!lang="en" ⇒ lang="es"
+!`Season ${s}` ⇒ `Temporada ${s}`
+!`, episode ${n}` ⇒ `, episodio ${n}`
+!'Season ' + s.number ⇒ 'Temporada ' + s.number
+!'Season ' + m.season ⇒ 'Temporada ' + m.season
+!n ? 'Season ' + n ⇒ n ? 'Temporada ' + n
+!/^(Name does not match|Another title)/ ⇒ /^(El nombre no coincide|Otro título)/
+!Episode ${e.number}< ⇒ Episodio ${e.number}<
+! of 10 ( ⇒  de 10 (
+!git.example.com/name/project ⇒ git.example.com/name/project
+!indexers/name/results ⇒ indexers/name/results
+!' the season' ⇒ ' la temporada'
+!t.movies && 'movies' ⇒ t.movies && 'películas'
+!`in ${Math.round(a / 60)} min` ⇒ `en ${Math.round(a / 60)} min`
+!`they are deleted for good after ${s.trash_days} days` ⇒ `se eliminan para siempre después de ${s.trash_days} días`
+!`${Math.round(a / 60)} min ago` ⇒ `hace ${Math.round(a / 60)} min`
+!T('semi-private') ⇒ T('semiprivado')
+!>settings< ⇒ >ajustes<
+!T('English') ⇒ T('inglés')
+!T('missing') ⇒ T('lo que falta')
+! active< ⇒  activadas<
+!T('private') ⇒ T('privado')
+!T('ended') ⇒ T('finalizada')
+! releases` ⇒  releases`
+!'cutoff  ⇒ 'límite 
+!T('public') ⇒ T('público')
+!T('off') ⇒ T('desactivada')
+!T('disabled') ⇒ T('desactivado')
+!T('on') ⇒ T('activada')
+!T('series') ⇒ T('serie')
+!'version ' ⇒ 'versión '
+!"far"> files< ⇒ "far"> archivos<
+!m.total} episodes< ⇒ m.total} episodios<
+!parts.length} movies< ⇒ parts.length} películas<
+!T('manual') ⇒ T('manual')
+!'total  ⇒ 'total 
+!'out  ⇒ 'sale el 
+!'next  ⇒ 'próxima 
+(new: ⇒ (nueva:
+(not certain) ⇒ (no es seguro)
++ Add ⇒ + Añadir
++ Add list ⇒ + Añadir lista
++ Add rule ⇒ + Añadir regla
++ Add tracker ⇒ + Añadir tracker
++ New profile ⇒ + Nuevo perfil
+, for an episode also ⇒ , en un episodio también
+, in 24 hours ⇒ , en 24 horas
+, narrow the name down. ⇒ , precisa el nombre.
+, section Library. Subtitles are renamed together with the video. ⇒ , sección Biblioteca. Los subtítulos cambian de nombre junto con el vídeo.
+, to look at: ⇒ , por revisar:
+, total ⇒ , en total
+, with a problem: ⇒ , con un problema:
+. A restored movie that already has another file becomes its extra version. A restored episode swaps places with the current one. ⇒ . Una película recuperada que ya tiene otro archivo pasa a ser una versión adicional. Un episodio recuperado intercambia su lugar con el actual.
+. Anything unknown about a file disappears together with its brackets. Files you already have are renamed on the title page through Rename preview. ⇒ . Lo que no se sabe de un archivo desaparece junto con sus paréntesis. Los archivos que ya tienes se renombran en la página del título con Vista previa del cambio de nombre.
+. Confirm it in Jellyfin, this page will notice by itself. ⇒ . Confírmalo en Jellyfin, la página lo detecta sola.
+. Do not add the Docker network or the address of your router, anyone could get in through them. ⇒ . No añadas la red de Docker ni la dirección del router, cualquiera podría entrar por ahí.
+. Refreshes the library after a file is saved. ⇒ . Actualiza la biblioteca después de guardar un archivo.
+. The episodes are no longer monitored. ⇒ . Los episodios dejan de seguirse.
+. The whole folder goes to the trash, ⇒ . La carpeta entera va a la papelera,
+. They move to the trash, ⇒ . Van a la papelera,
+. Version ⇒ . Versión
+A download is stalled, a move failed, a tracker is not working or a backup is bad. ⇒ Una descarga está parada, un traslado falló, un tracker no funciona o una copia de seguridad es defectuosa.
+A movie or episode is ready to watch. ⇒ Una película o un episodio está listo para ver.
+A new Ransackarr version is out. ⇒ Ha salido una nueva versión de Ransackarr.
+A passkey can only be added on a domain with HTTPS, not on an IP address. ⇒ Una passkey solo se puede añadir en un dominio con HTTPS, no en una dirección IP.
+About ⇒ Acerca de
+Access ⇒ Acceso
+Access from outside ⇒ Acceso desde fuera
+Access has ended, sign in again ⇒ El acceso ha caducado, inicia sesión de nuevo
+Account ⇒ Cuenta
+Account and access ⇒ Cuenta y acceso
+Add ⇒ Añadir
+Add a network ⇒ Añadir red
+Add a passkey ⇒ Añadir passkey
+Add all certain ( ⇒ Añadir todos los seguros (
+Add and search ⇒ Añadir y buscar
+Add as a version ⇒ Añadir como versión
+Add as another version ⇒ Añadir como otra versión
+Add list ⇒ Añadir lista
+Add missing ( ⇒ Añadir los que faltan (
+Add missing episodes ⇒ Añadir los episodios que faltan
+Add missing movies ⇒ Añadir las películas que faltan
+Add movie ⇒ Añadir película
+Add new ⇒ Añadir nuevo
+Add selected ⇒ Añadir seleccionados
+Add series ⇒ Añadir serie
+Add to phone ⇒ Añadir al teléfono
+Add to the library ⇒ Añadir a la biblioteca
+Add tracker ⇒ Añadir tracker
+Added ⇒ Añadido
+Added as another version ⇒ Añadido como otra versión
+Added titles will be monitored. If automation is on, they also start downloading. ⇒ Los títulos añadidos se seguirán. Si la automatización está activada, también empezarán a descargarse solos.
+Added to the library ⇒ Añadido a la biblioteca
+Adding ⇒ Añadiendo
+Adding was cancelled ⇒ Se canceló la operación
+Adding… ⇒ Añadiendo…
+Address ⇒ Dirección
+Address and token ⇒ Dirección y token
+Advanced settings ⇒ Ajustes avanzados
+aired episodes ⇒ episodios emitidos
+aired episodes: ⇒ episodios emitidos:
+All ⇒ Todos
+All ( ⇒ Todas (
+All episodes ⇒ Todos los episodios
+All files already follow the pattern. ⇒ Todos los archivos siguen ya el patrón.
+All folders with a video are already in the library. ⇒ Todas las carpetas con vídeo ya están en la biblioteca.
+All other devices and phone calendars will be signed out. ⇒ Se cerrará la sesión en los demás dispositivos y en los calendarios del teléfono.
+All versions ⇒ Todas las versiones
+Allow ⇒ Permitir
+Allow the password from outside ⇒ Permitir la contraseña desde fuera
+Allowed ⇒ Permitidas
+Allowed qualities, best on top ⇒ Calidades permitidas, la mejor arriba
+allowed, below the cutoff ⇒ permitida, por debajo del límite
+allowed, good enough ⇒ permitida, suficiente
+Allowing… ⇒ Permitiendo…
+Already in the library ⇒ Ya está en la biblioteca
+Already in the library, open ⇒ Ya está en la biblioteca, abrir
+Also looks for a higher resolution of titles you already have. ⇒ Busca una resolución mayor también para los títulos que ya tienes.
+Also search through Prowlarr ⇒ Buscar también con Prowlarr
+An image needs to be typed out ⇒ Hay que transcribir una imagen
+and more: ⇒ y otros:
+Another ⇒ Otros
+Another version ⇒ Otra versión
+Another version added ⇒ Otra versión añadida
+Another version moved to the trash ⇒ Otra versión movida a la papelera
+Any ⇒ Cualquiera
+API key ⇒ Clave API
+Appearance ⇒ Apariencia
+Appearance and language ⇒ Aspecto e idioma
+Asking the torrent client… ⇒ Preguntando al cliente torrent…
+Assign files ⇒ Asignar archivos
+Assign to a title ⇒ Asignar a un título
+Assigned, it will be saved after the download ⇒ Asignado, se guardará después de la descarga
+Audio ⇒ Audio
+Audio language ⇒ Idioma del audio
+Aurora ⇒ Aurora boreal
+Automatic ⇒ Automático
+automatic ⇒ automática
+Automatic backups to keep ⇒ Copias automáticas que conservar
+Automation ⇒ Automatización
+Automation downloads monitored movies when it is on. You can search for them yourself on the movie page. ⇒ La automatización descarga las películas en seguimiento cuando está activada. Tú puedes buscarlas en la página de la película.
+Automation, version selection, torrent client ⇒ Automatización, elección de versión, cliente torrent
+Automation: ⇒ Automatización:
+Available from ⇒ Disponible desde
+Available versions ⇒ Versiones disponibles
+available: ⇒ disponible:
+Back ⇒ Atrás
+Back to overview ⇒ Volver al resumen
+Back to the list ⇒ Volver a la lista
+Back up every … days (0 = never) ⇒ Hacer copia cada … días (0 = nunca)
+Back up now ⇒ Hacer copia ahora
+Backing up and restoring the database ⇒ Copia y restauración de la base de datos
+Backup deleted ⇒ Copia de seguridad eliminada
+Backup done ⇒ Copia de seguridad lista
+Backups ⇒ Copias de seguridad
+before a restore ⇒ antes de una restauración
+before an update ⇒ antes de una actualización
+being saved to the library ⇒ guardándose en la biblioteca
+bit ⇒ bits
+Block ⇒ Bloquear
+Blocked ⇒ Bloqueados
+By name ⇒ Por nombre
+Calendar ⇒ Calendario
+Calendar on your phone ⇒ Calendario en el teléfono
+Cancel ⇒ Cancelar
+Cancel this one and look for another? ⇒ ¿Cancelar esta y buscar otra?
+Cancelled ⇒ Cancelado
+Cancelling… ⇒ Cancelando…
+Cast ⇒ Reparto
+Categories, none selected means all ⇒ Categorías, sin selección todas
+Category ⇒ Categoría
+Change episode ⇒ Cambiar episodio
+Change it only when the client saves somewhere other than /downloads. ⇒ Cámbiala solo si el cliente guarda en una carpeta distinta de /downloads.
+Change the name or password ⇒ Cambiar nombre o contraseña
+Change the name pattern in ⇒ Cambia el patrón del nombre en
+Changed in the container settings: RANSACKARR_TRUSTED_PROXIES and RANSACKARR_HOSTS. ⇒ Se cambia en la configuración del contenedor: RANSACKARR_TRUSTED_PROXIES y RANSACKARR_HOSTS.
+Check ⇒ Comprobar
+Check again ⇒ Comprobar de nuevo
+Check latest ⇒ Revisar recientes
+Check that the title is right ⇒ Comprueba que el título sea el correcto
+Checking status… ⇒ Comprobando el estado…
+Checking… ⇒ Comprobando…
+Checks the latest releases every 15 minutes (RSS Sync) and downloads what you are missing. ⇒ Cada 15 minutos revisa los releases más recientes (RSS Sync) y descarga lo que te falta.
+Close ⇒ Cerrar
+Close the window and try again. ⇒ Cierra la ventana e inténtalo de nuevo.
+Code (Quick Connect) ⇒ Código (Quick Connect)
+Code: ⇒ Código:
+Codec ⇒ Códec
+Collection ⇒ Colección
+Collections ⇒ Colecciones
+Collections are still loading, try again in a few minutes. ⇒ Las colecciones aún se están cargando, inténtalo en unos minutos.
+Colours, language, app on your phone ⇒ Colores, idioma, aplicación en el teléfono
+Coming out ⇒ Se estrena
+Coming up ⇒ Próximos estrenos
+Complete, continuing ⇒ Completa, continúa
+Complete, ended ⇒ Completa, finalizada
+Connect ⇒ Conectar
+Connect through the proxy from settings ⇒ Conectar a través del proxy de los ajustes
+connected ⇒ conectado
+Connected by address only ⇒ Conectado solo por dirección
+Connected server ⇒ Servidor conectado
+Connected with a token ⇒ Conectado con un token
+Connected, including the Watchlist ⇒ Conectado, también con la Watchlist
+Connected. Refreshes the library after a file is saved. ⇒ Conectado. Actualiza la biblioteca al guardar un archivo.
+Container log code ⇒ Código del registro del contenedor
+continuing ⇒ continúa
+Could not add: ⇒ No se pudo añadir:
+Could not load ⇒ No se pudo cargar
+Create account ⇒ Crear cuenta
+Create an account to sign in with. Networks that should not need a password can be added later in Settings. ⇒ Crea una cuenta para iniciar sesión. Las redes que no deban pedir contraseña se añaden después en Ajustes.
+Create the API key in qBittorrent in the web interface settings. Enter it again after changing the address. ⇒ Crea la clave API en qBittorrent, en los ajustes de la interfaz web. Vuelve a introducirla después de cambiar la dirección.
+Create the key in Jellyfin under Dashboard, API Keys. ⇒ Crea la clave en Jellyfin en Dashboard, API Keys.
+Created by ⇒ Creadores
+Crew ⇒ Equipo
+Current password ⇒ Contraseña actual
+Custom address (Torznab) ⇒ Dirección propia (Torznab)
+Custom selection ⇒ Selección propia
+Cutoff, no upgrades beyond it ⇒ Límite, a partir de ahí ya no se mejora
+Czech ⇒ checo
+Dark ⇒ Oscuro
+Date unknown ⇒ Fecha desconocida
+Delete ⇒ Eliminar
+Delete files ⇒ Eliminar archivos
+Delete for good ⇒ Eliminar para siempre
+Delete several ⇒ Eliminar varios
+Delete the account ⇒ Eliminar la cuenta
+Deleted ⇒ Eliminado
+deleted on ⇒ se eliminará el
+Deletes the torrent and its downloaded files. ⇒ Elimina el torrent y sus archivos descargados.
+Deleting… ⇒ Eliminando…
+Developer ⇒ Desarrollador
+Did the window not open? ⇒ ¿No se abrió la ventana?
+Director ⇒ Dirección
+Disconnect ⇒ Desconectar
+Disconnected ⇒ Desconectado
+Disk check ⇒ Revisión del disco
+Disks ⇒ Discos
+Do not add again from lists ⇒ No volver a añadir desde las listas
+Do not monitor ⇒ No seguir
+Done ⇒ Hecho
+Done. ⇒ Hecho.
+Done. Releases picked: ⇒ Hecho. Releases elegidos:
+down ⇒ abajo
+Download ⇒ Descargar
+Download failed ⇒ La descarga falló
+Download new releases ⇒ Descargar los nuevos releases
+Download now ⇒ Descargar ya
+Download started ⇒ Inicio de la descarga
+Downloaded, monitored ⇒ Descargado, en seguimiento
+Downloaded, unmonitored ⇒ Descargado, sin seguimiento
+Downloading ⇒ Descargando
+Downloading: ⇒ Descargando:
+Downloads ⇒ Descargas
+Downloads folder as the client names it ⇒ Carpeta de descargas, como la llama el cliente
+Downloads per 24 hours ⇒ Descargas en 24 horas
+Downloads: ⇒ Descargas:
+Dry run ⇒ Prueba sin descargar
+e.g. 4 or 4, 5 ⇒ p. ej. 4 o 4, 5
+e.g. HEVC, Remux ⇒ p. ej. HEVC, Remux
+e.g. Jackett ⇒ p. ej. Jackett
+e.g. REMUX ⇒ p. ej. REMUX
+Edit ⇒ Editar
+Edit list ⇒ Editar lista
+Edit profile ⇒ Editar perfil
+Edit several ⇒ Editar varios
+Edit tracker ⇒ Editar tracker
+Empty automatically after days (0 = never) ⇒ Vaciar automáticamente tras días (0 = nunca)
+Empty trash ⇒ Vaciar papelera
+Enter the address of the web interface, usually on port 8112. The Label plugin must be enabled in Deluge. ⇒ Introduce la dirección de la interfaz web, normalmente en el puerto 8112. En Deluge debe estar activado el complemento Label.
+Enter this code on the Trakt website: ⇒ Introduce este código en la web de Trakt:
+Episode ⇒ Episodio
+Episodes ⇒ Episodios
+episodes: ⇒ episodios:
+Errors ⇒ Errores
+Errors only ⇒ Solo errores
+Events ⇒ Eventos
+every ⇒ cada
+Every backup is copied there too, ideally on another disk. Ransackarr must see the folder, in Unraid add it through Edit, Add another Path. The copy also contains tracker sign-ins. ⇒ Cada copia de seguridad se copia también ahí, mejor en otro disco. Ransackarr debe ver la carpeta, en Unraid la añades con Edit, Add another Path. La copia también contiene los accesos a los trackers.
+every hour ⇒ cada hora
+Everything ⇒ Todo
+Everything is fine ⇒ Todo está bien
+Everything is running ⇒ Todo funciona
+Excluded titles ⇒ Títulos excluidos
+Failed: ⇒ Falló:
+File ⇒ Archivo
+File assigned ⇒ Archivo asignado
+File assigned manually ⇒ Archivo asignado manualmente
+File deleted ⇒ Archivo eliminado
+File found on disk ⇒ Archivo encontrado en el disco
+File name pattern ⇒ Patrón del nombre de archivo
+File no longer on disk ⇒ El archivo ya no está en el disco
+File restored from the trash ⇒ Archivo recuperado de la papelera
+Files added ⇒ Archivos añadidos
+Files no longer on disk ⇒ Archivos que ya no están en el disco
+Files of the selected titles are renamed by the pattern from settings. Files with a problem stay as they are. Each title has its own preview. ⇒ Los archivos de los títulos seleccionados cambian de nombre según el patrón de los ajustes. Los archivos con un problema se quedan como están. Cada título tiene su propia vista previa.
+Files only ⇒ Solo los archivos
+Files renamed ⇒ Nombres de archivos cambiados
+Files renamed: ⇒ Archivos con nombre cambiado:
+Files without an episode will not be saved ⇒ Los archivos sin episodio no se guardarán
+Files: ⇒ Archivos:
+files: ⇒ archivos:
+Fill in both season and episode ⇒ Rellena la temporada y el episodio
+Fill in the address and API key first. ⇒ Primero rellena la dirección y la clave API.
+Fill in the address and sign-in in settings. ⇒ Rellena la dirección y el inicio de sesión en los ajustes.
+Filter by status ⇒ Filtrar por estado
+Find the key in Prowlarr under Settings, General, API Key. Enter it again after changing the address. ⇒ La clave está en Prowlarr en Settings, General, API Key. Vuelve a introducirla después de cambiar la dirección.
+first ⇒ primeros
+First enter the Client ID below ⇒ Primero introduce abajo el Client ID
+First set the domain in the RANSACKARR_HOSTS variable and a proxy with HTTPS. ⇒ Primero configura el dominio en la variable RANSACKARR_HOSTS y un proxy con HTTPS.
+First sign in under Plex above ⇒ Primero inicia sesión arriba, en la sección Plex
+FlareSolverr address ⇒ Dirección de FlareSolverr
+Folder ⇒ Carpeta
+Folder added ⇒ Carpeta añadida
+Folder for a second copy ⇒ Carpeta para una segunda copia
+Forbidden words ⇒ Palabras prohibidas
+Found so far: ⇒ Encontrados hasta ahora:
+found: ⇒ encontrados:
+Free space ⇒ Espacio libre
+French ⇒ francés
+from scoring ⇒ de la puntuación
+from settings ⇒ según los ajustes
+from the container settings ⇒ de la configuración del contenedor
+Future episodes only ⇒ Solo episodios futuros
+German ⇒ alemán
+Goal reached, you can stop ⇒ Objetivo cumplido, puedes terminar
+Goal: ⇒ Objetivo:
+Going through folders… ⇒ Recorriendo las carpetas…
+Grab ⇒ Descarga
+Grabs ⇒ Descargas
+Group ⇒ Grupo
+has not run yet ⇒ aún no se ha ejecutado
+History ⇒ Historial
+hours ⇒ horas
+How many titles to take from the top ⇒ Cuántos títulos tomar desde el principio
+Hungarian ⇒ húngaro
+If the torrent is deleted after saving, unassigned files are deleted with it. ⇒ Si el torrent se elimina después de guardar, también se eliminan los archivos sin asignar.
+Image with text to type out ⇒ Imagen con texto para transcribir
+Import ⇒ Importar
+Import lists ⇒ Listas de importación
+Import lists will skip this title. You can change it in settings. ⇒ Las listas de importación omitirán este título. Puedes cambiarlo en los ajustes.
+Import lists, Prowlarr, proxy ⇒ Listas de importación, Prowlarr, proxy
+in cinemas ⇒ en cines
+In the library ⇒ En la biblioteca
+in the library ⇒ en la biblioteca
+in trash: ⇒ en la papelera:
+Incomplete ( ⇒ Incompletas (
+Indexers ⇒ Indexadores
+Interactive search ⇒ Búsqueda interactiva
+Internet ⇒ Internet
+It can be turned off once you add a passkey. ⇒ Se puede desactivar cuando añadas una passkey.
+It contains sign-ins, so it cannot be downloaded from the browser. Find it on the server in ⇒ Contiene los accesos, así que no se puede descargar desde el navegador. La encontrarás en el servidor en
+It is downloading right now. The download will be cancelled and deleted. ⇒ Se está descargando ahora mismo. La descarga se cancelará y se eliminará.
+It will be saved within a minute ⇒ Se guardará en un minuto
+It will retry within a minute ⇒ Se reintentará en un minuto
+It will seed after the download ⇒ Se compartirá después de la descarga
+It works, found ⇒ Funciona, encontró
+Italian ⇒ italiano
+Items: ⇒ Elementos:
+Jackett or another ready source ⇒ Jackett u otra fuente preparada
+Jellyfin is connected ⇒ Jellyfin está conectado
+Just add ⇒ Solo añadir
+just now ⇒ hace un momento
+Keep free on the disk in GB (0 = no limit) ⇒ Dejar libres en el disco, en GB (0 = sin límite)
+Language ⇒ Idioma
+language not stated ⇒ idioma no indicado
+Languages ⇒ Idiomas
+Largest ⇒ Más grandes
+Largest episode in GB ⇒ Episodio más grande en GB
+Largest movie in GB ⇒ Película más grande en GB
+Last 30 days ⇒ Últimos 30 días
+last run ⇒ última vez
+Last sync ⇒ Última sincronización
+Latest ⇒ Más recientes
+Latest releases ⇒ Releases más recientes
+Latest releases (RSS) ⇒ Releases más recientes (RSS)
+Latest season only ⇒ Solo la última temporada
+Length ⇒ Duración
+less than 0.1 GB ⇒ menos de 0,1 GB
+Libraries ⇒ Bibliotecas
+Library ⇒ Biblioteca
+Library import ⇒ Importar biblioteca
+Library refresh, watched and ratings ⇒ Actualización de la biblioteca, vistos y valoraciones
+Light ⇒ Claro
+List ⇒ Lista
+list address ⇒ dirección de la lista
+List removed, the added titles stayed ⇒ Lista quitada, los títulos añadidos se han quedado
+List saved ⇒ Lista guardada
+Loading the tracker list… ⇒ Cargando la lista de trackers…
+Loading… ⇒ Cargando…
+Location ⇒ Ubicación
+Log ⇒ Registro
+Look at the trial run first. ⇒ Mira primero el simulacro.
+Looking at folders… ⇒ Mirando las carpetas…
+Looks at the version tags in a GitHub or Gitea repository once a day. Nothing is updated by itself. A token is needed only for a private repository, read access is enough. ⇒ Una vez al día mira las etiquetas de versión en un repositorio de GitHub o Gitea. Nada se actualiza solo. El token solo hace falta para un repositorio privado, basta con permiso de lectura.
+loose file, it will get its own folder ⇒ archivo suelto, tendrá su propia carpeta
+Main file ⇒ Archivo principal
+Main menu ⇒ Menú principal
+Make it the main file ⇒ Marcar como principal
+Manage files ⇒ Gestionar archivos
+Manual ⇒ Manual
+Manual search ⇒ Búsqueda manual
+match. The first one is the best. ⇒ sirven. La primera es la mejor.
+Matches ⇒ Sirve
+minimum points ⇒ puntos mínimos
+Minimum points from scoring ⇒ Puntos mínimos de la puntuación
+Minimum seeders ⇒ Mínimo de seeders
+minutes ⇒ minutos
+Missing ⇒ Falta
+Missing, monitored ⇒ Falta, en seguimiento
+Missing, searched for ⇒ Falta, se está buscando
+Missing, unmonitored ⇒ Falta, sin seguimiento
+Monitor ⇒ Seguir
+Monitor the season ⇒ Seguir la temporada
+Monitor, automation may download it ⇒ Seguir, la automatización puede descargarlo
+Monitored episodes missing ⇒ Faltan episodios en seguimiento
+Monitored movies and episodes, a month back and a year ahead. ⇒ Películas y episodios en seguimiento, desde hace un mes hasta dentro de un año.
+Monitored seasons ⇒ Temporadas en seguimiento
+monitored: ⇒ en seguimiento:
+Monitoring ⇒ Seguimiento
+More ⇒ Más
+Move ⇒ Mover
+Move the title to another folder ⇒ Mover el título a otra carpeta
+Move to folder ⇒ Mover a la carpeta
+Movie ⇒ Película
+Movie added ⇒ Película añadida
+Movie collections you already have something from. Missing movies are faded. ⇒ Sagas de películas de las que ya tienes algo. Las películas que faltan se ven atenuadas.
+Movie or series ⇒ Película o serie
+Movie or series name ⇒ Nombre de la película o serie
+Movies ⇒ Películas
+Movies added: ⇒ Películas añadidas:
+Movies and episodes, both ways. ⇒ Películas y episodios, en ambos sentidos.
+Movies and series that are on the disk but Ransackarr does not know yet. ⇒ Películas y series que ya están en el disco, pero que Ransackarr aún no conoce.
+Movies in the library ⇒ Películas en la biblioteca
+Movies only ⇒ Solo películas
+Movies: ⇒ Películas:
+movies: ⇒ películas:
+My Plex Watchlist ⇒ Mi Watchlist de Plex
+Name ⇒ Nombre
+Name and year match ⇒ Coinciden el nombre y el año
+Name matches ⇒ El nombre coincide
+Needed for syncing and for Trakt import lists. Create one for free on trakt.tv under Settings, Your API Apps. ⇒ Hace falta para la sincronización y para las listas de importación de Trakt. Lo creas gratis en trakt.tv en Settings, Your API Apps.
+Needed to change the account, networks or passkeys and to turn on outside access. ⇒ Necesaria para cambiar la cuenta, las redes o las passkeys y para activar el acceso externo.
+Networks without a password ⇒ Redes sin contraseña
+New ⇒ Nueva
+New episodes and dates ⇒ Nuevos episodios y fechas
+New files are named by the pattern. Off keeps the original name. ⇒ Los archivos nuevos se nombran según el patrón. Desactivado conserva el nombre original.
+New on disk ⇒ Nuevo en el disco
+New profile ⇒ Nuevo perfil
+new releases ⇒ nuevos releases
+New titles from them are added automatically twice a day. What you already have or excluded is skipped. ⇒ Los títulos nuevos de las listas se añaden solos dos veces al día. Lo que ya tienes o has excluido se omite.
+New tracker ⇒ Nuevo tracker
+New version ⇒ Nueva versión
+New version available: ⇒ Nueva versión disponible:
+New version check ⇒ Comprobación de nueva versión
+Newest release ⇒ Estrenos más recientes
+No ⇒ No
+No change ⇒ Sin cambios
+No collection is missing anything. ⇒ A ninguna colección le falta nada.
+no goal ⇒ sin objetivo
+no HDR ⇒ sin HDR
+no limit ⇒ sin límite
+No match ⇒ Sin coincidencias
+No more titles found. ⇒ No se encontraron más títulos.
+No movie matches the selection. ⇒ Ninguna película coincide con la selección.
+No problems. ⇒ Sin problemas.
+No progress for more than a day. ⇒ Sin avances desde hace más de un día.
+No records yet. ⇒ Aún no hay registros.
+No series matches the selection. ⇒ Ninguna serie coincide con la selección.
+No sign-in is needed from these networks. Anywhere else a password or passkey is required. ⇒ Desde estas redes no hace falta iniciar sesión. Desde las demás se pide contraseña o passkey.
+No subfolders. ⇒ No hay subcarpetas.
+No suitable version found right now ⇒ Ahora mismo no hay ninguna versión adecuada
+No suitable version found, try Interactive search ⇒ No se encontró una versión adecuada, prueba la Búsqueda interactiva
+No trusted proxy ⇒ Ningún proxy de confianza
+none from scoring ⇒ ninguno de la puntuación
+None yet. Pick one from the same list Prowlarr uses. ⇒ Aún no hay ninguno. Elige uno de la lista que también usa Prowlarr.
+None, the password is required everywhere. Add a network whose devices you all trust, such as your home network or VPN. ⇒ Ninguna, la contraseña se pide en todas partes. Añade una red en cuyos dispositivos confíes, por ejemplo la de casa o la VPN.
+None. ⇒ Ninguno.
+Not assigned ⇒ Sin asignar
+Not connected ⇒ No conectado
+Not found in the torrent client ⇒ No encontrado en el cliente torrent
+Not fully downloaded yet ⇒ Aún no se ha descargado del todo
+Not in the library yet. ⇒ Aún no está en la biblioteca.
+not in your library ⇒ no está en tu biblioteca
+not mapped: ⇒ sin asignar:
+not measured yet ⇒ aún sin medir
+Not released ⇒ Sin estrenar
+not released ⇒ sin estrenar
+not set ⇒ falta
+not used yet ⇒ aún sin usar
+Not working: ⇒ No funciona:
+Nothing ⇒ Nada
+Nothing found ⇒ No se encontró nada
+Nothing found in the library. ⇒ No se encontró nada en la biblioteca.
+Nothing found. ⇒ No se encontró nada.
+Nothing is downloading. ⇒ No se está descargando nada.
+Nothing is scheduled. ⇒ No hay nada programado.
+Nothing monitored is missing. ⇒ No falta nada de lo que sigues.
+Nothing needs to change. ⇒ No hace falta cambiar nada.
+Nothing new on the list ⇒ Nada nuevo en la lista
+Nothing new. ⇒ Nada nuevo.
+Nothing yet, the log started with this version. ⇒ Aún no hay nada, el registro empezó con esta versión.
+Notifications ⇒ Notificaciones
+Now ⇒ Ahora
+of ⇒ de
+Off ⇒ Desactivado
+Off: from outside only a passkey works, which is safer. ⇒ Desactivado: desde fuera solo sirve una passkey, es más seguro.
+Off: the file moves to the library and the torrent is deleted with its downloaded files. ⇒ Desactivado: el archivo pasa a la biblioteca y el torrent se elimina junto con los archivos descargados.
+On ⇒ Activado
+On an iPhone open this page and tap Subscribe. Elsewhere add the address to your calendar as a URL subscription. The phone refreshes it on your home Wi-Fi or VPN. ⇒ En el iPhone abre esta página y toca Suscribirse. En otros sitios añade la dirección al calendario como suscripción por URL. El teléfono lo actualiza en casa con la Wi-Fi o por VPN.
+on average ⇒ de media
+On your phone ⇒ En el teléfono
+once a day ⇒ una vez al día
+Only the title from Ransackarr ⇒ Solo el título de Ransackarr
+Only the titles from Ransackarr ⇒ Solo los títulos de Ransackarr
+Open ⇒ Abrir
+Open settings ⇒ Abrir ajustes
+Open sign-in ⇒ Abrir inicio de sesión
+Open Trakt ⇒ Abrir Trakt
+Opening Plex… ⇒ Abriendo Plex…
+optional ⇒ opcional
+Optional. If you already use Prowlarr, Ransackarr can search through its indexers too. Identical results are shown once. ⇒ Opcional. Si ya usas Prowlarr, Ransackarr también puede buscar con sus indexadores. Los resultados iguales aparecen una sola vez.
+Optional. Only trackers with the proxy turned on in their advanced settings use it. FlareSolverr is a separate container for trackers behind Cloudflare. ⇒ Opcional. Solo usan el proxy los trackers que lo tienen activado en los ajustes avanzados. FlareSolverr es un contenedor aparte para trackers detrás de Cloudflare.
+Optional. Refreshes the library after a file is saved, just like Plex. ⇒ Opcional. Actualiza la biblioteca después de guardar un archivo, igual que Plex.
+or ⇒ o
+Or seed for hours ⇒ O compartir durante horas
+Other titles ⇒ Otros títulos
+Other torrents in the category ⇒ Otros torrents en la categoría
+Other versions ⇒ Otras versiones
+Other versions of the season ⇒ Otras versiones de la temporada
+Overview ⇒ Resumen
+Parse ⇒ Analizar
+Password ⇒ Contraseña
+Password again ⇒ Repite la contraseña
+Password, at least 10 characters ⇒ Contraseña, al menos 10 caracteres
+Password, passkey, networks without a password ⇒ Contraseña, passkey, redes sin contraseña
+Pick a server: ⇒ Elige un servidor:
+Pick a title from the library. After the download the files are saved to it and the torrent keeps seeding. ⇒ Elige un título de la biblioteca. Tras la descarga, los archivos se guardarán en él y el torrent seguirá compartiéndose.
+Pick another folder ⇒ Elegir otra carpeta
+Pick at least one file ⇒ Elige al menos un archivo
+Pick at least one movie ⇒ Elige al menos una película
+Pick the right title and add it. It is added unmonitored, so nothing downloads for it by itself. ⇒ Elige el título correcto y añádelo. No se seguirá, así que no se descargará nada solo.
+Pick the video that is the movie ⇒ Elige el vídeo que es la película
+Pick what to change ⇒ Elige qué cambiar
+Plex account ⇒ Cuenta de Plex
+Plex and Trakt ⇒ Plex y Trakt
+Plex, Jellyfin and Trakt ⇒ Plex, Jellyfin y Trakt
+Points ⇒ Puntos
+Points are added to a version the rule matches. The gap between 1080p and 4K is about 200 points, negative points push a version down. ⇒ Los puntos se suman a la versión que cumple la regla. La diferencia entre 1080p y 4K es de unos 200 puntos, los puntos negativos bajan la versión.
+Polish ⇒ polaco
+Prefer a magnet over the torrent file ⇒ Preferir el magnet al archivo torrent
+Preferred words ⇒ Palabras preferidas
+preparing ⇒ preparando
+Priority, 1 is the highest ⇒ Prioridad, 1 es la más alta
+Private ⇒ Privados
+Problems ⇒ Problemas
+Profile removed ⇒ Perfil quitado
+Profile saved ⇒ Perfil guardado
+Profiles ⇒ Perfiles
+Program ⇒ Programa
+Prowlarr is searched too. Change it in ⇒ También se busca con Prowlarr. Puedes cambiarlo en
+Proxy address ⇒ Dirección del proxy
+Proxy and Cloudflare ⇒ Proxy y Cloudflare
+Proxy and domain ⇒ Proxy y dominio
+Public ⇒ Públicos
+Put back ⇒ Recuperar
+Quality ⇒ Calidad
+Quality profiles ⇒ Perfiles de calidad
+Ransackarr has been updated ⇒ Ransackarr se ha actualizado
+Ransackarr sees only folders mapped to its container. If yours is missing, add it in Unraid: Ransackarr, Edit, Add another Path. ⇒ Ransackarr solo ve las carpetas conectadas a su contenedor. Si falta la tuya, añádela en Unraid: Ransackarr, Edit, Add another Path.
+Ransackarr shows a code that you confirm in Jellyfin in your profile under Quick Connect. The account must be an administrator. ⇒ Ransackarr muestra un código que confirmas en Jellyfin en tu perfil, en Quick Connect. La cuenta debe ser administradora.
+Ratings ⇒ Valoraciones
+ratio ⇒ proporción
+Really delete everything? ⇒ ¿Seguro que quieres eliminarlo todo?
+Really delete? ⇒ ¿Seguro que quieres eliminar?
+Really remove? ⇒ ¿Seguro que quieres quitar?
+Really replace? ⇒ ¿Seguro que quieres sustituir?
+Really restore? ⇒ ¿Seguro que quieres restaurar?
+Really trash it? ⇒ ¿Seguro que a la papelera?
+Recent ⇒ Recientes
+Recent activity ⇒ Actividad reciente
+Recently added ⇒ Añadido recientemente
+Recently added movie ⇒ Película añadida recientemente
+Recently added series ⇒ Serie añadida recientemente
+Records are kept for 14 days. ⇒ Los registros se guardan 14 días.
+Refresh and scan ⇒ Actualizar y analizar
+Refresh now ⇒ Actualizar ahora
+Refreshed, nothing new ⇒ Actualizado, nada nuevo
+Refreshes the library after a file is saved. You can connect it in three ways. ⇒ Actualiza la biblioteca al guardar un archivo. Puedes conectarlo de tres maneras.
+Refreshing… ⇒ Actualizando…
+Release blocked ⇒ Bloqueado
+Release name ⇒ Nombre del release
+Releases downloading: ⇒ Releases descargándose:
+remaining ⇒ quedan
+Remove ⇒ Quitar
+Remove folder ⇒ Quitar carpeta
+Remove from the list ⇒ Quitar de la lista
+Remove proxy ⇒ Quitar proxy
+Remove rule ⇒ Quitar regla
+Removed ⇒ Quitado
+Rename ⇒ Cambiar nombre
+Rename downloaded files ⇒ Cambiar el nombre de los archivos descargados
+Rename files ⇒ Cambiar el nombre de los archivos
+Rename preview ⇒ Vista previa del cambio de nombre
+Rename selected ⇒ Cambiar nombre a los seleccionados
+Renaming… ⇒ Cambiando nombres…
+Replace ⇒ Sustituir
+Replace existing ones too ⇒ Sustituir también los existentes
+Replaced ⇒ Sustituido
+Repository address ⇒ Dirección del repositorio
+Response time ⇒ Tiempo de respuesta
+Restore ⇒ Restaurar
+Restored ⇒ Recuperado
+Revoke ⇒ Cerrar sesión
+Run now ⇒ Iniciar ahora
+Running now ⇒ En ejecución
+Russian ⇒ ruso
+Save ⇒ Guardar
+Save downloads to the library ⇒ Guardar las descargas en la biblioteca
+Save to the library ⇒ Guardar en la biblioteca
+Saved ⇒ Guardado
+saved ⇒ guardado
+Saved backups ⇒ Copias guardadas
+Saved, fill in only to change it ⇒ Guardado, rellénalo solo para cambiarlo
+Saves finished files to the movie or series. A replaced file goes to the trash. ⇒ Guarda los archivos terminados en la película o serie. El archivo sustituido va a la papelera.
+Saving, file names, import, trash ⇒ Guardado, nombres de archivo, importación, papelera
+Saving… ⇒ Guardando…
+Scheduled tasks ⇒ Tareas programadas
+Search ⇒ Buscar
+Search for a movie or series ⇒ Buscar una película o serie
+Search for another title ⇒ Buscar otro título
+Search for missing titles automatically ⇒ Buscar automáticamente los títulos que faltan
+Search for the movie ⇒ Buscar la película
+Search missing ⇒ Buscar lo que falta
+Search on ⇒ Buscar en
+Searches ⇒ Búsquedas
+Searches per 24 hours ⇒ Búsquedas en 24 horas
+Searches the trackers every 6 hours for older titles you are missing. ⇒ Cada 6 horas busca en los trackers los títulos más antiguos que te faltan.
+Searching ⇒ Búsqueda
+Searching the tracker… ⇒ Buscando en el tracker…
+Searching… ⇒ Buscando…
+Season ⇒ Temporada
+Seed after download ⇒ Compartir después de la descarga
+Seed to ratio ⇒ Compartir hasta la proporción
+seeders ⇒ seeders
+Seeding ⇒ Compartiendo
+Select ⇒ Seleccionar
+Select seasons ⇒ Seleccionar temporadas
+Selected episodes ⇒ Episodios seleccionados
+Selected titles ⇒ Títulos seleccionados
+Selected: ⇒ Seleccionados:
+Semi-private ⇒ Semiprivados
+Sent to download ⇒ Enviado a descargar
+separated by commas ⇒ separadas por comas
+Series ⇒ Series
+Series in the library ⇒ Series en la biblioteca
+Series only ⇒ Solo series
+Series: ⇒ Series:
+Services ⇒ Servicios
+Settings ⇒ Ajustes
+several ⇒ varios
+Shift ⇒ Mover
+Show by status ⇒ Mostrar por estado
+Show movie ⇒ Mostrar la película
+Show series ⇒ Mostrar la serie
+shown ⇒ mostrados
+Sign in ⇒ Iniciar sesión
+Sign in in the Plex window, then come back here. ⇒ Inicia sesión en la ventana de Plex y luego vuelve aquí.
+Sign in with a passkey ⇒ Iniciar sesión con passkey
+Sign in with Face ID, Touch ID or a PIN instead of a password. ⇒ Inicias sesión con Face ID, Touch ID o PIN en vez de contraseña.
+Sign in with Plex ⇒ Iniciar sesión con Plex
+Sign out ⇒ Cerrar sesión
+Sign-in ⇒ Inicio de sesión
+Sign-in from outside is not set up. ⇒ El acceso desde fuera no está configurado.
+Signed-in devices ⇒ Dispositivos con sesión iniciada
+Signing in will also work from the internet. After turning this on, check over mobile data that it is really required. ⇒ El inicio de sesión funcionará también desde internet. Tras activarlo, comprueba con datos móviles que de verdad se pide.
+Signing in… ⇒ Iniciando sesión…
+Similar ⇒ Similares
+Size ⇒ Tamaño
+Slovak ⇒ eslovaco
+Someone added them directly in the torrent client. Once assigned to a title, they are saved to the library. ⇒ Alguien los añadió directamente en el cliente torrent. Al asignarlos a un título, se guardan en la biblioteca.
+Sort ⇒ Ordenar
+Source ⇒ Fuente
+Sources and lists ⇒ Fuentes y listas
+Space is running out or the disk is not available. ⇒ Queda poco espacio o el disco no está disponible.
+Spanish ⇒ español
+Specials ⇒ Especiales
+Status ⇒ Estado
+Stop and delete ⇒ Terminar y eliminar
+Stop monitoring ⇒ Dejar de seguir
+Stop monitoring the season ⇒ Dejar de seguir la temporada
+Stop seeding too ⇒ Terminar también de compartir
+Stop the slideshow ⇒ Detener la presentación
+Subscribe to everything ⇒ Suscribirse a todo
+Subtitles ⇒ Subtítulos
+Subtitles in the file ⇒ Subtítulos en el archivo
+Sync every hour ⇒ Sincronizar cada hora
+Sync now ⇒ Sincronizar ahora
+Test ⇒ Probar
+Test and save ⇒ Probar y guardar
+Testing… ⇒ Probando…
+Text from the image ⇒ Texto de la imagen
+The address contains your key, do not send it to anyone. You get a new one after changing the password. ⇒ La dirección contiene tu clave, no se la envíes a nadie. Recibes una nueva al cambiar la contraseña.
+The backup is fine and can be restored ⇒ La copia de seguridad está bien y se puede restaurar
+The browser blocked the window. ⇒ El navegador bloqueó la ventana.
+The change could not be saved. ⇒ No se pudo guardar el cambio.
+The database is restored ⇒ La base de datos se ha restaurado
+The default, also used by automation. Off: once saved, the torrent and its downloaded files are deleted. ⇒ Opción predeterminada, también vale para la automatización. Desactivado: tras guardar, el torrent se elimina junto con los archivos descargados.
+The delay applies to automation only. 0 means download at once. A version that reaches the profile cutoff is always downloaded at once. ⇒ El retraso solo vale para la automatización. 0 significa descargar al momento. Una versión que alcanza el límite del perfil siempre se descarga al momento.
+The episodes you have now will move to the trash. ⇒ Los episodios que tienes ahora irán a la papelera.
+The file is in the trash and is no longer monitored ⇒ El archivo está en la papelera y ya no se sigue
+The file you have now will move to the trash. ⇒ El archivo que tienes ahora irá a la papelera.
+The files are in the trash ⇒ Los archivos están en la papelera
+The files stay on the disk. ⇒ Los archivos se quedan en el disco.
+The folder is removed, the files stayed on the disk ⇒ La carpeta se ha quitado, los archivos siguen en el disco
+The library is empty. Add a title, or load what you already have on disk in Movies and Series with Check. ⇒ La biblioteca está vacía. Añade un título o, en Películas y Series, usa Comprobar para cargar lo que ya tienes en el disco.
+The library, history and settings go back to the state in the backup. The current state is backed up first. ⇒ La biblioteca, el historial y los ajustes vuelven al estado de la copia. Antes se guarda una copia del estado actual.
+The move is running, see Events for the result ⇒ El traslado está en marcha, verás el resultado en Eventos
+The movie is not in the library yet. ⇒ La película aún no está en la biblioteca.
+The name could not be parsed. ⇒ No se pudo analizar el nombre.
+The name of the version being downloaded. ⇒ El nombre de la versión que se está descargando.
+The passkey is added ⇒ La passkey se ha añadido
+The password is not stored. The account must be an administrator in Jellyfin. ⇒ La contraseña no se guarda. La cuenta debe ser administradora en Jellyfin.
+The passwords do not match ⇒ Las contraseñas no coinciden
+The Replace button downloads the new version and then moves yours to the trash. ⇒ El botón Sustituir descarga la nueva versión y después mueve la tuya a la papelera.
+The server did not answer correctly. ⇒ El servidor no respondió correctamente.
+The server is idle, waiting for the next task. ⇒ El servidor está inactivo, a la espera de la próxima tarea.
+The sign-in was cancelled ⇒ El inicio de sesión se canceló
+The text did not match, try a new image. ⇒ El texto no coincide, prueba con otra imagen.
+The title is removed from the library. It has no video there, anything left in its folder goes to the trash. ⇒ El título se quita de la biblioteca. No tiene vídeo en ella, lo que quede de su carpeta irá a la papelera.
+The title stays in the library but is no longer monitored. ⇒ El título se queda en la biblioteca, pero deja de seguirse.
+The titles stay but are no longer monitored. The files go to the trash. ⇒ Los títulos se quedan, pero dejan de seguirse. Los archivos van a la papelera.
+The TMDB token is missing, adding does not work. ⇒ Falta el token de TMDB, no se pueden añadir títulos.
+The torrent client is not connected yet ⇒ El cliente torrent aún no está conectado
+The torrent client reports an error. Check the free disk space. ⇒ El cliente torrent informa de un error. Comprueba el espacio libre en disco.
+The torrent is deleted once saved to the library ⇒ Al guardarse en la biblioteca, el torrent se elimina
+The tracker found nothing. ⇒ El tracker no encontró nada.
+The tracker has not been used yet. ⇒ El tracker aún no se ha usado.
+The tracker works, found ⇒ El tracker funciona, encontró
+The trash is empty. Replaced and removed files go here. ⇒ La papelera está vacía. Aquí van los archivos sustituidos y eliminados.
+The version is in the trash ⇒ La versión está en la papelera
+The Watchlist can be turned on after you sign in with Plex. ⇒ La Watchlist se puede activar solo después de iniciar sesión con Plex.
+The Watchlist needs you to sign in once more ⇒ Para la Watchlist tienes que iniciar sesión otra vez
+The whole database including settings and tracker sign-ins. Video files are not in it. ⇒ Toda la base de datos con los ajustes y los accesos a los trackers. Los archivos de vídeo no están incluidos.
+There is no file here. ⇒ Aquí no hay ningún archivo.
+There is no such title in the library, add it first. ⇒ Ese título no está en la biblioteca, añádelo primero.
+There is no such tracker on the list. ⇒ Ese tracker no está en la lista.
+There is no video in the folder. ⇒ No hay ningún vídeo en la carpeta.
+There is no video in the torrent. ⇒ No hay ningún vídeo en el torrent.
+These files are already in the library. Stopping deletes the torrent and its downloaded files, the library stays. ⇒ Estos archivos ya están en la biblioteca. Al terminar se eliminan el torrent y los archivos descargados, la biblioteca se queda.
+They are refreshed once a day, just like the disk check. ⇒ Se actualizan solos una vez al día, igual que la revisión del disco.
+This can be turned on after Plex and Trakt are connected. ⇒ Se puede activar solo después de conectar Plex y Trakt.
+This can be turned on after Plex is connected. ⇒ Se puede activar solo después de conectar Plex.
+This can be turned on after Trakt is connected. ⇒ Se puede activar solo después de conectar Trakt.
+This collection is not loaded yet, try again in a few minutes. ⇒ Esta colección aún no se ha cargado, inténtalo en unos minutos.
+this device ⇒ este dispositivo
+This device already has a passkey ⇒ Este dispositivo ya tiene una passkey
+This page will notice when you allow access. ⇒ La página lo detectará sola cuando permitas el acceso.
+This product uses the TMDB API but is not endorsed or certified by TMDB. Missing episode data is supplied by ⇒ Este producto usa la API de TMDB, pero no está avalado ni certificado por TMDB. Los datos de episodios que faltan los aporta
+This series is already in the library, the episodes will move to it ⇒ Esta serie ya está en la biblioteca, los episodios pasarán a ella
+This version is blocked, no other suitable one was found ⇒ Esta versión está bloqueada, no se encontró otra adecuada
+Tier ⇒ Nivel
+Title ⇒ Nombre
+Title and files ⇒ Título y archivos
+Title data ⇒ Datos de los títulos
+Title deleted ⇒ Título eliminado
+Title deleted, the files are in the trash ⇒ Título eliminado, los archivos están en la papelera
+Title name ⇒ Nombre del título
+Titles added: ⇒ Títulos añadidos:
+Titles and files ⇒ Títulos y archivos
+Titles stay where they are. New ones keep going to the main folder. ⇒ Los títulos se quedan donde están. Los nuevos seguirán yendo a la carpeta principal.
+TMDB is connected. ⇒ TMDB está conectado.
+TMDB list ⇒ Lista de TMDB
+TMDB rating ⇒ Valoración de TMDB
+TMDB, popular ⇒ TMDB, populares
+TMDB, top rated ⇒ TMDB, mejor valoradas
+TMDB, trending now ⇒ TMDB, tendencias ahora
+To choose from: ⇒ Para elegir:
+To the top ⇒ Al principio
+To trash ⇒ A la papelera
+Token ⇒ Token
+Torrent client ⇒ Cliente torrent
+Torrent deleted outside Ransackarr ⇒ Torrent eliminado fuera de Ransackarr
+Torrent deleted with its downloaded files ⇒ Torrent eliminado junto con los archivos descargados
+Tracker name ⇒ Nombre del tracker
+Tracker removed ⇒ Tracker quitado
+Trackers ⇒ Trackers
+Trakt Client ID ⇒ Client ID de Trakt
+Trakt is connected ⇒ Trakt está conectado
+Trakt list ⇒ Lista de Trakt
+Trash ⇒ Papelera
+trashed ⇒ movido el
+Trial run ⇒ Simulacro
+Trial run, nothing was changed ⇒ Simulacro, no se ha cambiado nada
+Try a name ⇒ Probar un nombre
+Try again ⇒ Reintentar
+Try another name ⇒ Prueba con otro nombre
+Try another version ⇒ Probar otra versión
+Turn on the web interface in uTorrent under Advanced, Web UI. ⇒ Activa la interfaz web de uTorrent en Advanced, Web UI.
+turned off ⇒ desactivado
+TV series ⇒ Serie
+Type ⇒ Tipo
+Type the text from the image ⇒ Escribe el texto de la imagen
+Ukrainian ⇒ ucraniano
+Unidentified videos ⇒ Vídeos sin identificar
+unknown ⇒ desconocido
+Unknown device ⇒ Dispositivo desconocido
+Unmonitored episodes missing ⇒ Faltan episodios sin seguimiento
+unmonitored: ⇒ sin seguimiento:
+up ⇒ arriba
+Up one level ⇒ Subir un nivel
+Upgrade quality ⇒ Mejorar la calidad
+uploaded ⇒ subido
+Use for movies ⇒ Usar para películas
+Use for series ⇒ Usar para series
+Username and password ⇒ Usuario y contraseña
+Uses the address and key entered below. ⇒ Se usan la dirección y la clave indicadas abajo.
+Value ⇒ Valor
+Verify ⇒ Verificar
+Verifying… ⇒ Verificando…
+Version ⇒ Versión
+Version choice ⇒ Elección de versión
+version older than 0.8 ⇒ versión anterior a la 0.8
+Version scoring ⇒ Puntuación de versiones
+Version, news, title data ⇒ Versión, novedades, datos de los títulos
+Versions to download ⇒ Versiones para descargar
+Video ⇒ Vídeo
+videos: ⇒ vídeos:
+votes) ⇒ votos)
+Wait for a better version (hours since release) ⇒ Esperar una versión mejor (horas desde el estreno)
+Wait for an answer (seconds) ⇒ Esperar la respuesta (segundos)
+Waiting cancelled ⇒ Espera cancelada
+Waiting for a better version ⇒ Esperando una versión mejor
+Waiting for the torrent client ⇒ Esperando al cliente torrent
+Warnings and errors ⇒ Avisos y errores
+Watched ⇒ Visto
+watched: ⇒ visto:
+Webhook address ⇒ Dirección del webhook
+Welcome ⇒ Te damos la bienvenida
+What is new ⇒ Novedades
+What is new since version ⇒ Novedades desde la versión
+What is scored ⇒ Qué se puntúa
+What is sent to Discord ⇒ Qué se envía a Discord
+What to monitor ⇒ Qué seguir
+What to search for ⇒ Qué buscar
+What to send ⇒ Qué enviar
+What you add or remove on one side also changes on the other. ⇒ Lo que añadas o quites en un lado cambiará también en el otro.
+What you watched, how you rated it and what is on your Watchlist will be the same in both places. Watched items and ratings are never removed. ⇒ Lo que has visto, cómo lo has valorado y lo que tienes en la Watchlist será igual en los dos sitios. Lo visto y las valoraciones nunca se eliminan.
+When moving to another disk, the original stays in the trash. ⇒ Al mover a otro disco, el original se queda en la papelera.
+When they differ, the newer change wins. On the first run Plex takes priority. ⇒ Si difieren, vale el cambio más reciente. La primera vez tiene prioridad Plex.
+When to use the tracker ⇒ Cuándo usar el tracker
+Which qualities may be downloaded and in what order. No upgrades once the cutoff is reached. ⇒ Qué calidades se pueden descargar y en qué orden. Al alcanzar el límite ya no se mejora.
+Whole folders go to the trash. ⇒ Las carpetas enteras van a la papelera.
+Will be downloaded ⇒ Se descargará
+With less free space than this, automation stops downloading and the Status page shows an error. You can still download anything yourself. ⇒ Con menos espacio libre, la automatización deja de descargar y la página Estado muestra un error. Tú puedes seguir descargando lo que quieras.
+within a minute ⇒ en un minuto
+Word in the name ⇒ Palabra en el nombre
+Working ⇒ Trabajando
+Working, it may take a minute… ⇒ Trabajando, puede tardar un minuto…
+Working, this can take a few minutes… ⇒ Trabajando, puede tardar unos minutos…
+Working… ⇒ Trabajando…
+Year ⇒ Año
+Yes ⇒ Sí
+You already have this movie: ⇒ Ya tienes esta película:
+You are signed in from outside. The account can only be changed from the home network. ⇒ Has iniciado sesión desde fuera. La cuenta solo se puede cambiar desde la red de casa.
+You can add Ransackarr to your home screen, it then opens like an app. On iPhone, tap Share in Safari and choose Add to Home Screen. The phone must be on home Wi-Fi or connected through VPN. ⇒ Puedes añadir Ransackarr a la pantalla de inicio y se abrirá como una aplicación. En el iPhone, en Safari, toca Compartir y elige Añadir a pantalla de inicio. El teléfono debe estar en casa con la Wi-Fi o conectado por VPN.
+You can also run both tasks yourself. “Check latest” (RSS Sync in Radarr) looks at the newest releases on the trackers and picks what you are missing. “Search missing” searches for each missing title separately. ⇒ También puedes iniciar ambas tareas tú mismo. “Revisar recientes” (RSS Sync en Radarr) mira los últimos releases de los trackers y elige lo que te falta. “Buscar lo que falta” busca cada título que falta por separado.
+You can connect without a token when the address of Ransackarr is listed in Plex under Settings, Network, List of IP addresses and networks that are allowed without auth. ⇒ Sin token puedes conectarte si la dirección de Ransackarr está en Plex en Settings, Network, List of IP addresses and networks that are allowed without auth.
+You can use: ⇒ Puedes usar:
+you delete them there yourself ⇒ los eliminas allí tú mismo
+You have no account yet, so only networks without a password can get in. ⇒ Aún no tienes cuenta, así que solo se puede entrar desde redes sin contraseña.
+You have now ⇒ Ahora tienes
+You sign in directly on the Plex page, Ransackarr never sees your password. The Watchlist works only this way. ⇒ Inicias sesión directamente en la página de Plex, Ransackarr no ve tu contraseña. Solo así funciona también la Watchlist.
+Your address is now ⇒ Tu dirección ahora es
+‹ All collections ⇒ ‹ Todas las colecciones
+‹ Back to results ⇒ ‹ Volver a los resultados
+disk ⇒ disco
+not allowed ⇒ no permitido
+!>Step ${at + 1} of ${ids.length}< ⇒ >Paso ${at + 1} de ${ids.length}<
+Ransackarr finds, downloads and sorts your movies and series. A few steps and it is ready. Anything you skip can be set later in Settings. ⇒ Ransackarr busca, descarga y ordena tus películas y series. Son solo unos pasos. Lo que omitas se puede configurar después en Ajustes.
+Names, posters and descriptions come from TMDB. Titles cannot be added without it. ⇒ Los nombres, carteles y descripciones vienen de TMDB. Sin él no se pueden añadir títulos.
+Ransackarr sends downloads to it. Both must see the same downloads folder. ⇒ Ransackarr le envía las descargas. Ambos deben ver la misma carpeta de descargas.
+Where your movies and series are and what happens to finished downloads. ⇒ Dónde están tus películas y series y qué pasa con las descargas terminadas.
+These are the folders inside the container. You choose what they lead to in the container settings. ⇒ Estas son las carpetas dentro del contenedor. Su destino se elige en los ajustes del contenedor.
+Folders ⇒ Carpetas
+Finished downloads ⇒ Descargas terminadas
+This is where Ransackarr searches. Add the ones you have an account on, or a public one. ⇒ Aquí busca Ransackarr. Añade aquellos en los que tienes cuenta o uno público.
+All set ⇒ Todo listo
+These are optional, you can come back to them at any time. ⇒ Esto es opcional, puedes volver cuando quieras.
+API Read Access Token ⇒ API Read Access Token
+The token is free. Create an account on themoviedb.org, open Settings, API and copy the long API Read Access Token. ⇒ El token es gratuito. Crea una cuenta en themoviedb.org, abre Settings, API y copia el API Read Access Token largo.
+Open TMDB ⇒ Abrir TMDB
+Open Ransackarr ⇒ Abrir Ransackarr
+Continue ⇒ Continuar
+Skip the introduction ⇒ Omitir la introducción
+Show the introduction ⇒ Mostrar la introducción
+Require audio: ⇒ Exigir audio:
+Require preferred audio ⇒ Exigir el idioma de audio preferido
+Name in any language ⇒ Nombre en cualquier idioma
+Type the name of a movie or series. ⇒ Escribe el nombre de una película o serie.
+In my audio languages ⇒ En mis idiomas de audio
+Audio languages ⇒ Idiomas de audio
+Versions in these languages are preferred, the first one the most. For every title you can also require one of them. A version without a stated language counts as English. ⇒ Se prefieren las versiones en estos idiomas, sobre todo el primero. En cada título también puedes exigir uno de ellos. Una versión sin idioma indicado se considera inglesa.
+First choice ⇒ Primera opción
+Second choice ⇒ Segunda opción
+Third choice ⇒ Tercera opción
+Quality and languages ⇒ Calidad e idiomas
+Audio languages, profiles, version scoring ⇒ Idiomas de audio, perfiles, puntuación de versiones
+[server]
+Audio language not stated ⇒ Idioma de audio no indicado
+Not in your audio languages ⇒ No está en tus idiomas de audio
+Choose at least one known audio language ⇒ Elige al menos un idioma de audio conocido
+3D version ⇒ Versión 3D
+{}p instead of {}p ⇒ {}p en lugar de {}p
+{} is not in the profile {} ⇒ {} no está en el perfil {}
+{} is in {}{} ⇒ {} está en {}{}
+TMDB is connected ⇒ TMDB está conectado
+This is the short API key, copy the API Read Access Token below it ⇒ Esta es la clave API corta, copia el API Read Access Token que está debajo
+The TMDB token is not valid ⇒ El token de TMDB no es válido
+TMDB does not answer, try again in a moment ⇒ TMDB no responde, inténtalo de nuevo en un momento
+with a password ⇒ con contraseña
+with a passkey ⇒ con passkey
+A backup can run every 0 to 30 days and 1 to 100 can be kept ⇒ La copia puede hacerse cada 0 a 30 días y se pueden conservar de 1 a 100
+A bracket is missing in the name pattern ⇒ Falta un paréntesis en el patrón del nombre
+A downloaded file is being saved right now, try again in a moment ⇒ Se está guardando un archivo descargado, inténtalo en un momento
+A new version of Ransackarr is out: {} ⇒ Ha salido una nueva versión de Ransackarr: {}
+A passkey only works on a domain with HTTPS, not on an IP address ⇒ Una passkey solo funciona en un dominio con HTTPS, no en una dirección IP
+A season can only be deleted with its files ⇒ Una temporada solo se puede eliminar junto con sus archivos
+A sync is already running ⇒ Ya hay una sincronización en marcha
+A system folder cannot be used ⇒ No se puede usar una carpeta del sistema
+A whole disk cannot be used as a library ⇒ No se puede usar un disco entero como biblioteca
+Action ⇒ Acción
+Action & Adventure ⇒ Acción y aventura
+Add a passkey first ⇒ Primero añade una passkey
+Added: {} ⇒ Añadido: {}
+Adventure ⇒ Aventura
+Allow the password sign-in first, otherwise you could not get in from outside ⇒ Permite primero el acceso con contraseña, si no, no podrías entrar desde fuera
+Animation ⇒ Animación
+Animation direction ⇒ Animación
+Another file already has this name ⇒ Otro archivo ya tiene ese nombre
+Another season ⇒ Otra temporada
+Another title from the library ⇒ Otro título de la biblioteca
+Answers ⇒ Responde
+Art Direction ⇒ Dirección de arte
+Assign at least one file ⇒ Asigna al menos un archivo
+Automatic backup is off and there is no backup ⇒ La copia automática está desactivada y no hay ninguna copia
+Automatic backup is off, the last one was {} days ago ⇒ La copia automática está desactivada, la última es de hace {} días
+Backing up the database ⇒ Haciendo copia de la base de datos
+Backup ⇒ Copia de seguridad
+Backup created: {} ⇒ Copia de seguridad creada: {}
+Changes are sent as JSON ⇒ Los cambios se envían como JSON
+Characters ⇒ Personajes
+Checking the disk ⇒ Revisando el disco
+Checking the latest releases ⇒ Revisando los releases más recientes
+Cinema recording ⇒ Grabación de cine
+Cinematography ⇒ Fotografía
+Cloudflare may protect this tracker. If the test fails, enter a FlareSolverr address in settings. ⇒ Puede que Cloudflare proteja este tracker. Si la prueba falla, introduce en los ajustes una dirección de FlareSolverr.
+Comedy ⇒ Comedia
+Comparing Plex and Trakt ⇒ Comparando Plex y Trakt
+Composer ⇒ Música
+Connected, libraries: {} ⇒ Conectado, bibliotecas: {}
+Copy the cookie from your browser: sign in to the tracker, open the developer tools, the Network tab, reload the page and copy the whole Cookie header from the first request. ⇒ Copia la cookie del navegador: inicia sesión en el tracker, abre las herramientas de desarrollo, la pestaña Red, recarga la página y copia de la primera petición toda la cabecera Cookie.
+Costume Design ⇒ Vestuario
+Create an account first ⇒ Primero crea una cuenta
+Creator ⇒ Creación
+Crime ⇒ Crimen
+Data refresh ⇒ Actualización de datos
+Database backup ⇒ Copia de la base de datos
+Delay ⇒ Retraso
+Deleted in Ransackarr ⇒ Eliminado en Ransackarr
+Deluge has no server connected ⇒ Deluge no tiene ningún servidor conectado
+Deluge reports: {} ⇒ Deluge informa: {}
+Device {} signed in from {} (password) ⇒ Dispositivo {} conectado desde {} (contraseña)
+Device {} signed in from {} ({}) ⇒ Dispositivo {} conectado desde {} ({})
+different numbering, season {} is not filled in ⇒ numeración distinta, no se completa la temporada {}
+Discord returned status {} ⇒ Discord devolvió el estado {}
+Documentaries ⇒ Documentales
+Documentary ⇒ Documental
+Does not contain the wanted episode ⇒ No contiene el episodio buscado
+download folder ⇒ carpeta de descargas
+Downloaded files ⇒ Archivos descargados
+Downloading {}: {} ⇒ Descargando {}: {}
+Downloads ⇒ Descargas
+Drama ⇒ Drama
+dubbing by category ⇒ doblaje según la categoría
+Editing ⇒ Montaje
+Emptying the trash ⇒ Vaciado de la papelera
+Enable the Label plugin in Deluge, without it the torrents cannot be told apart ⇒ Activa el complemento Label en Deluge, sin él no se pueden distinguir los torrents
+Enter the list as name/list or its trakt.tv address ⇒ Introduce la lista como nombre/lista o su dirección en trakt.tv
+Enter the number or address of a TMDB list ⇒ Introduce el número o la dirección de una lista de TMDB
+Enter the source address ⇒ Introduce la dirección de la fuente
+Enter your current password too ⇒ Introduce también la contraseña actual
+Executive Producer ⇒ Producción ejecutiva
+Family ⇒ Familia
+Fantasy ⇒ Fantasía
+File {} is not fully downloaded ⇒ El archivo {} no se ha descargado del todo
+files ⇒ archivos
+Files renamed: {} ⇒ Archivos con nombre cambiado: {}
+FlareSolverr did not open the tracker ⇒ FlareSolverr no abrió el tracker
+FlareSolverr does not answer ⇒ FlareSolverr no responde
+FlareSolverr returned an invalid answer ⇒ FlareSolverr devolvió una respuesta no válida
+Folder {} already has such a file ⇒ En la carpeta {} ya hay un archivo así
+Folder {} cannot be read ⇒ No se puede leer la carpeta {}
+Folder {} could not be moved to the trash ⇒ No se pudo mover la carpeta {} a la papelera
+Forbidden word “{}” ⇒ Palabra prohibida “{}”
+Higher resolution, you have {} ⇒ Resolución mayor, tienes {}
+History ⇒ Historia
+Horror ⇒ Terror
+In sync ⇒ Sincronizado
+In the library: {} ⇒ En la biblioteca: {}
+Internal server error ⇒ Error interno del servidor
+Invalid address in the tracker definition ⇒ Dirección no válida en la definición del tracker
+Invalid answer from the browser ⇒ Respuesta del navegador no válida
+Invalid backup name ⇒ Nombre de la copia no válido
+Invalid choice ⇒ Opción no válida
+invalid database path ⇒ ruta de la base de datos no válida
+Invalid folder ⇒ Carpeta no válida
+invalid network: {} ⇒ red no válida: {}
+invalid path ⇒ ruta no válida
+Invalid path ⇒ Ruta no válida
+Invalid path {} ⇒ Ruta no válida {}
+Invalid profile identifier ⇒ Identificador del perfil no válido
+Invalid search ⇒ Búsqueda no válida
+Invalid setting value ⇒ Valor del ajuste no válido
+Invalid settings ⇒ Ajustes no válidos
+invalid target ⇒ destino no válido
+Invalid title folder ⇒ Carpeta del título no válida
+invalid trash ⇒ papelera no válida
+Invalid trash item ⇒ Elemento de la papelera no válido
+It contains several large videos, pick the right one yourself ⇒ Contiene varios vídeos grandes, elige tú el correcto
+It could not be deleted from the trash ⇒ No se pudo eliminar de la papelera
+It does not have the last backup yet ⇒ Aún no contiene la última copia de seguridad
+It has the last backup too ⇒ Contiene también la última copia de seguridad
+It is a series ⇒ Es una serie
+It is in the library, but the torrent could not be deleted: {} ⇒ Está en la biblioteca, pero no se pudo eliminar el torrent: {}
+It is no longer in the trash ⇒ Ya no está en la papelera
+Jackett, Prowlarr or another source with its own address ⇒ Jackett, Prowlarr u otra fuente con dirección propia
+Jellyfin does not answer ⇒ Jellyfin no responde
+Jellyfin is not set up ⇒ Jellyfin no está configurado
+Jellyfin is still starting ⇒ Jellyfin aún se está iniciando
+Jellyfin redirects elsewhere, enter its final address ⇒ Jellyfin redirige a otro sitio, introduce su dirección definitiva
+Jellyfin refused the API key ⇒ Jellyfin rechazó la clave API
+Jellyfin refused the sign-in ⇒ Jellyfin rechazó el inicio de sesión
+Jellyfin returned an unknown answer ⇒ Jellyfin devolvió una respuesta desconocida
+Jellyfin returned status {} ⇒ Jellyfin devolvió el estado {}
+Larger than {} GB ⇒ Mayor de {} GB
+Last backup today ⇒ Última copia de seguridad hoy
+Last backup {} days ago ⇒ Última copia de seguridad hace {} días
+library folder ⇒ carpeta de la biblioteca
+List {} ⇒ Lista {}
+Lists ⇒ Listas
+Lower resolution, you have {} ⇒ Resolución menor, tienes {}
+Many titles disappeared from the Watchlist at once ({}), nothing was removed ⇒ Han desaparecido muchos títulos de la Watchlist a la vez ({}), no se ha quitado nada
+Message sent ⇒ Mensaje enviado
+Move ⇒ Traslado
+Moved: {} ⇒ Movidos: {}
+Moved: {}, left in the original folder: {} ⇒ Movidos: {}, se han quedado en la carpeta original: {}
+Movies ⇒ Películas
+Movies /{} ⇒ Películas /{}
+Movies 3D ⇒ Películas 3D
+Movies Blu-ray ⇒ Películas Blu-ray
+Movies DVD ⇒ Películas DVD
+Movies Foreign ⇒ Películas extranjeras
+Movies HD ⇒ Películas HD
+Movies Other ⇒ Películas otras
+Movies SD ⇒ Películas SD
+Movies UHD ⇒ Películas UHD
+Movies WEB-DL ⇒ Películas WEB-DL
+moving subtitles to the trash ⇒ traslado de los subtítulos a la papelera
+moving to the trash ⇒ traslado a la papelera
+Moving {} to {} ({}) ⇒ Moviendo {} a {} ({})
+Music ⇒ Música
+Mystery ⇒ Misterio
+Name does not match ⇒ El nombre no coincide
+Name matches, but the year is missing ⇒ El nombre coincide, pero falta el año
+Networks without a password were removed ⇒ Se eliminaron las redes sin contraseña
+Networks without a password: {} ⇒ Redes sin contraseña: {}
+new episodes: {} ⇒ nuevos episodios: {}
+New version ⇒ Nueva versión
+No answer ⇒ No responde
+No download link was found on the tracker page ⇒ No se encontró ningún enlace de descarga en la página del tracker
+No error ⇒ Sin errores
+no other version found ⇒ no se encontró otra versión
+No proxy is entered in settings ⇒ No hay ningún proxy en los ajustes
+No seeders ⇒ Sin seeders
+No sign-in form was found on the tracker page ⇒ No se encontró el formulario de inicio de sesión en la página del tracker
+No tracker is turned on. Add one on the Indexers page. ⇒ No hay ningún tracker activado. Añade uno en la página Indexadores.
+None added, there is nowhere to search ⇒ No hay ninguno añadido, no hay dónde buscar
+None needs your attention ⇒ Ninguna necesita tu intervención
+Not better than {} ⇒ No es mejor que {}
+Not connected ⇒ No conectado
+Not found ⇒ No se encontró
+Not found: {} ⇒ No se encontró: {}
+Not set up ⇒ No configurado
+Not stated ⇒ No indicada
+Nothing monitored is missing here ⇒ Aquí no falta nada de lo que sigues
+Nothing new ⇒ Nada nuevo
+Nothing to search for, nothing aired is missing ⇒ No hay nada que buscar, no falta nada de lo emitido
+Nothing was moved, you already have these episodes or they cannot be identified ⇒ No se ha movido nada, ya tienes estos episodios o no se pueden identificar
+Novel ⇒ Obra original
+Off the Plex Watchlist ⇒ Fuera de la Watchlist de Plex
+Off the Trakt Watchlist ⇒ Fuera de la Watchlist de Trakt
+One episode is picked twice ⇒ Un episodio está seleccionado dos veces
+Only a title added in Ransackarr that has no file yet can be removed ⇒ Solo se puede quitar un título añadido en Ransackarr que aún no tenga archivo
+Only {} seeders ⇒ Solo {} seeders
+Passkey added, {} ⇒ Passkey añadida, {}
+Permission missing: {} ⇒ Falta el permiso: {}
+Pick an episode ⇒ Elige un episodio
+Pick one file for a movie ⇒ Para una película elige un solo archivo
+Plex did not refresh the library (status {}) ⇒ Plex no actualizó la biblioteca (estado {})
+Plex did not return the whole library ⇒ Plex no devolvió toda la biblioteca
+Plex does not answer ⇒ Plex no responde
+Plex does not know: {} ⇒ Plex no conoce: {}
+Plex is not set up ⇒ Plex no está configurado
+Plex refused access (status {}) ⇒ Plex denegó el acceso (estado {})
+Plex returned an unknown answer ⇒ Plex devolvió una respuesta desconocida
+plex.tv did not return the servers (status {}) ⇒ plex.tv no devolvió los servidores (estado {})
+plex.tv did not start the sign-in (status {}) ⇒ plex.tv no inició la sesión (estado {})
+plex.tv does not answer ⇒ plex.tv no responde
+plex.tv returned an unknown answer ⇒ plex.tv devolvió una respuesta desconocida
+plex.tv returned status {} ⇒ plex.tv devolvió el estado {}
+Points must be -1000 to 1000 ⇒ Los puntos deben estar entre -1000 y 1000
+Producer ⇒ Producción
+Production Design ⇒ Diseño de producción
+Profile {} is still in use ⇒ El perfil {} aún está en uso
+Prowlarr does not answer ⇒ Prowlarr no responde
+Prowlarr is not set up ⇒ Prowlarr no está configurado
+Prowlarr refused the API key ⇒ Prowlarr rechazó la clave API
+Prowlarr returned an invalid answer ⇒ Prowlarr devolvió una respuesta no válida
+Prowlarr returned status {} ⇒ Prowlarr devolvió el estado {}
+qBittorrent did not accept the torrent (status {}) ⇒ qBittorrent no aceptó el torrent (estado {})
+qBittorrent did not create the category (status {}) ⇒ qBittorrent no creó la categoría (estado {})
+qBittorrent did not move the torrents (status {}) ⇒ qBittorrent no movió los torrents (estado {})
+qBittorrent did not remove the old category (status {}) ⇒ qBittorrent no quitó la categoría antigua (estado {})
+qBittorrent did not return the categories (status {}) ⇒ qBittorrent no devolvió las categorías (estado {})
+qBittorrent did not return the files (status {}) ⇒ qBittorrent no devolvió los archivos (estado {})
+qBittorrent does not answer ⇒ qBittorrent no responde
+qBittorrent is not set up ⇒ qBittorrent no está configurado
+qBittorrent refused the API key (status {}) ⇒ qBittorrent rechazó la clave API (estado {})
+qBittorrent refused the sign-in ⇒ qBittorrent rechazó el inicio de sesión
+qBittorrent requires a sign-in (status {}) ⇒ qBittorrent exige iniciar sesión (estado {})
+qBittorrent returned status {} ⇒ qBittorrent devolvió el estado {}
+qBittorrent saves to {}, the folder /downloads was expected ⇒ qBittorrent guarda en {}, se esperaba la carpeta /downloads
+Quick Connect is turned off in Jellyfin ⇒ Quick Connect está desactivado en Jellyfin
+random numbers are not available ⇒ los números aleatorios no están disponibles
+Ransackarr cannot write here ⇒ Ransackarr no puede escribir aquí
+Ransackarr cannot write to this folder ⇒ Ransackarr no puede escribir en esta carpeta
+Ransackarr does not know the sign-in method {} ⇒ Ransackarr no conoce la forma de inicio de sesión {}
+Ransackarr does not know this download ⇒ Ransackarr no conoce esta descarga
+Ransackarr does not see such a folder ⇒ Ransackarr no ve esa carpeta
+Ransackarr is not seeding this torrent ⇒ Ransackarr no comparte este torrent
+Ransackarr version ⇒ Versión de Ransackarr
+Ratings to Plex ⇒ Valoraciones a Plex
+Ratings to Trakt ⇒ Valoraciones a Trakt
+Reading video ⇒ Lectura del vídeo
+Reading videos, {} left ⇒ Leyendo vídeos, quedan {}
+Refreshing title data ⇒ Actualizando los datos de los títulos
+Releases checked: {}, picked: {} ⇒ Releases revisados: {}, elegidos: {}
+Resolution not stated ⇒ Resolución no indicada
+Restoring the database from a backup ⇒ Restaurando la base de datos desde una copia
+Romance ⇒ Romance
+Running {}, new versions are not checked ⇒ En uso la {}, no se comprueban nuevas versiones
+Running {}, there is no newer one ⇒ En uso la {}, no hay ninguna más reciente
+Same resolution, you have {} ⇒ Misma resolución, tienes {}
+Saving to the library: {} ⇒ Guardando en la biblioteca: {}
+Science Fiction ⇒ Ciencia ficción
+Screenplay ⇒ Guion
+Search for missing titles ⇒ Búsqueda de títulos que faltan
+Searching for missing titles ⇒ Buscando los títulos que faltan
+Searching for {} ⇒ Buscando {}
+Second backup copy ⇒ Segunda copia de seguridad
+Series ⇒ Series
+Series /{} ⇒ Series /{}
+Series Foreign ⇒ Series extranjeras
+Series HD ⇒ Series HD
+Series Other ⇒ Series otras
+Series SD ⇒ Series SD
+Series UHD ⇒ Series UHD
+Series WEB-DL ⇒ Series WEB-DL
+Server {} cannot be reached from Ransackarr, enter its address manually and sign in again ⇒ No se puede acceder al servidor {} desde Ransackarr, introduce su dirección manualmente e inicia sesión de nuevo
+Several seasons at once ⇒ Varias temporadas a la vez
+Sign in ⇒ Inicia sesión
+Sign in with an account that is an administrator in Jellyfin ⇒ Inicia sesión con una cuenta que sea administradora en Jellyfin
+Sign-in details are missing ⇒ Faltan los datos de acceso
+Sound ⇒ Sonido
+Sport ⇒ Deporte
+Status check ⇒ Comprobación del estado
+Story ⇒ Argumento
+Suspiciously small file ⇒ Archivo sospechosamente pequeño
+Syncing Plex and Trakt ⇒ Sincronizando Plex y Trakt
+table {} ⇒ tabla {}
+Test message from Ransackarr ⇒ Mensaje de prueba de Ransackarr
+The account already exists, sign in ⇒ La cuenta ya existe, inicia sesión
+The account can only be changed from the home network ⇒ La cuenta solo se puede cambiar desde la red de casa
+The account can only be changed from the local network ⇒ La cuenta solo se puede cambiar desde la red local
+The account needs a name ⇒ La cuenta necesita un nombre
+The answer from the tracker is too large ⇒ La respuesta del tracker es demasiado grande
+The backup archive cannot be read ⇒ No se puede leer el archivo de la copia de seguridad
+The backup could not be copied ⇒ No se pudo copiar la copia de seguridad
+The backup could not be deleted ⇒ No se pudo eliminar la copia de seguridad
+The backup could not be written ⇒ No se pudo escribir la copia de seguridad
+The backup folder could not be created ⇒ No se pudo crear la carpeta de copias de seguridad
+The backup is from a newer version of Ransackarr ⇒ La copia es de una versión más reciente de Ransackarr
+The backup is too large ⇒ La copia de seguridad es demasiado grande
+The basic profile is missing ⇒ Falta el perfil básico
+The category was not changed ⇒ La categoría no se ha cambiado
+The code does not match. You will find it in the container log ⇒ El código no coincide. Lo encontrarás en el registro del contenedor
+The connection works ⇒ La conexión funciona
+The connection works, libraries: {} ⇒ La conexión funciona, bibliotecas: {}
+The connection works, qBittorrent {} ⇒ La conexión funciona, qBittorrent {}
+The connection works, the newest version is {}, running {} ⇒ La conexión funciona, la versión más reciente es {}, en uso {}
+The connection works, {} {} ⇒ La conexión funciona, {} {}
+The copy is done, the original could not be moved to the trash ⇒ La copia está lista, no se pudo mover el original a la papelera
+the copy is incomplete ⇒ la copia no está completa
+The copy of {} is incomplete ⇒ La copia del archivo {} no está completa
+The current password is wrong ⇒ La contraseña actual no es correcta
+The daily download limit of {} is used up ⇒ Se ha agotado el límite diario de descargas de {}
+The daily search limit is used up ⇒ Se ha agotado el límite diario de búsquedas
+The data in the backup is inconsistent, nothing was changed ⇒ Los datos de la copia no son coherentes, no se ha cambiado nada
+The database could not be copied ⇒ No se pudo copiar la base de datos
+The database in the backup is damaged ⇒ La base de datos de la copia está dañada
+the database is from a newer version of Ransackarr ⇒ la base de datos es de una versión más reciente de Ransackarr
+The database is not stored in a file ⇒ La base de datos no está guardada en un archivo
+The database was restored from backup {} ⇒ La base de datos se ha restaurado desde la copia {}
+The definition cannot be read ⇒ No se puede leer la definición
+The definition has no rows ⇒ La definición no tiene filas
+The definition is incomplete ⇒ La definición no está completa
+The definition is missing {} ⇒ A la definición le falta {}
+The delay must be 0 to 720 hours ⇒ El retraso debe estar entre 0 y 720 horas
+The device did not verify that it is you ⇒ El dispositivo no verificó que eres tú
+The Discord webhook address must start with https://discord.com/api/webhooks/ ⇒ La dirección del webhook de Discord debe empezar por https://discord.com/api/webhooks/
+The Discord webhook is not set up ⇒ El webhook de Discord no está configurado
+The disk is full ⇒ El disco está lleno
+The download is already finished ⇒ La descarga ya ha terminado
+The download link does not go through Prowlarr ⇒ El enlace de descarga no pasa por Prowlarr
+The download was stuck, {}: {} ⇒ La descarga estaba parada, {}: {}
+The downloaded file is not a valid torrent ⇒ El archivo descargado no es un torrent válido
+The episode could not be told from the new name ⇒ Con el nuevo nombre no se podría reconocer el episodio
+The episode pattern must contain {} ⇒ El patrón del episodio debe contener {}
+The file could not be moved ⇒ No se pudo mover el archivo
+The file could not be renamed ⇒ No se pudo cambiar el nombre del archivo
+The file could not be restored ⇒ No se pudo recuperar el archivo
+The file is not on the disk ⇒ El archivo no está en el disco
+The file is outside the download folder ⇒ El archivo está fuera de la carpeta de descargas
+The file name is too long ⇒ El nombre del archivo es demasiado largo
+The file {} already exists in the original place ⇒ En el lugar original ya está el archivo {}
+The files could not be assigned: {} ⇒ No se pudieron asignar los archivos: {}
+The first backup is yet to be made ⇒ La primera copia de seguridad aún está por hacer
+The FlareSolverr address must start with http:// or https:// ⇒ La dirección de FlareSolverr debe empezar por http:// o https://
+The folder already belongs to another title ⇒ La carpeta ya pertenece a otro título
+The folder cannot be read ⇒ No se puede leer la carpeta
+The folder could not be created ⇒ No se pudo crear la carpeta
+The folder could not be moved ⇒ No se pudo mover la carpeta
+The folder holds library titles: {}. Only an unused one can be removed. ⇒ En la carpeta hay títulos de la biblioteca: {}. Solo se puede quitar una que no se use.
+The folder is not available ⇒ La carpeta no está disponible
+The folder of the movie {} was not found ⇒ No se encontró la carpeta de la película {}
+The folder the torrent client saves to is missing ⇒ Falta la carpeta en la que guarda el cliente torrent
+The folder was not found ⇒ No se encontró la carpeta
+The image has expired, try again ⇒ La imagen ha caducado, inténtalo de nuevo
+The image to type out is too large ⇒ La imagen para transcribir es demasiado grande
+The indexer redirected to an unknown address ⇒ El indexador redirigió a una dirección desconocida
+The Jellyfin address must start with http:// or https:// ⇒ La dirección de Jellyfin debe empezar por http:// o https://
+The last backup cannot be restored: {} ⇒ La última copia de seguridad no se puede restaurar: {}
+The last backup is {} days old ⇒ La última copia de seguridad tiene {} días
+The library folder is mounted read-only ⇒ La carpeta de la biblioteca está montada en solo lectura
+The list needs a name ⇒ La lista necesita un nombre
+The main folder cannot be removed ⇒ La carpeta principal no se puede quitar
+The move failed, {}: {} ⇒ El traslado falló, {}: {}
+The movie already has the file {} ⇒ La película ya tiene el archivo {}
+The movie is not in the library ⇒ La película no está en la biblioteca
+The name pattern does not know {} ⇒ El patrón del nombre no conoce {}
+The name pattern must contain {} ⇒ El patrón del nombre debe contener {}
+The name pattern must not contain a slash or be longer than 200 characters ⇒ El patrón del nombre no puede contener barras ni superar los 200 caracteres
+The name says {}p, the video is only {}p. The file you already have stayed in place ⇒ El nombre indica {}p, el vídeo es solo de {}p. El archivo que ya tienes se ha quedado en su sitio
+The name would be too long ⇒ El nombre sería demasiado largo
+The number of titles must be 1 to 200 ⇒ El número de títulos debe estar entre 1 y 200
+The passkey belongs to another address ⇒ La passkey pertenece a otra dirección
+The passkey signature does not match ⇒ La firma de la passkey no coincide
+The password does not work from outside, use a passkey ⇒ La contraseña no sirve desde fuera, usa una passkey
+The password must have at least 10 characters ⇒ La contraseña debe tener al menos 10 caracteres
+The password must not contain the name ⇒ La contraseña no puede contener el nombre
+The Plex Watchlist did not load completely ⇒ La Watchlist de Plex no se cargó entera
+The Plex Watchlist does not answer ⇒ La Watchlist de Plex no responde
+The Plex Watchlist returned status {} ⇒ La Watchlist de Plex devolvió el estado {}
+The priority must be 1 to 50 ⇒ La prioridad debe estar entre 1 y 50
+The profile needs a name ⇒ El perfil necesita un nombre
+The Prowlarr address must start with http:// or https:// ⇒ La dirección de Prowlarr debe empezar por http:// o https://
+The proxy address is not valid ⇒ La dirección del proxy no es válida
+The proxy address must start with http://, https://, socks5:// or socks5h:// ⇒ La dirección del proxy debe empezar por http://, https://, socks5:// o socks5h://
+The qBittorrent address must start with http:// or https:// ⇒ La dirección de qBittorrent debe empezar por http:// o https://
+The qBittorrent API key is missing ⇒ Falta la clave API de qBittorrent
+The qBittorrent category must not be empty ⇒ La categoría para qBittorrent no puede estar vacía
+The release has no download link ⇒ El release no tiene enlace de descarga
+The repository address must start with http:// or https:// ⇒ La dirección del repositorio debe empezar por http:// o https://
+The repository address should look like https://git.example.com/name/project ⇒ La dirección del repositorio debe tener la forma https://git.example.com/name/project
+The repository does not answer ⇒ El repositorio no responde
+The repository has no released version ⇒ El repositorio no tiene ninguna versión publicada
+The repository is not set up ⇒ El repositorio no está configurado
+The repository returned status {} ⇒ El repositorio devolvió el estado {}
+The repository was not found, or it is private and needs a token ⇒ No se encontró el repositorio, o es privado y necesita un token
+The request came from another website ⇒ La petición viene de otro sitio web
+The resolution cannot be compared, you have {} ⇒ No se puede comparar la resolución, tienes {}
+The result has expired, search again ⇒ El resultado ha caducado, busca de nuevo
+The row selector is not supported ⇒ El selector de filas no es compatible
+The rule needs a value ⇒ La regla necesita un valor
+The second copy must be in a different folder than the database ⇒ La segunda copia debe estar en una carpeta distinta de la base de datos
+The series has no such episode ⇒ La serie no tiene ese episodio
+The series is not in the library ⇒ La serie no está en la biblioteca
+The service does not answer, try again later ⇒ El servicio no responde, inténtalo más tarde
+The sign-in field was not found ⇒ No se encontró el campo de inicio de sesión
+The sign-in has expired, try again ⇒ El inicio de sesión ha caducado, inténtalo de nuevo
+The sign-in has not started, try again ⇒ El inicio de sesión no ha empezado, inténtalo de nuevo
+The sign-in page is missing {} ⇒ En la página de inicio de sesión falta {}
+The sign-in page returned status {} ⇒ La página de inicio de sesión devolvió el estado {}
+The sign-in worked, but the tracker showed no releases ⇒ El inicio de sesión funcionó, pero el tracker no mostró ningún release
+The source reports: {} ⇒ La fuente informa: {}
+The subtitles could not be moved ⇒ No se pudieron mover los subtítulos
+The subtitles could not be renamed ⇒ No se pudo cambiar el nombre de los subtítulos
+the target appeared in the meantime ⇒ el destino apareció entretanto
+The target disk is full ⇒ No hay espacio en el disco de destino
+The target folder already has {} ⇒ En la carpeta de destino ya está {}
+The target folder is not available ⇒ La carpeta de destino no está disponible
+The target is outside the library ⇒ El destino está fuera de la biblioteca
+The time limit must be 5 to 180 seconds ⇒ El límite de tiempo debe estar entre 5 y 180 segundos
+The title folder is not on the disk ⇒ La carpeta del título no está en el disco
+The title folder is outside the library ⇒ La carpeta del título está fuera de la biblioteca
+The title has an unknown folder {} ⇒ El título tiene una carpeta desconocida {}
+The TMDB token is missing ⇒ Falta el token de TMDB
+The token is missing, titles cannot be added ⇒ Falta el token, no se pueden añadir títulos
+The torrent category must not be empty ⇒ La categoría de los torrents no puede estar vacía
+The torrent client address must start with http:// or https:// ⇒ La dirección del cliente torrent debe empezar por http:// o https://
+The torrent client is not set up ⇒ El cliente torrent no está configurado
+The torrent client saves to {}, the folder {} was expected ⇒ El cliente torrent guarda en {}, se esperaba la carpeta {}
+The torrent could not be deleted ⇒ No se pudo eliminar el torrent
+The torrent could not be deleted, nothing else was changed ⇒ No se pudo eliminar el torrent, no se ha cambiado nada más
+The torrent could not be downloaded (status {}) ⇒ No se pudo descargar el torrent (estado {})
+The torrent was deleted in qBittorrent, {}: {} ⇒ El torrent se eliminó en qBittorrent, {}: {}
+The torrent was deleted in the torrent client, {}: {} ⇒ El torrent se eliminó en el cliente torrent, {}: {}
+The tracker address is not valid ⇒ La dirección del tracker no es válida
+The tracker did not return valid JSON ⇒ El tracker no devolvió un JSON válido
+The tracker is down (status {}) ⇒ El tracker está caído (estado {})
+The tracker list cannot be downloaded ⇒ No se puede descargar la lista de trackers
+The tracker list cannot be downloaded (status {}) ⇒ No se puede descargar la lista de trackers (estado {})
+The tracker list cannot be saved ⇒ No se puede guardar la lista de trackers
+The tracker list is empty ⇒ La lista de trackers está vacía
+The tracker list is not a valid archive ⇒ La lista de trackers no es un archivo válido
+The tracker list is too large ⇒ La lista de trackers es demasiado grande
+The tracker points to a forbidden address ⇒ El tracker apunta a una dirección no permitida
+The tracker sent something other than a torrent ⇒ El tracker envió algo que no es un torrent
+The tracker wants an image typed out to sign in. Click Test. ⇒ El tracker pide transcribir una imagen para iniciar sesión. Haz clic en Probar.
+The Trakt account has reached its item limit ⇒ La cuenta de Trakt ha alcanzado su límite de elementos
+The Trakt account is locked ⇒ La cuenta de Trakt está bloqueada
+The Trakt Client ID is missing ⇒ Falta el Client ID de Trakt
+The trash could not be created ⇒ No se pudo crear la papelera
+The value must not be negative ⇒ El valor no puede ser negativo
+The value must not be negative or too large ⇒ El valor no puede ser negativo ni demasiado grande
+The video is only {} min, the movie is {} min ⇒ El vídeo dura solo {} min, la película dura {} min
+The video is packed in an archive, unpack it yourself ⇒ El vídeo está comprimido en un archivo, descomprímelo tú mismo
+The Watchlist needs you to sign in with Plex again ⇒ Para la Watchlist tienes que iniciar sesión de nuevo con Plex
+The Watchlist was skipped, sign in with Plex again ⇒ Se omitió la Watchlist, inicia sesión de nuevo con Plex
+There can be 1 to 30 profiles ⇒ Puede haber de 1 a 30 perfiles
+There can be at most 100 rules ⇒ Puede haber como máximo 100 reglas
+There is no such backup ⇒ Esa copia de seguridad no existe
+There is no such file in the title folder ⇒ Ese archivo no está en la carpeta del título
+There is no such file in the torrent ⇒ Ese archivo no está en el torrent
+There is no such quality profile ⇒ Ese perfil de calidad no existe
+There is no video in the download ⇒ No hay ningún vídeo en la descarga
+There is not enough space on the target disk ⇒ No hay suficiente espacio en el disco de destino
+This account does not own a Plex server ⇒ Esta cuenta no tiene ningún servidor Plex
+This folder does not belong to the library ⇒ Esta carpeta no pertenece a la biblioteca
+This folder overlaps with {} ⇒ Esta carpeta se solapa con {}
+This is not a Ransackarr database ⇒ Esto no es una base de datos de Ransackarr
+This is not a title folder ⇒ Esto no es la carpeta de un título
+This is the main file. Choose another one first ⇒ Este es el archivo principal. Elige antes otro
+This kind of passkey is not supported ⇒ Este tipo de passkey no es compatible
+This list no longer exists ⇒ Esta lista ya no existe
+This passkey does not belong to the account ⇒ Esta passkey no pertenece a la cuenta
+This profile is used for titles without a choice, it cannot be removed ⇒ Este perfil se usa para los títulos sin elección propia, no se puede quitar
+This title is no longer in the library ⇒ Este título ya no está en la biblioteca
+This title is not in the library ⇒ Este título no está en la biblioteca
+This torrent already belongs to a title ⇒ Este torrent ya pertenece a un título
+This torrent is already downloading ⇒ Este torrent ya se está descargando
+This torrent is not in qBittorrent ⇒ Este torrent no está en qBittorrent
+This torrent is not in the torrent client ⇒ Este torrent no está en el cliente torrent
+This tracker has no movies or series ⇒ Este tracker no tiene películas ni series
+This tracker is no longer in Ransackarr ⇒ Este tracker ya no está en Ransackarr
+This tracker is not on the list ⇒ Este tracker no está en la lista
+This version is not in the library ⇒ Esta versión no está en la biblioteca
+Thriller ⇒ Suspense
+title ⇒ título
+title and files ⇒ título y archivos
+title, the files stayed on the disk ⇒ título, los archivos se han quedado en el disco
+TMDB did not return {} ⇒ TMDB no devolvió {}
+TMDB does not answer, try again later ⇒ TMDB no responde, inténtalo más tarde
+TMDB does not know the title ⇒ TMDB no conoce el título
+TMDB has too many requests, try again in a moment ⇒ TMDB tiene demasiadas peticiones, inténtalo en un momento
+TMDB refused the token ⇒ TMDB rechazó el token
+TMDB returned incomplete data ⇒ TMDB devolvió datos incompletos
+TMDB returned status {} ⇒ TMDB devolvió el estado {}
+To the Plex Watchlist ⇒ A la Watchlist de Plex
+To the Trakt Watchlist ⇒ A la Watchlist de Trakt
+Too few points: {} of {} ⇒ Pocos puntos: {} de {}
+Too many attempts, try again in 15 minutes ⇒ Demasiados intentos, prueba de nuevo en 15 minutos
+Too many failed attempts, the last one from {} ⇒ Demasiados intentos fallidos, el último desde {}
+Torrent client ⇒ Cliente torrent
+Tracker list ⇒ Lista de trackers
+Tracker {} does not work: {} ⇒ El tracker {} no funciona: {}
+Trakt did not return the watched episodes ⇒ Trakt no devolvió los episodios vistos
+Trakt does not answer ⇒ Trakt no responde
+Trakt does not know this list ⇒ Trakt no conoce esta lista
+Trakt does not know: {} ⇒ Trakt no conoce: {}
+Trakt does not know: {} and {} more ⇒ Trakt no conoce: {} y otros {}
+Trakt is not connected ⇒ Trakt no está conectado
+Trakt is overloaded, try again later ⇒ Trakt está saturado, inténtalo más tarde
+Trakt refused the Client ID ⇒ Trakt rechazó el Client ID
+Trakt refused the Client ID, or the list is private ⇒ Trakt rechazó el Client ID, o la lista es privada
+Trakt returned an unknown answer ⇒ Trakt devolvió una respuesta desconocida
+Trakt returned status {} ⇒ Trakt devolvió el estado {}
+Trakt revoked the access, sign in again ⇒ Trakt revocó el acceso, inicia sesión de nuevo
+Transmission reports: {} ⇒ Transmission informa: {}
+trash ⇒ papelera
+trying {} ⇒ se prueba {}
+TV Movie ⇒ Película de TV
+TVmaze returned status {} ⇒ TVmaze devolvió el estado {}
+type missing ⇒ falta el tipo
+Unidentified files: {} ⇒ Archivos sin identificar: {}
+unknown ⇒ desconocido
+Unknown language ⇒ Idioma desconocido
+Unknown list source ⇒ Fuente de la lista desconocida
+unknown quality ⇒ calidad desconocida
+Unknown rule {} ⇒ Regla desconocida {}
+Unknown setting {} ⇒ Ajuste desconocido {}
+Unknown test ⇒ Prueba desconocida
+Unknown torrent client ⇒ Cliente torrent desconocido
+Unknown way to sign in to qBittorrent ⇒ Forma desconocida de iniciar sesión en qBittorrent
+uTorrent reports: {} ⇒ uTorrent informa: {}
+Verifying a backup ⇒ Verificando la copia de seguridad
+Version {} ⇒ Versión {}
+Visual Effects ⇒ Efectos visuales
+Waiting for the first run ⇒ Esperando la primera ejecución
+Waiting for you: {} ⇒ Te esperan: {}
+War ⇒ Bélica
+War & Politics ⇒ Guerra y política
+Watched to Plex ⇒ Visto a Plex
+Watched to Trakt ⇒ Visto a Trakt
+Western ⇒ Western
+When changing the FlareSolverr address, enter the proxy again too, it contains a password ⇒ Al cambiar la dirección de FlareSolverr introduce de nuevo el proxy, contiene una contraseña
+Whole season, you already have most of it ⇒ Temporada completa, ya tienes la mayor parte
+Without a passwordless network the account is needed, otherwise nobody could sign in ⇒ Sin una red sin contraseña la cuenta es necesaria, si no nadie podría iniciar sesión
+Wrong name or password ⇒ Nombre o contraseña incorrectos
+Wrong name or password from {} ⇒ Nombre o contraseña incorrectos desde {}
+You already have the movie, pick another version in Interactive search ⇒ Ya tienes la película, elige otra versión en la Búsqueda interactiva
+You declined the sign-in on Trakt ⇒ Rechazaste el inicio de sesión en Trakt
+You have {} in folder {}. Ransackarr does not move files between library folders, move them on the disk. ⇒ Tienes {} en la carpeta {}. Ransackarr no mueve archivos entre carpetas de la biblioteca, muévelos en el disco.
+{} files are missing from {} at once, nothing was changed. Check that the disk is mounted. ⇒ En {2} faltan {1} archivos a la vez, no se ha cambiado nada. Comprueba que el disco esté conectado.
+{} already exists in the library and is different ⇒ {} ya existe en la biblioteca y es distinto
+{} assigned to {} ⇒ {} asignado a {}
+{} cut off the answer ⇒ {} cortó la respuesta
+{} did not accept the sign-in. Check the sign-in details. ⇒ {} no aceptó el inicio de sesión. Comprueba los datos de acceso.
+{} did not accept the torrent ⇒ {} no aceptó el torrent
+{} did not allow searching after the sign-in ⇒ {} no permitió buscar después de iniciar sesión
+{} did not delete the torrent ⇒ {} no eliminó el torrent
+{} did not send the image to type out ⇒ {} no envió la imagen para transcribir
+{} does not answer ⇒ {} no responde
+{} GB free ⇒ {} GB libres
+{} is already good enough ⇒ {} ya es suficiente
+{} is already in the library and has a file ⇒ {} ya está en la biblioteca y tiene un archivo
+{} is in {} ⇒ {} está en {}
+{} is in {}. The original stayed in the trash, space is freed once the trash is emptied ⇒ {} está en {}. El original se ha quedado en la papelera, el espacio se liberará al vaciarla
+{} is not a home network. Only a private range, such as 192.168.1.0/24, can go without a password ⇒ {} no es una red doméstica. Sin contraseña solo se permite un rango privado, por ejemplo 192.168.1.0/24
+{} is not a regular file ⇒ {} no es un archivo normal
+{} is out, {} is running ⇒ Ha salido la {}, está en uso la {}
+{} is protected by Cloudflare and FlareSolverr did not get through ⇒ {} está protegido por Cloudflare y FlareSolverr no pudo pasar
+{} is protected by Cloudflare. Enter a FlareSolverr address in settings. ⇒ {} está protegido por Cloudflare. Introduce en los ajustes una dirección de FlareSolverr.
+{} redirected the search elsewhere, check the address ⇒ {} redirigió la búsqueda a otro sitio, comprueba la dirección
+{} redirects in circles ⇒ {} redirige en círculos
+{} refused the sign-in ⇒ {} rechazó el inicio de sesión
+{} refused the sign-in: {} ⇒ {} rechazó el inicio de sesión: {}
+{} returned an unknown answer ⇒ {} devolvió una respuesta desconocida
+{} returned status {} ⇒ {} devolvió el estado {}
+{} TB free ⇒ {} TB libres
+{}, automation waits until space is freed ⇒ {}, la automatización espera a que se libere espacio
+{}, episode {} ⇒ {}, episodio {}
+{}, season {} ⇒ {}, temporada {}
+{}, the database is {} MB ⇒ {}, la base de datos ocupa {} MB
+{}, verified ⇒ {}, verificada
+{}: added {} ⇒ {}: añadidos {}
+{}: available {} ⇒ {}: disponible {}
+{}: deleted {} ⇒ {}: eliminado {}
+{}: deleted {} (to trash: {}) ⇒ {}: eliminado {} (a la papelera: {})
+{}: different numbering, season {} is not filled in ⇒ {}: numeración distinta, no se completa la temporada {}
+{}: files renamed: {} ⇒ {}: archivos con nombre cambiado: {}
+{}: fine again ⇒ {}: de nuevo en orden
+{}: found {}, matching {} ⇒ {}: encontrados {}, adecuados {}
+{}: nothing new ⇒ {}: nada nuevo
+{}: pick at least one quality ⇒ {}: elige al menos una calidad
+{}: the cutoff must be one of the allowed qualities ⇒ {}: el límite debe ser una de las calidades permitidas
+{}: the name says {}p, the video is {}p ⇒ {}: el nombre indica {}p, el vídeo es de {}p
+{}: the original folder is not available ⇒ {}: la carpeta original no está disponible
+{}: the target folder already has another title with the same name ⇒ {}: en la carpeta de destino ya hay otro título con el mismo nombre
+{}: title {} could not be added: {} ⇒ {}: no se pudo añadir el título {}: {}
+{}: too little disk space, not downloading {} ⇒ {}: queda poco espacio en el disco, no se descarga {}
+{}: waiting for a better version than {} ⇒ {}: se espera una versión mejor que {}

@@ -1,0 +1,1509 @@
+# Slovak translation. The English source text on the left, the translation on the right, ⇒ between them.
+# [page]: texts from app.js and index.html. A line starting with ! replaces that exact piece of the source, other lines only a whole text.
+# A [page] translation must not contain a straight apostrophe or quote, it becomes part of the page source.
+# [server]: messages from the server, {} stands for a value; {2} takes the second value when the order differs.
+[page]
+!T('movie') ⇒ T('film')
+!('en-GB' ⇒ ('sk'
+!lang="en" ⇒ lang="sk"
+!`Season ${s}` ⇒ `${s}. séria`
+!`, episode ${n}` ⇒ `, ${n}. časť`
+!'Season ' + s.number ⇒ s.number + '. séria'
+!'Season ' + m.season ⇒ m.season + '. séria'
+!n ? 'Season ' + n ⇒ n ? n + '. séria'
+!/^(Name does not match|Another title)/ ⇒ /^(Názov nesedí|Iný titul)/
+!Episode ${e.number}< ⇒ ${e.number}. časť<
+! of 10 ( ⇒  z 10 (
+!git.example.com/name/project ⇒ git.example.sk/meno/projekt
+!indexers/name/results ⇒ indexers/nazov/results
+!' the season' ⇒ ' sériu'
+!t.movies && 'movies' ⇒ t.movies && 'filmy'
+!`in ${Math.round(a / 60)} min` ⇒ `o ${Math.round(a / 60)} min`
+!`they are deleted for good after ${s.trash_days} days` ⇒ `po ${s.trash_days} dňoch sa zmažú natrvalo`
+!`${Math.round(a / 60)} min ago` ⇒ `pred ${Math.round(a / 60)} min`
+!T('semi-private') ⇒ T('polosúkromný')
+!>settings< ⇒ >nastaveniach<
+!T('English') ⇒ T('angličtina')
+!T('missing') ⇒ T('chýbajúce')
+! active< ⇒  zapnutých<
+!T('private') ⇒ T('súkromný')
+!T('ended') ⇒ T('ukončený')
+! releases` ⇒  releasov`
+!'cutoff  ⇒ 'hranica 
+!T('public') ⇒ T('verejný')
+!T('off') ⇒ T('vypnutá')
+!T('disabled') ⇒ T('vypnutý')
+!T('on') ⇒ T('zapnutá')
+!T('series') ⇒ T('seriál')
+!'version ' ⇒ 'verzia '
+!"far"> files< ⇒ "far"> súbory<
+!m.total} episodes< ⇒ m.total} epizód<
+!parts.length} movies< ⇒ parts.length} filmov<
+!T('manual') ⇒ T('ručná')
+!'total  ⇒ 'spolu 
+!'out  ⇒ 'vyjde 
+!'next  ⇒ 'ďalej 
+(new: ⇒ (vyšla
+(not certain) ⇒ (nie je isté)
++ Add ⇒ + Pridať
++ Add list ⇒ + Pridať zoznam
++ Add rule ⇒ + Pridať pravidlo
++ Add tracker ⇒ + Pridať tracker
++ New profile ⇒ + Nový profil
+, for an episode also ⇒ , pri epizóde aj
+, in 24 hours ⇒ , za 24 hodín
+, narrow the name down. ⇒ , spresni názov.
+, section Library. Subtitles are renamed together with the video. ⇒ , časť Knižnica. Titulky sa premenujú spolu s videom.
+, to look at: ⇒ , na pozretie:
+, total ⇒ , spolu
+, with a problem: ⇒ , s problémom:
+. A restored movie that already has another file becomes its extra version. A restored episode swaps places with the current one. ⇒ . Vrátený film, ktorý už iný súbor má, bude jeho ďalšou verziou. Vrátená epizóda si so súčasnou vymení miesto.
+. Anything unknown about a file disappears together with its brackets. Files you already have are renamed on the title page through Rename preview. ⇒ . Čo sa o súbore nevie, zmizne aj so zátvorkami. Súbory, ktoré už máš, premenuješ pri titule cez Náhľad premenovania.
+. Confirm it in Jellyfin, this page will notice by itself. ⇒ . Potvrď ho v Jellyfine, stránka to sama zistí.
+. Do not add the Docker network or the address of your router, anyone could get in through them. ⇒ . Sieť Dockera ani adresu routera nepridávaj, mohol by cez ne vojsť ktokoľvek.
+. Refreshes the library after a file is saved. ⇒ . Po uložení súboru obnoví knižnicu.
+. The episodes are no longer monitored. ⇒ . Epizódy sa prestanú sledovať.
+. The whole folder goes to the trash, ⇒ . Celý priečinok pôjde do koša,
+. They move to the trash, ⇒ . Presunú sa do koša,
+. Version ⇒ . Verzia
+A download is stalled, a move failed, a tracker is not working or a backup is bad. ⇒ Sťahovanie stojí, presun zlyhal, tracker nefunguje alebo je zlá záloha.
+A movie or episode is ready to watch. ⇒ Film alebo epizóda je pripravená na pozeranie.
+A new Ransackarr version is out. ⇒ Vyšla nová verzia Ransackarru.
+A passkey can only be added on a domain with HTTPS, not on an IP address. ⇒ Passkey sa dá pridať len na doméne s HTTPS, nie na IP adrese.
+About ⇒ O aplikácii
+Access ⇒ Prístup
+Access from outside ⇒ Prístup zvonka
+Access has ended, sign in again ⇒ Prístup skončil, prihlás sa znova
+Account ⇒ Účet
+Account and access ⇒ Účet a prístup
+Add ⇒ Pridať
+Add a network ⇒ Pridať sieť
+Add a passkey ⇒ Pridať passkey
+Add all certain ( ⇒ Pridať všetky isté (
+Add and search ⇒ Pridať a vyhľadať
+Add as a version ⇒ Pridať ako verziu
+Add as another version ⇒ Pridať ako ďalšiu verziu
+Add list ⇒ Pridať zoznam
+Add missing ( ⇒ Pridať chýbajúce (
+Add missing episodes ⇒ Doplniť chýbajúce epizódy
+Add missing movies ⇒ Pridať chýbajúce filmy
+Add movie ⇒ Pridať film
+Add new ⇒ Pridať nové
+Add selected ⇒ Pridať vybrané
+Add series ⇒ Pridať seriál
+Add to phone ⇒ Pridať do telefónu
+Add to the library ⇒ Pridať do knižnice
+Add tracker ⇒ Pridať tracker
+Added ⇒ Pridané
+Added as another version ⇒ Pridané ako ďalšia verzia
+Added titles will be monitored. If automation is on, they also start downloading. ⇒ Pridané tituly budú sledované. Ak je zapnutá automatika, začnú sa aj samy sťahovať.
+Added to the library ⇒ Pridané do knižnice
+Adding ⇒ Pridávam
+Adding was cancelled ⇒ Pridanie bolo zrušené
+Adding… ⇒ Pridávam…
+Address ⇒ Adresa
+Address and token ⇒ Adresa a token
+Advanced settings ⇒ Podrobné nastavenia
+aired episodes ⇒ odvysielaných epizód
+aired episodes: ⇒ odvysielané epizódy:
+All ⇒ Všetky
+All ( ⇒ Všetky (
+All episodes ⇒ Všetky epizódy
+All files already follow the pattern. ⇒ Všetky súbory sa už volajú podľa vzoru.
+All folders with a video are already in the library. ⇒ Všetky priečinky s videom už v knižnici sú.
+All other devices and phone calendars will be signed out. ⇒ Všetky ostatné zariadenia aj kalendáre v telefóne sa odhlásia.
+All versions ⇒ Všetky verzie
+Allow ⇒ Povoliť
+Allow the password from outside ⇒ Povoliť heslo zvonka
+Allowed ⇒ Povolené
+Allowed qualities, best on top ⇒ Povolené kvality, najlepšia hore
+allowed, below the cutoff ⇒ vyhovuje, pod hranicou
+allowed, good enough ⇒ vyhovuje, stačí
+Allowing… ⇒ Povoľujem…
+Already in the library ⇒ Už je v knižnici
+Already in the library, open ⇒ Už je v knižnici, otvoriť
+Also looks for a higher resolution of titles you already have. ⇒ Hľadá vyššie rozlíšenie aj pre tituly, ktoré už máš.
+Also search through Prowlarr ⇒ Hľadať aj cez Prowlarr
+An image needs to be typed out ⇒ Treba opísať obrázok
+and more: ⇒ a ďalšie
+Another ⇒ Ďalších
+Another version ⇒ Ďalšia verzia
+Another version added ⇒ Pridaná ďalšia verzia
+Another version moved to the trash ⇒ Ďalšia verzia presunutá do koša
+Any ⇒ Akákoľvek
+API key ⇒ API kľúč
+Appearance ⇒ Vzhľad
+Appearance and language ⇒ Vzhľad a jazyk
+Asking the torrent client… ⇒ Pýtam sa torrent klienta…
+Assign files ⇒ Priradiť súbory
+Assign to a title ⇒ Priradiť k titulu
+Assigned, it will be saved after the download ⇒ Priradené, uloží sa po stiahnutí
+Audio ⇒ Zvuk
+Audio language ⇒ Jazyk zvuku
+Aurora ⇒ Polárna žiara
+Automatic ⇒ Automaticky
+automatic ⇒ automatická
+Automatic backups to keep ⇒ Koľko automatických záloh ponechať
+Automation ⇒ Automatika
+Automation downloads monitored movies when it is on. You can search for them yourself on the movie page. ⇒ Sledované filmy stiahne automatika, keď je zapnutá. Ručne ich vyhľadáš pri filme.
+Automation, version selection, torrent client ⇒ Automatika, výber verzie, torrent klient
+Automation: ⇒ Automatika:
+Available from ⇒ Dostupný od
+Available versions ⇒ Dostupné verzie
+available: ⇒ vyšla
+Back ⇒ Späť
+Back to overview ⇒ Späť na prehľad
+Back to the list ⇒ Späť na zoznam
+Back up every … days (0 = never) ⇒ Zálohovať po dňoch (0 = nikdy)
+Back up now ⇒ Zálohovať teraz
+Backing up and restoring the database ⇒ Zálohovanie a obnova databázy
+Backup deleted ⇒ Záloha je zmazaná
+Backup done ⇒ Záloha je hotová
+Backups ⇒ Zálohy
+before a restore ⇒ pred obnovou
+before an update ⇒ pred aktualizáciou
+being saved to the library ⇒ ukladá sa do knižnice
+bit ⇒ bitov
+Block ⇒ Blokovať
+Blocked ⇒ Blokované
+By name ⇒ Podľa názvu
+Calendar ⇒ Kalendár
+Calendar on your phone ⇒ Kalendár v telefóne
+Cancel ⇒ Zrušiť
+Cancel this one and look for another? ⇒ Zrušiť túto a hľadať inú?
+Cancelled ⇒ Zrušené
+Cancelling… ⇒ Ruším…
+Cast ⇒ Herci
+Categories, none selected means all ⇒ Kategórie, bez výberu všetky
+Category ⇒ Kategória
+Change episode ⇒ Zmeniť epizódu
+Change it only when the client saves somewhere other than /downloads. ⇒ Mení sa len vtedy, keď klient ukladá inam než do /downloads.
+Change the name or password ⇒ Zmeniť meno alebo heslo
+Change the name pattern in ⇒ Vzor mena zmeníš v
+Changed in the container settings: RANSACKARR_TRUSTED_PROXIES and RANSACKARR_HOSTS. ⇒ Mení sa v nastavení kontajnera: RANSACKARR_TRUSTED_PROXIES a RANSACKARR_HOSTS.
+Check ⇒ Skontrolovať
+Check again ⇒ Skontrolovať znova
+Check latest ⇒ Prejsť najnovšie
+Check that the title is right ⇒ Skontroluj, či je titul správny
+Checking status… ⇒ Zisťujem stav…
+Checking… ⇒ Kontrolujem…
+Checks the latest releases every 15 minutes (RSS Sync) and downloads what you are missing. ⇒ Každých 15 minút prejde najnovšie releasy (RSS Sync) a stiahne z nich to, čo ti chýba.
+Close ⇒ Zavrieť
+Close the window and try again. ⇒ Zatvor okno a skús to znova.
+Code (Quick Connect) ⇒ Kód (Quick Connect)
+Code: ⇒ Kód:
+Codec ⇒ Kodek
+Collection ⇒ Kolekcia
+Collections ⇒ Kolekcie
+Collections are still loading, try again in a few minutes. ⇒ Kolekcie sa ešte načítavajú, skús to o pár minút.
+Colours, language, app on your phone ⇒ Farby, jazyk, aplikácia na telefóne
+Coming out ⇒ Vychádza
+Coming up ⇒ Najbližšie vychádza
+Complete, continuing ⇒ Kompletné, pokračuje
+Complete, ended ⇒ Kompletné, ukončené
+Connect ⇒ Pripojiť
+Connect through the proxy from settings ⇒ Pripájať sa cez proxy z nastavení
+connected ⇒ pripojený
+Connected by address only ⇒ Pripojené len adresou
+Connected server ⇒ Pripojený server
+Connected with a token ⇒ Pripojené tokenom
+Connected, including the Watchlist ⇒ Pripojený aj s Watchlistom
+Connected. Refreshes the library after a file is saved. ⇒ Pripojený. Po uložení súboru obnoví knižnicu.
+Container log code ⇒ Kód z logu kontajnera
+continuing ⇒ pokračuje
+Could not add: ⇒ Nepodarilo sa pridať:
+Could not load ⇒ Nepodarilo sa načítať
+Create account ⇒ Vytvoriť účet
+Create an account to sign in with. Networks that should not need a password can be added later in Settings. ⇒ Vytvor si účet, ním sa budeš prihlasovať. Siete, z ktorých sa heslo pýtať nemá, pridáš potom v Nastaveniach.
+Create the API key in qBittorrent in the web interface settings. Enter it again after changing the address. ⇒ API kľúč vytvoríš v qBittorrente v nastaveniach webového rozhrania. Po zmene adresy ho zadaj znova.
+Create the key in Jellyfin under Dashboard, API Keys. ⇒ Kľúč vytvoríš v Jellyfine v časti Dashboard, API Keys.
+Created by ⇒ Tvorcovia
+Crew ⇒ Štáb
+Current password ⇒ Terajšie heslo
+Custom address (Torznab) ⇒ Vlastná adresa (Torznab)
+Custom selection ⇒ Vlastný výber
+Cutoff, no upgrades beyond it ⇒ Hranica, potom sa už nevylepšuje
+Czech ⇒ čeština
+Dark ⇒ Tmavý
+Date unknown ⇒ Dátum nie je známy
+Delete ⇒ Vymazať
+Delete files ⇒ Vymazať súbory
+Delete for good ⇒ Zmazať natrvalo
+Delete several ⇒ Vymazať viaceré
+Delete the account ⇒ Zrušiť účet
+Deleted ⇒ Zmazané
+deleted on ⇒ zmaže sa
+Deletes the torrent and its downloaded files. ⇒ Zmaže torrent aj jeho súbory v stiahnutých.
+Deleting… ⇒ Mažem…
+Developer ⇒ Vývojár
+Did the window not open? ⇒ Okno sa neotvorilo?
+Director ⇒ Réžia
+Disconnect ⇒ Odpojiť
+Disconnected ⇒ Odpojené
+Disk check ⇒ Kontrola disku
+Disks ⇒ Disky
+Do not add again from lists ⇒ Nepridávať znova zo zoznamov
+Do not monitor ⇒ Nesledovať
+Done ⇒ Hotovo
+Done. ⇒ Hotovo.
+Done. Releases picked: ⇒ Hotovo. Vybraných releasov:
+down ⇒ nižšie
+Download ⇒ Stiahnuť
+Download failed ⇒ Sťahovanie zlyhalo
+Download new releases ⇒ Sťahovať nové releasy
+Download now ⇒ Stiahnuť hneď
+Download started ⇒ Začiatok sťahovania
+Downloaded, monitored ⇒ Stiahnuté, sledované
+Downloaded, unmonitored ⇒ Stiahnuté, nesledované
+Downloading ⇒ Sťahuje sa
+Downloading: ⇒ Sťahuje sa:
+Downloads ⇒ Sťahovanie
+Downloads folder as the client names it ⇒ Priečinok stiahnutých, ako ho volá klient
+Downloads per 24 hours ⇒ Stiahnutí za 24 hodín
+Downloads: ⇒ Sťahovania:
+Dry run ⇒ Skúška bez stiahnutia
+e.g. 4 or 4, 5 ⇒ napríklad 4 alebo 4, 5
+e.g. HEVC, Remux ⇒ napríklad HEVC, Remux
+e.g. Jackett ⇒ napríklad Jackett
+e.g. REMUX ⇒ napríklad REMUX
+Edit ⇒ Upraviť
+Edit list ⇒ Upraviť zoznam
+Edit profile ⇒ Upraviť profil
+Edit several ⇒ Upraviť viaceré
+Edit tracker ⇒ Úprava trackera
+Empty automatically after days (0 = never) ⇒ Zmazať samo po dňoch (0 = nikdy)
+Empty trash ⇒ Vyprázdniť kôš
+Enter the address of the web interface, usually on port 8112. The Label plugin must be enabled in Deluge. ⇒ Zadaj adresu webového rozhrania, zvyčajne na porte 8112. V Deluge musí byť zapnutý doplnok Label.
+Enter this code on the Trakt website: ⇒ Na stránke Traktu zadaj tento kód:
+Episode ⇒ Epizóda
+Episodes ⇒ Epizódy
+episodes: ⇒ epizódy:
+Errors ⇒ Chyby
+Errors only ⇒ Len chyby
+Events ⇒ Udalosti
+every ⇒ každých
+Every backup is copied there too, ideally on another disk. Ransackarr must see the folder, in Unraid add it through Edit, Add another Path. The copy also contains tracker sign-ins. ⇒ Každá záloha sa skopíruje aj tam, najlepšie na iný disk. Priečinok musí Ransackarr vidieť, v Unraide ho pridáš cez Edit, Add another Path. Kópia obsahuje aj prístupy k trackerom.
+every hour ⇒ každú hodinu
+Everything ⇒ Všetko
+Everything is fine ⇒ Všetko je v poriadku
+Everything is running ⇒ Všetko beží
+Excluded titles ⇒ Vylúčené tituly
+Failed: ⇒ Nepodarilo sa:
+File ⇒ Súbor
+File assigned ⇒ Súbor je priradený
+File assigned manually ⇒ Súbor priradený ručne
+File deleted ⇒ Súbor zmazaný
+File found on disk ⇒ Súbor nájdený na disku
+File name pattern ⇒ Vzor mena súboru
+File no longer on disk ⇒ Súbor už na disku nie je
+File restored from the trash ⇒ Súbor vrátený z koša
+Files added ⇒ Doplnené súbory
+Files no longer on disk ⇒ Súbory, ktoré už na disku nie sú
+Files of the selected titles are renamed by the pattern from settings. Files with a problem stay as they are. Each title has its own preview. ⇒ Súbory vybraných titulov sa premenujú podľa vzoru z nastavení. Súbory s problémom ostanú, ako sú. Náhľad máš pri každom titule.
+Files only ⇒ Len súbory
+Files renamed ⇒ Súbory premenované
+Files renamed: ⇒ Premenované súbory:
+Files without an episode will not be saved ⇒ Pri ktorom súbore epizódu nevyplníš, ten sa neuloží
+Files: ⇒ Súbory:
+files: ⇒ súbory:
+Fill in both season and episode ⇒ Vyplň sériu aj epizódu
+Fill in the address and API key first. ⇒ Najprv vyplň adresu a API kľúč.
+Fill in the address and sign-in in settings. ⇒ Adresu a prihlásenie vyplníš v nastaveniach.
+Filter by status ⇒ Filter podľa stavu
+Find the key in Prowlarr under Settings, General, API Key. Enter it again after changing the address. ⇒ Kľúč nájdeš v Prowlarri v Settings, General, API Key. Po zmene adresy ho zadaj znova.
+first ⇒ prvých
+First enter the Client ID below ⇒ Najprv zadaj Client ID nižšie
+First set the domain in the RANSACKARR_HOSTS variable and a proxy with HTTPS. ⇒ Najprv nastav doménu v premennej RANSACKARR_HOSTS a proxy s HTTPS.
+First sign in under Plex above ⇒ Najprv sa prihlás v časti Plex vyššie
+FlareSolverr address ⇒ Adresa FlareSolverr
+Folder ⇒ Priečinok
+Folder added ⇒ Priečinok je pridaný
+Folder for a second copy ⇒ Priečinok na druhú kópiu
+Forbidden words ⇒ Zakázať slová
+Found so far: ⇒ Zatiaľ nájdené:
+found: ⇒ nájdené:
+Free space ⇒ Voľné miesto
+French ⇒ francúzština
+from scoring ⇒ z bodovania
+from settings ⇒ podľa nastavení
+from the container settings ⇒ z nastavenia kontajnera
+Future episodes only ⇒ Len budúce epizódy
+German ⇒ nemčina
+Goal reached, you can stop ⇒ Cieľ splnený, môžeš ukončiť
+Goal: ⇒ Cieľ:
+Going through folders… ⇒ Prechádzam priečinky…
+Grab ⇒ Stiahnutie
+Grabs ⇒ Stiahnutia
+Group ⇒ Skupina
+has not run yet ⇒ ešte nebežala
+History ⇒ História
+hours ⇒ hodín
+How many titles to take from the top ⇒ Koľko prvých titulov brať
+Hungarian ⇒ maďarčina
+If the torrent is deleted after saving, unassigned files are deleted with it. ⇒ Ak sa torrent po uložení maže, zmažú sa s ním aj nepriradené súbory.
+Image with text to type out ⇒ Obrázok s textom na opísanie
+Import ⇒ Importovať
+Import lists ⇒ Importné zoznamy
+Import lists will skip this title. You can change it in settings. ⇒ Importné zoznamy tento titul preskočia. Zmeníš to v nastaveniach.
+Import lists, Prowlarr, proxy ⇒ Importné zoznamy, Prowlarr, proxy
+in cinemas ⇒ v kinách
+In the library ⇒ V knižnici
+in the library ⇒ v knižnici
+in trash: ⇒ v koši
+Incomplete ( ⇒ Neúplné (
+Indexers ⇒ Indexery
+Interactive search ⇒ Interaktívne vyhľadávanie
+Internet ⇒ Internet
+It can be turned off once you add a passkey. ⇒ Vypnúť sa dá, keď si pridáš passkey.
+It contains sign-ins, so it cannot be downloaded from the browser. Find it on the server in ⇒ Kvôli prístupom sa z prehliadača stiahnuť nedá, nájdeš ju na serveri v
+It is downloading right now. The download will be cancelled and deleted. ⇒ Práve sa sťahuje. Sťahovanie sa zruší a zmaže.
+It will be saved within a minute ⇒ Uloží sa do minúty
+It will retry within a minute ⇒ Skúsi sa do minúty
+It will seed after the download ⇒ Po stiahnutí sa bude seedovať
+It works, found ⇒ Funguje, našiel
+Italian ⇒ taliančina
+Items: ⇒ Položky:
+Jackett or another ready source ⇒ Jackett alebo iný hotový zdroj
+Jellyfin is connected ⇒ Jellyfin je pripojený
+Just add ⇒ Len pridať
+just now ⇒ pred chvíľou
+Keep free on the disk in GB (0 = no limit) ⇒ Nechať voľné na disku v GB (0 = nestrážiť)
+Language ⇒ Jazyk
+language not stated ⇒ neuvedený jazyk
+Languages ⇒ Jazyky
+Largest ⇒ Najväčšie
+Largest episode in GB ⇒ Najväčšia epizóda v GB
+Largest movie in GB ⇒ Najväčší film v GB
+Last 30 days ⇒ Posledných 30 dní
+last run ⇒ naposledy
+Last sync ⇒ Posledná synchronizácia
+Latest ⇒ Najnovšie
+Latest releases ⇒ Najnovšie releasy
+Latest releases (RSS) ⇒ Najnovšie releasy (RSS)
+Latest season only ⇒ Len najnovšiu sériu
+Length ⇒ Dĺžka
+less than 0.1 GB ⇒ menej než 0,1 GB
+Libraries ⇒ Knižnice
+Library ⇒ Knižnica
+Library import ⇒ Import knižnice
+Library refresh, watched and ratings ⇒ Obnova knižnice, videné a hodnotenia
+Light ⇒ Svetlý
+List ⇒ Zoznam
+list address ⇒ adresa zoznamu
+List removed, the added titles stayed ⇒ Zoznam je odobratý, pridané tituly ostali
+List saved ⇒ Zoznam je uložený
+Loading the tracker list… ⇒ Načítavam zoznam trackerov…
+Loading… ⇒ Načítavam…
+Location ⇒ Umiestnenie
+Log ⇒ Záznam
+Look at the trial run first. ⇒ Najprv si pozri skúšku nanečisto.
+Looking at folders… ⇒ Pozerám priečinky…
+Looks at the version tags in a GitHub or Gitea repository once a day. Nothing is updated by itself. A token is needed only for a private repository, read access is enough. ⇒ Raz denne pozrie značky verzií v repozitári na GitHube alebo v Gitei. Samo sa nič neaktualizuje. Token treba len pri súkromnom repozitári, stačí právo čítať.
+loose file, it will get its own folder ⇒ voľný súbor, dostane vlastný priečinok
+Main file ⇒ Hlavný súbor
+Main menu ⇒ Hlavné menu
+Make it the main file ⇒ Určiť ako hlavný
+Manage files ⇒ Spravovať súbory
+Manual ⇒ Ručne
+Manual search ⇒ Ručné hľadanie
+match. The first one is the best. ⇒ vyhovuje. Prvá je najlepšia.
+Matches ⇒ Vyhovuje
+minimum points ⇒ najmenej bodov
+Minimum points from scoring ⇒ Najmenej bodov z bodovania
+Minimum seeders ⇒ Najmenej zdrojov
+minutes ⇒ minút
+Missing ⇒ Chýba
+Missing, monitored ⇒ Chýba, sledované
+Missing, searched for ⇒ Chýba, hľadá sa
+Missing, unmonitored ⇒ Chýba, nesleduje sa
+Monitor ⇒ Sledovať
+Monitor the season ⇒ Sledovať sériu
+Monitor, automation may download it ⇒ Sledovať, automatika ho smie sama stiahnuť
+Monitored episodes missing ⇒ Chýbajú sledované epizódy
+Monitored movies and episodes, a month back and a year ahead. ⇒ Sledované filmy a epizódy, mesiac dozadu a rok dopredu.
+Monitored seasons ⇒ Sledované série
+monitored: ⇒ sledované:
+Monitoring ⇒ Sledovanie
+More ⇒ Viac
+Move ⇒ Presunúť
+Move the title to another folder ⇒ Presunúť titul do iného priečinka
+Move to folder ⇒ Presunúť do priečinka
+Movie ⇒ Film
+Movie added ⇒ Film je pridaný
+Movie collections you already have something from. Missing movies are faded. ⇒ Série filmov, z ktorých už niečo máš. Chýbajúce filmy sú priesvitné.
+Movie or series ⇒ Film alebo seriál
+Movie or series name ⇒ Názov filmu alebo seriálu
+Movies ⇒ Filmy
+Movies added: ⇒ Pridané filmy:
+Movies and episodes, both ways. ⇒ Filmy a epizódy, oboma smermi.
+Movies and series that are on the disk but Ransackarr does not know yet. ⇒ Filmy a seriály, ktoré už na disku sú, ale Ransackarr ich ešte nepozná.
+Movies in the library ⇒ Filmy v knižnici
+Movies only ⇒ Len filmy
+Movies: ⇒ Filmy:
+movies: ⇒ filmy:
+My Plex Watchlist ⇒ Môj Plex Watchlist
+Name ⇒ Meno
+Name and year match ⇒ Názov aj rok sedia
+Name matches ⇒ Názov sedí
+Needed for syncing and for Trakt import lists. Create one for free on trakt.tv under Settings, Your API Apps. ⇒ Treba ho na synchronizáciu aj na importné zoznamy z Traktu. Vytvoríš ho zadarmo na trakt.tv v Settings, Your API Apps.
+Needed to change the account, networks or passkeys and to turn on outside access. ⇒ Potrebné na zmenu účtu, sietí, passkey a na zapnutie prístupu zvonka.
+Networks without a password ⇒ Siete bez hesla
+New ⇒ Nová
+New episodes and dates ⇒ Nové epizódy a dátumy
+New files are named by the pattern. Off keeps the original name. ⇒ Nové súbory dostanú meno podľa vzoru. Vypnuté ponechá pôvodný názov.
+New on disk ⇒ Nové na disku
+New profile ⇒ Nový profil
+new releases ⇒ nové releasy
+New titles from them are added automatically twice a day. What you already have or excluded is skipped. ⇒ Nové tituly z nich sa pridávajú samy, dvakrát denne. Čo už máš alebo si vylúčil, sa preskočí.
+New tracker ⇒ Nový tracker
+New version ⇒ Nová verzia
+New version available: ⇒ Vyšla verzia
+New version check ⇒ Kontrola novej verzie
+Newest release ⇒ Najnovšie vydané
+No ⇒ Nie
+No change ⇒ Bez zmeny
+No collection is missing anything. ⇒ Žiadnej kolekcii nič nechýba.
+no goal ⇒ bez cieľa
+no HDR ⇒ bez HDR
+no limit ⇒ bez limitu
+No match ⇒ Bez zhody
+No more titles found. ⇒ Ďalšie tituly sa nenašli.
+No movie matches the selection. ⇒ Žiadny film nezodpovedá výberu.
+No problems. ⇒ Žiadne problémy.
+No progress for more than a day. ⇒ Už viac ako deň sa nepohlo.
+No records yet. ⇒ Zatiaľ žiadne záznamy.
+No series matches the selection. ⇒ Žiadny seriál nezodpovedá výberu.
+No sign-in is needed from these networks. Anywhere else a password or passkey is required. ⇒ Z týchto sietí sa prihlásenie nepýta. Inde treba heslo alebo passkey.
+No subfolders. ⇒ Žiadne podpriečinky.
+No suitable version found right now ⇒ Vhodná verzia sa teraz nenašla
+No suitable version found, try Interactive search ⇒ Vhodná verzia sa nenašla, skús Interaktívne vyhľadávanie
+No trusted proxy ⇒ Žiadna dôveryhodná proxy
+none from scoring ⇒ žiadne z bodovania
+None yet. Pick one from the same list Prowlarr uses. ⇒ Zatiaľ žiadny. Vyber si zo zoznamu, ktorý používa aj Prowlarr.
+None, the password is required everywhere. Add a network whose devices you all trust, such as your home network or VPN. ⇒ Žiadne, heslo sa pýta všade. Pridaj sieť, ktorej všetkým zariadeniam veríš, napríklad domácu alebo VPN.
+None. ⇒ Žiadne.
+Not assigned ⇒ Nepriradený
+Not connected ⇒ Nie je pripojený
+Not found in the torrent client ⇒ V torrent klientovi sa nenašlo
+Not fully downloaded yet ⇒ Ešte nie je stiahnutý celý
+Not in the library yet. ⇒ V knižnici ešte nie je.
+not in your library ⇒ nemáš v knižnici
+not mapped: ⇒ nemapované:
+not measured yet ⇒ zatiaľ nezmeraná
+Not released ⇒ Nevydané
+not released ⇒ nevydané
+not set ⇒ chýba
+not used yet ⇒ ešte nepoužitý
+Not working: ⇒ Nefunguje:
+Nothing ⇒ Nič
+Nothing found ⇒ Nič sa nenašlo
+Nothing found in the library. ⇒ V knižnici sa nič nenašlo.
+Nothing found. ⇒ Nič sa nenašlo.
+Nothing is downloading. ⇒ Nič sa nesťahuje.
+Nothing is scheduled. ⇒ Nič nie je naplánované.
+Nothing monitored is missing. ⇒ Nič sledované nechýba.
+Nothing needs to change. ⇒ Netreba nič meniť.
+Nothing new on the list ⇒ Nič nové v zozname nie je
+Nothing new. ⇒ Nič nové nepribudlo.
+Nothing yet, the log started with this version. ⇒ Zatiaľ nič, záznam sa začal touto verziou.
+Notifications ⇒ Oznámenia
+Now ⇒ Teraz
+of ⇒ z
+Off ⇒ Vypnutý
+Off: from outside only a passkey works, which is safer. ⇒ Vypnuté: zvonka sa dá prihlásiť len cez passkey, to je bezpečnejšie.
+Off: the file moves to the library and the torrent is deleted with its downloaded files. ⇒ Vypnuté: súbor sa presunie do knižnice a torrent sa zmaže aj zo stiahnutých.
+On ⇒ Zapnutý
+On an iPhone open this page and tap Subscribe. Elsewhere add the address to your calendar as a URL subscription. The phone refreshes it on your home Wi-Fi or VPN. ⇒ Na iPhone otvor túto stránku a ťukni na Odoberať. Inde pridaj adresu do kalendára ako odber podľa URL. Telefón ju obnovuje doma na Wi-Fi alebo cez VPN.
+on average ⇒ priemerne
+On your phone ⇒ Na telefóne
+once a day ⇒ raz denne
+Only the title from Ransackarr ⇒ Len titul z Ransackarru
+Only the titles from Ransackarr ⇒ Len tituly z Ransackarru
+Open ⇒ Otvoriť
+Open settings ⇒ Otvoriť nastavenia
+Open sign-in ⇒ Otvoriť prihlásenie
+Open Trakt ⇒ Otvoriť Trakt
+Opening Plex… ⇒ Otváram Plex…
+optional ⇒ nepovinné
+Optional. If you already use Prowlarr, Ransackarr can search through its indexers too. Identical results are shown once. ⇒ Nepovinné. Ak už Prowlarr používaš, Ransackarr môže hľadať aj cez jeho indexery. Rovnaké výsledky sa ukážu len raz.
+Optional. Only trackers with the proxy turned on in their advanced settings use it. FlareSolverr is a separate container for trackers behind Cloudflare. ⇒ Nepovinné. Proxy použijú len trackery, ktoré ju majú zapnutú v podrobných nastaveniach. FlareSolverr je samostatný kontajner pre trackery za Cloudflare.
+Optional. Refreshes the library after a file is saved, just like Plex. ⇒ Nepovinné. Po uložení súboru obnoví knižnicu, rovnako ako Plex.
+or ⇒ alebo
+Or seed for hours ⇒ Alebo seedovať hodín
+Other titles ⇒ Iné tituly
+Other torrents in the category ⇒ Ostatné torrenty v kategórii
+Other versions ⇒ Iné verzie
+Other versions of the season ⇒ Iné verzie série
+Overview ⇒ Prehľad
+Parse ⇒ Rozobrať
+Password ⇒ Heslo
+Password again ⇒ Heslo ešte raz
+Password, at least 10 characters ⇒ Heslo, aspoň 10 znakov
+Password, passkey, networks without a password ⇒ Heslo, passkey, siete bez hesla
+Pick a server: ⇒ Vyber server:
+Pick a title from the library. After the download the files are saved to it and the torrent keeps seeding. ⇒ Vyber titul z knižnice. Po stiahnutí sa súbory uložia k nemu a torrent ostane seedovať.
+Pick another folder ⇒ Vybrať iný priečinok
+Pick at least one file ⇒ Vyber aspoň jeden súbor
+Pick at least one movie ⇒ Vyber aspoň jeden film
+Pick the right title and add it. It is added unmonitored, so nothing downloads for it by itself. ⇒ Vyber správny titul a pridaj ho. Pridané sa nesleduje, takže sa preň nič samo nestiahne.
+Pick the video that is the movie ⇒ Vyber video, ktoré je film
+Pick what to change ⇒ Vyber, čo sa má zmeniť
+Plex account ⇒ Plex účet
+Plex and Trakt ⇒ Plex a Trakt
+Plex, Jellyfin and Trakt ⇒ Plex, Jellyfin a Trakt
+Points ⇒ Body
+Points are added to a version the rule matches. The gap between 1080p and 4K is about 200 points, negative points push a version down. ⇒ Body sa pripočítajú k verzii, ktorej pravidlo sedí. Rozdiel medzi 1080p a 4K je asi 200 bodov, záporné body verziu odsunú.
+Polish ⇒ poľština
+Prefer a magnet over the torrent file ⇒ Uprednostniť magnet pred súborom torrentu
+Preferred words ⇒ Uprednostniť slová
+preparing ⇒ pripravuje sa
+Priority, 1 is the highest ⇒ Priorita, 1 je najvyššia
+Private ⇒ Súkromné
+Problems ⇒ Problémy
+Profile removed ⇒ Profil je odobratý
+Profile saved ⇒ Profil je uložený
+Profiles ⇒ Profily
+Program ⇒ Program
+Prowlarr is searched too. Change it in ⇒ Hľadá sa aj cez Prowlarr. Zmeníš to v
+Proxy address ⇒ Adresa proxy
+Proxy and Cloudflare ⇒ Proxy a Cloudflare
+Proxy and domain ⇒ Proxy a doména
+Public ⇒ Verejné
+Put back ⇒ Vrátiť
+Quality ⇒ Kvalita
+Quality profiles ⇒ Profily kvality
+Ransackarr has been updated ⇒ Ransackarr je aktualizovaný
+Ransackarr sees only folders mapped to its container. If yours is missing, add it in Unraid: Ransackarr, Edit, Add another Path. ⇒ Ransackarr vidí len priečinky pripojené k jeho kontajneru. Ak tu tvoj chýba, pridaj ho v Unraide: Ransackarr, Edit, Add another Path.
+Ransackarr shows a code that you confirm in Jellyfin in your profile under Quick Connect. The account must be an administrator. ⇒ Ransackarr ukáže kód, ktorý potvrdíš v Jellyfine vo svojom profile v časti Quick Connect. Účet musí byť správca.
+Ratings ⇒ Hodnotenia
+ratio ⇒ pomer
+Really delete everything? ⇒ Naozaj zmazať všetko?
+Really delete? ⇒ Naozaj zmazať?
+Really remove? ⇒ Naozaj odobrať?
+Really replace? ⇒ Naozaj nahradiť?
+Really restore? ⇒ Naozaj obnoviť?
+Really trash it? ⇒ Naozaj do koša?
+Recent ⇒ Posledné
+Recent activity ⇒ Posledná aktivita
+Recently added ⇒ Naposledy pridané
+Recently added movie ⇒ Nedávno pridaný film
+Recently added series ⇒ Nedávno pridaný seriál
+Records are kept for 14 days. ⇒ Záznamy sa držia 14 dní.
+Refresh and scan ⇒ Obnoviť a skenovať
+Refresh now ⇒ Doplniť teraz
+Refreshed, nothing new ⇒ Obnovené, nič nové nepribudlo
+Refreshes the library after a file is saved. You can connect it in three ways. ⇒ Po uložení súboru obnoví knižnicu. Pripojiť ho môžeš tromi spôsobmi.
+Refreshing… ⇒ Obnovujem…
+Release blocked ⇒ Zablokované
+Release name ⇒ Názov releasu
+Releases downloading: ⇒ Sťahujú sa releasy:
+remaining ⇒ ešte
+Remove ⇒ Odobrať
+Remove folder ⇒ Odobrať priečinok
+Remove from the list ⇒ Odobrať zo zoznamu
+Remove proxy ⇒ Zrušiť proxy
+Remove rule ⇒ Odobrať pravidlo
+Removed ⇒ Odobraté
+Rename ⇒ Premenovať
+Rename downloaded files ⇒ Premenovať stiahnuté súbory
+Rename files ⇒ Premenovať súbory
+Rename preview ⇒ Náhľad premenovania
+Rename selected ⇒ Premenovať vybrané
+Renaming… ⇒ Premenúvam…
+Replace ⇒ Nahradiť
+Replace existing ones too ⇒ Nahradiť aj existujúce
+Replaced ⇒ Nahradené
+Repository address ⇒ Adresa repozitára
+Response time ⇒ Odpoveď
+Restore ⇒ Obnoviť
+Restored ⇒ Vrátené
+Revoke ⇒ Odhlásiť
+Run now ⇒ Spustiť teraz
+Running now ⇒ Práve beží
+Russian ⇒ ruština
+Save ⇒ Uložiť
+Save downloads to the library ⇒ Ukladať stiahnuté do knižnice
+Save to the library ⇒ Uložiť do knižnice
+Saved ⇒ Uložené
+saved ⇒ uložené
+Saved backups ⇒ Uložené zálohy
+Saved, fill in only to change it ⇒ Uložené, vyplň len pri zmene
+Saves finished files to the movie or series. A replaced file goes to the trash. ⇒ Dokončené súbory uloží k filmu alebo seriálu. Nahradený súbor ide do koša.
+Saving, file names, import, trash ⇒ Ukladanie, mená súborov, import, kôš
+Saving… ⇒ Ukladám…
+Scheduled tasks ⇒ Pravidelné úlohy
+Search ⇒ Hľadať
+Search for a movie or series ⇒ Hľadať film alebo seriál
+Search for another title ⇒ Hľadať iný titul
+Search for missing titles automatically ⇒ Automatické hľadanie chýbajúcich
+Search for the movie ⇒ Hľadať film
+Search missing ⇒ Hľadať chýbajúce
+Search on ⇒ Hľadať na
+Searches ⇒ Hľadania
+Searches per 24 hours ⇒ Hľadaní za 24 hodín
+Searches the trackers every 6 hours for older titles you are missing. ⇒ Každých 6 hodín hľadá na trackeroch staršie tituly, ktoré ti chýbajú.
+Searching ⇒ Hľadanie
+Searching the tracker… ⇒ Hľadám na trackeri…
+Searching… ⇒ Hľadám…
+Season ⇒ Séria
+Seed after download ⇒ Seedovať po stiahnutí
+Seed to ratio ⇒ Seedovať do pomeru
+seeders ⇒ zdrojov
+Seeding ⇒ Seeduje sa
+Select ⇒ Vybrať
+Select seasons ⇒ Vybrať série
+Selected episodes ⇒ Podľa výberu epizód
+Selected titles ⇒ Vybrané tituly
+Selected: ⇒ Vybrané:
+Semi-private ⇒ Polosúkromné
+Sent to download ⇒ Odoslané na stiahnutie
+separated by commas ⇒ oddelené čiarkou
+Series ⇒ Seriály
+Series in the library ⇒ Seriály v knižnici
+Series only ⇒ Len seriály
+Series: ⇒ Seriály:
+Services ⇒ Služby
+Settings ⇒ Nastavenia
+several ⇒ viaceré
+Shift ⇒ Posunúť
+Show by status ⇒ Zobraziť podľa stavu
+Show movie ⇒ Zobraziť film
+Show series ⇒ Zobraziť seriál
+shown ⇒ zobrazené
+Sign in ⇒ Prihlásiť
+Sign in in the Plex window, then come back here. ⇒ Prihlás sa v okne Plexu a potom sa vráť sem.
+Sign in with a passkey ⇒ Prihlásiť sa cez passkey
+Sign in with Face ID, Touch ID or a PIN instead of a password. ⇒ Prihlásiš sa cez Face ID, Touch ID alebo PIN namiesto hesla.
+Sign in with Plex ⇒ Prihlásiť sa cez Plex
+Sign out ⇒ Odhlásiť sa
+Sign-in ⇒ Prihlásenie
+Sign-in from outside is not set up. ⇒ Prihlásenie zvonka nie je nastavené.
+Signed-in devices ⇒ Prihlásené zariadenia
+Signing in will also work from the internet. After turning this on, check over mobile data that it is really required. ⇒ Prihlásenie bude fungovať aj z internetu. Po zapnutí si z mobilných dát over, že sa naozaj pýta.
+Signing in… ⇒ Prihlasujem sa…
+Similar ⇒ Podobné
+Size ⇒ Veľkosť
+Slovak ⇒ slovenčina
+Someone added them directly in the torrent client. Once assigned to a title, they are saved to the library. ⇒ Pridal ich niekto priamo v torrent klientovi. Po priradení k titulu sa uložia do knižnice.
+Sort ⇒ Zoradiť
+Source ⇒ Zdroj
+Sources and lists ⇒ Zdroje a zoznamy
+Space is running out or the disk is not available. ⇒ Dochádza miesto alebo disk nie je dostupný.
+Spanish ⇒ španielčina
+Specials ⇒ Špeciály
+Status ⇒ Stav
+Stop and delete ⇒ Ukončiť a zmazať
+Stop monitoring ⇒ Prestať sledovať
+Stop monitoring the season ⇒ Nesledovať sériu
+Stop seeding too ⇒ Ukončiť aj seedovanie
+Stop the slideshow ⇒ Zastaviť striedanie
+Subscribe to everything ⇒ Odoberať všetko
+Subtitles ⇒ Titulky
+Subtitles in the file ⇒ Titulky v súbore
+Sync every hour ⇒ Synchronizovať každú hodinu
+Sync now ⇒ Synchronizovať teraz
+Test ⇒ Vyskúšať
+Test and save ⇒ Vyskúšať a uložiť
+Testing… ⇒ Skúšam…
+Text from the image ⇒ Text z obrázka
+The address contains your key, do not send it to anyone. You get a new one after changing the password. ⇒ V adrese je tvoj kľúč, nikomu ju neposielaj. Nový dostaneš po zmene hesla.
+The backup is fine and can be restored ⇒ Záloha je v poriadku, dá sa z nej obnoviť
+The browser blocked the window. ⇒ Prehliadač okno zablokoval.
+The change could not be saved. ⇒ Zmenu sa nepodarilo uložiť.
+The database is restored ⇒ Databáza je obnovená
+The default, also used by automation. Off: once saved, the torrent and its downloaded files are deleted. ⇒ Predvolená voľba, platí aj pre automatiku. Vypnuté: po uložení sa torrent zmaže aj zo stiahnutých.
+The delay applies to automation only. 0 means download at once. A version that reaches the profile cutoff is always downloaded at once. ⇒ Odklad platí len pre automatiku. 0 znamená stiahnuť hneď. Verzia, ktorá dosiahne hranicu profilu, sa stiahne vždy hneď.
+The episodes you have now will move to the trash. ⇒ Epizódy, ktoré máš teraz, sa presunú do koša.
+The file is in the trash and is no longer monitored ⇒ Súbor je v koši a titul sa preň nesleduje
+The file you have now will move to the trash. ⇒ Súbor, ktorý máš teraz, sa presunie do koša.
+The files are in the trash ⇒ Súbory sú v koši
+The files stay on the disk. ⇒ Súbory ostanú na disku.
+The folder is removed, the files stayed on the disk ⇒ Priečinok je odobratý, súbory ostali na disku
+The library is empty. Add a title, or load what you already have on disk in Movies and Series with Check. ⇒ Knižnica je prázdna. Pridaj titul, alebo vo Filmoch a Seriáloch cez Skontrolovať načítaj, čo už máš na disku.
+The library, history and settings go back to the state in the backup. The current state is backed up first. ⇒ Knižnica, história a nastavenia sa vrátia do stavu zo zálohy. Súčasný stav sa najprv zálohuje.
+The move is running, see Events for the result ⇒ Presun beží, výsledok uvidíš v Udalostiach
+The movie is not in the library yet. ⇒ Film v knižnici ešte nie je.
+The name could not be parsed. ⇒ Názov sa nepodarilo rozobrať.
+The name of the version being downloaded. ⇒ Názov verzie, ktorá sa sťahuje.
+The passkey is added ⇒ Passkey je pridaný
+The password is not stored. The account must be an administrator in Jellyfin. ⇒ Heslo sa neukladá. Účet musí byť v Jellyfine správca.
+The passwords do not match ⇒ Heslá nie sú rovnaké
+The Replace button downloads the new version and then moves yours to the trash. ⇒ Tlačidlo Nahradiť stiahne novú verziu a tú tvoju potom presunie do koša.
+The server did not answer correctly. ⇒ Server neodpovedal správne.
+The server is idle, waiting for the next task. ⇒ Server teraz nič nerobí, čaká na ďalšiu úlohu.
+The sign-in was cancelled ⇒ Prihlásenie bolo zrušené
+The text did not match, try a new image. ⇒ Text nesedel, skús nový obrázok.
+The title is removed from the library. It has no video there, anything left in its folder goes to the trash. ⇒ Titul sa odoberie z knižnice. Video v nej nemá, prípadný zvyšok priečinka pôjde do koša.
+The title stays in the library but is no longer monitored. ⇒ Titul ostane v knižnici, ale prestane sa sledovať.
+The titles stay but are no longer monitored. The files go to the trash. ⇒ Tituly ostanú, ale prestanú sa sledovať. Súbory idú do koša.
+The TMDB token is missing, adding does not work. ⇒ Chýba token TMDB, pridávanie nefunguje.
+The torrent client is not connected yet ⇒ Torrent klient ešte nie je pripojený
+The torrent client reports an error. Check the free disk space. ⇒ Torrent klient hlási chybu. Skontroluj voľné miesto na disku.
+The torrent is deleted once saved to the library ⇒ Po uložení do knižnice sa torrent zmaže
+The tracker found nothing. ⇒ Tracker nič nenašiel.
+The tracker has not been used yet. ⇒ Tracker sa ešte nepoužil.
+The tracker works, found ⇒ Tracker funguje, našiel
+The trash is empty. Replaced and removed files go here. ⇒ Kôš je prázdny. Idú sem nahradené a odstránené súbory.
+The version is in the trash ⇒ Verzia je v koši
+The Watchlist can be turned on after you sign in with Plex. ⇒ Watchlist sa dá zapnúť až po prihlásení cez Plex.
+The Watchlist needs you to sign in once more ⇒ Na Watchlist sa treba ešte raz prihlásiť
+The whole database including settings and tracker sign-ins. Video files are not in it. ⇒ Celá databáza vrátane nastavení a prístupov k trackerom. Súbory s videami v nej nie sú.
+There is no file here. ⇒ Žiadny súbor tu nie je.
+There is no such title in the library, add it first. ⇒ Taký titul v knižnici nie je, najprv ho pridaj.
+There is no such tracker on the list. ⇒ Taký tracker v zozname nie je.
+There is no video in the folder. ⇒ V priečinku nie je žiadne video.
+There is no video in the torrent. ⇒ V torrente nie je žiadne video.
+These files are already in the library. Stopping deletes the torrent and its downloaded files, the library stays. ⇒ Tieto súbory už v knižnici sú. Po ukončení sa zmaže torrent aj súbory v stiahnutých, knižnica ostane.
+They are refreshed once a day, just like the disk check. ⇒ Raz denne sa doplnia samy, rovnako ako kontrola disku.
+This can be turned on after Plex and Trakt are connected. ⇒ Zapnúť sa dá až po pripojení Plexu a Traktu.
+This can be turned on after Plex is connected. ⇒ Zapnúť sa dá až po pripojení Plexu.
+This can be turned on after Trakt is connected. ⇒ Zapnúť sa dá až po pripojení Traktu.
+This collection is not loaded yet, try again in a few minutes. ⇒ Táto kolekcia ešte nie je načítaná, skús to o pár minút.
+this device ⇒ toto zariadenie
+This device already has a passkey ⇒ Toto zariadenie už passkey má
+This page will notice when you allow access. ⇒ Stránka sama zistí, keď prístup povolíš.
+This product uses the TMDB API but is not endorsed or certified by TMDB. Missing episode data is supplied by ⇒ Tento produkt používa TMDB API, ale nie je schválený ani certifikovaný spoločnosťou TMDB. Chýbajúce údaje o epizódach dopĺňa
+This series is already in the library, the episodes will move to it ⇒ Tento seriál už v knižnici je, epizódy sa presunú k nemu
+This version is blocked, no other suitable one was found ⇒ Táto verzia je zablokovaná, iná vhodná sa nenašla
+Tier ⇒ Stupeň
+Title ⇒ Názov
+Title and files ⇒ Titul aj súbory
+Title data ⇒ Údaje o tituloch
+Title deleted ⇒ Titul je vymazaný
+Title deleted, the files are in the trash ⇒ Titul je vymazaný, súbory sú v koši
+Title name ⇒ Názov titulu
+Titles added: ⇒ Pridané tituly:
+Titles and files ⇒ Tituly aj súbory
+Titles stay where they are. New ones keep going to the main folder. ⇒ Tituly ostanú tam, kde sú. Novo pridané pôjdu naďalej do hlavného priečinka.
+TMDB is connected. ⇒ TMDB je pripojené.
+TMDB list ⇒ Zoznam z TMDB
+TMDB rating ⇒ Hodnotenie TMDB
+TMDB, popular ⇒ TMDB, obľúbené
+TMDB, top rated ⇒ TMDB, najlepšie hodnotené
+TMDB, trending now ⇒ TMDB, teraz populárne
+To choose from: ⇒ Na výber:
+To the top ⇒ Na začiatok
+To trash ⇒ Do koša
+Token ⇒ Token
+Torrent client ⇒ Torrent klient
+Torrent deleted outside Ransackarr ⇒ Torrent zmazaný mimo Ransackarru
+Torrent deleted with its downloaded files ⇒ Torrent zmazaný aj so stiahnutými súbormi
+Tracker name ⇒ Názov trackera
+Tracker removed ⇒ Tracker je odobratý
+Trackers ⇒ Trackery
+Trakt Client ID ⇒ Client ID z Traktu
+Trakt is connected ⇒ Trakt je pripojený
+Trakt list ⇒ Zoznam z Traktu
+Trash ⇒ Kôš
+trashed ⇒ presunuté
+Trial run ⇒ Skúška nanečisto
+Trial run, nothing was changed ⇒ Skúška nanečisto, nič sa nezmenilo
+Try a name ⇒ Vyskúšať názov
+Try again ⇒ Skúsiť znova
+Try another name ⇒ Skús iný názov
+Try another version ⇒ Skúsiť inú verziu
+Turn on the web interface in uTorrent under Advanced, Web UI. ⇒ V uTorrente zapni webové rozhranie v časti Advanced, Web UI.
+turned off ⇒ vypnuté
+TV series ⇒ Seriál
+Type ⇒ Druh
+Type the text from the image ⇒ Opíš text z obrázka
+Ukrainian ⇒ ukrajinčina
+Unidentified videos ⇒ Neurčené videá
+unknown ⇒ neznáme
+Unknown device ⇒ Neznáme zariadenie
+Unmonitored episodes missing ⇒ Chýbajú nesledované epizódy
+unmonitored: ⇒ nesledované:
+up ⇒ vyššie
+Up one level ⇒ O úroveň vyššie
+Upgrade quality ⇒ Vylepšovať kvalitu
+uploaded ⇒ odoslané
+Use for movies ⇒ Použiť pre filmy
+Use for series ⇒ Použiť pre seriály
+Username and password ⇒ Meno a heslo
+Uses the address and key entered below. ⇒ Použije sa adresa a kľúč zadané nižšie.
+Value ⇒ Hodnota
+Verify ⇒ Overiť
+Verifying… ⇒ Overujem…
+Version ⇒ Verzia
+Version choice ⇒ Výber verzie
+version older than 0.8 ⇒ verzia staršia než 0.8
+Version scoring ⇒ Bodovanie verzií
+Version, news, title data ⇒ Verzia, novinky, údaje o tituloch
+Versions to download ⇒ Verzie na stiahnutie
+Video ⇒ Obraz
+videos: ⇒ videá:
+votes) ⇒ hlasov)
+Wait for a better version (hours since release) ⇒ Čakať na lepšiu verziu (hodiny od vydania)
+Wait for an answer (seconds) ⇒ Čakať na odpoveď (sekundy)
+Waiting cancelled ⇒ Čakanie je zrušené
+Waiting for a better version ⇒ Čaká na lepšiu verziu
+Waiting for the torrent client ⇒ Čaká sa na torrent klienta
+Warnings and errors ⇒ Upozornenia a chyby
+Watched ⇒ Videné
+watched: ⇒ videné:
+Webhook address ⇒ Adresa webhooku
+Welcome ⇒ Vitaj
+What is new ⇒ Čo je nové
+What is new since version ⇒ Čo pribudlo od verzie
+What is scored ⇒ Čo sa boduje
+What is sent to Discord ⇒ Čo sa posiela na Discord
+What to monitor ⇒ Čo sledovať
+What to search for ⇒ Čo sa má hľadať
+What to send ⇒ Čo posielať
+What you add or remove on one side also changes on the other. ⇒ Čo na jednej strane pridáš alebo odoberieš, zmení sa aj na druhej.
+What you watched, how you rated it and what is on your Watchlist will be the same in both places. Watched items and ratings are never removed. ⇒ Čo si videl, ako si hodnotil a čo máš na Watchliste, bude na oboch miestach rovnaké. Videné ani hodnotenia sa nikdy nemažú.
+When moving to another disk, the original stays in the trash. ⇒ Pri presune na iný disk ostane originál v koši.
+When they differ, the newer change wins. On the first run Plex takes priority. ⇒ Keď sa líšia, platí novšia zmena. Pri prvom spustení má prednosť Plex.
+When to use the tracker ⇒ Kedy tracker použiť
+Which qualities may be downloaded and in what order. No upgrades once the cutoff is reached. ⇒ Ktoré kvality sa smú stiahnuť a v akom poradí. Po dosiahnutí hranice sa už nevylepšuje.
+Whole folders go to the trash. ⇒ Celé priečinky idú do koša.
+Will be downloaded ⇒ Stiahne sa
+With less free space than this, automation stops downloading and the Status page shows an error. You can still download anything yourself. ⇒ Keď je na disku menej voľného miesta, automatika prestane sťahovať a na stránke Stav sa ukáže chyba. Ručne stiahneš ďalej čokoľvek.
+within a minute ⇒ do minúty
+Word in the name ⇒ Slovo v názve
+Working ⇒ Pracujem
+Working, it may take a minute… ⇒ Pracujem, môže to trvať aj minútu…
+Working, this can take a few minutes… ⇒ Pracujem, môže to trvať aj niekoľko minút…
+Working… ⇒ Pracujem…
+Year ⇒ Rok
+Yes ⇒ Áno
+You already have this movie: ⇒ Tento film už máš:
+You are signed in from outside. The account can only be changed from the home network. ⇒ Si prihlásený zvonka. Účet sa dá meniť len z domácej siete.
+You can add Ransackarr to your home screen, it then opens like an app. On iPhone, tap Share in Safari and choose Add to Home Screen. The phone must be on home Wi-Fi or connected through VPN. ⇒ Ransackarr si môžeš pridať na plochu, otvorí sa potom ako aplikácia. Na iPhone v Safari ťukni na Zdieľať a vyber Pridať na plochu. Telefón musí byť doma na Wi-Fi alebo cez VPN.
+You can also run both tasks yourself. “Check latest” (RSS Sync in Radarr) looks at the newest releases on the trackers and picks what you are missing. “Search missing” searches for each missing title separately. ⇒ Obe úlohy si môžeš spustiť aj ručne. „Prejsť najnovšie“ (v Radarri RSS Sync) pozrie posledné releasy na trackeroch a vyberie z nich to, čo ti chýba. „Hľadať chýbajúce“ hľadá každý chýbajúci titul zvlášť.
+You can connect without a token when the address of Ransackarr is listed in Plex under Settings, Network, List of IP addresses and networks that are allowed without auth. ⇒ Bez tokenu sa pripojíš, keď je adresa Ransackarru v Plexe v časti Settings, Network, List of IP addresses and networks that are allowed without auth.
+You can use: ⇒ Použiť môžeš:
+you delete them there yourself ⇒ zmažeš ich tam ručne
+You have no account yet, so only networks without a password can get in. ⇒ Účet ešte nemáš, preto sa sem dá dostať len zo sietí bez hesla.
+You have now ⇒ Teraz máš
+You sign in directly on the Plex page, Ransackarr never sees your password. The Watchlist works only this way. ⇒ Prihlásiš sa priamo na stránke Plexu, Ransackarr tvoje heslo neuvidí. Len takto funguje aj Watchlist.
+Your address is now ⇒ Tvoja adresa je teraz
+‹ All collections ⇒ ‹ Všetky kolekcie
+‹ Back to results ⇒ ‹ Späť na výsledky
+disk ⇒ disk
+not allowed ⇒ nevyhovuje
+!>Step ${at + 1} of ${ids.length}< ⇒ >Krok ${at + 1} z ${ids.length}<
+Ransackarr finds, downloads and sorts your movies and series. A few steps and it is ready. Anything you skip can be set later in Settings. ⇒ Ransackarr hľadá, sťahuje a triedi tvoje filmy a seriály. Stačí pár krokov. Čo preskočíš, nastavíš neskôr v Nastaveniach.
+Names, posters and descriptions come from TMDB. Titles cannot be added without it. ⇒ Názvy, plagáty a popisy sú z TMDB. Bez neho sa tituly nedajú pridávať.
+Ransackarr sends downloads to it. Both must see the same downloads folder. ⇒ Ransackarr mu posiela sťahovania. Obaja musia vidieť ten istý priečinok so stiahnutými súbormi.
+Where your movies and series are and what happens to finished downloads. ⇒ Kde máš filmy a seriály a čo sa stane s hotovými súbormi.
+These are the folders inside the container. You choose what they lead to in the container settings. ⇒ Toto sú priečinky vnútri kontajnera. Kam vedú, určíš v nastaveniach kontajnera.
+Folders ⇒ Priečinky
+Finished downloads ⇒ Hotové sťahovania
+This is where Ransackarr searches. Add the ones you have an account on, or a public one. ⇒ Tu Ransackarr hľadá. Pridaj tie, na ktorých máš účet, alebo niektorý verejný.
+All set ⇒ Hotovo
+These are optional, you can come back to them at any time. ⇒ Toto je nepovinné, môžeš sa k tomu kedykoľvek vrátiť.
+API Read Access Token ⇒ Token API Read Access Token
+The token is free. Create an account on themoviedb.org, open Settings, API and copy the long API Read Access Token. ⇒ Token je zadarmo. Vytvor si účet na themoviedb.org, otvor Settings, API a skopíruj dlhý API Read Access Token.
+Open TMDB ⇒ Otvoriť TMDB
+Open Ransackarr ⇒ Otvoriť Ransackarr
+Continue ⇒ Pokračovať
+Skip the introduction ⇒ Preskočiť úvod
+Show the introduction ⇒ Zobraziť úvod
+Require audio: ⇒ Vyžadovať zvuk:
+Require preferred audio ⇒ Vyžadovať zvolený jazyk zvuku
+Name in any language ⇒ Názov v ľubovoľnom jazyku
+Type the name of a movie or series. ⇒ Napíš názov filmu alebo seriálu.
+In my audio languages ⇒ V mojich jazykoch zvuku
+Audio languages ⇒ Jazyky zvuku
+Versions in these languages are preferred, the first one the most. For every title you can also require one of them. A version without a stated language counts as English. ⇒ Verzie v týchto jazykoch majú prednosť, prvý jazyk najväčšiu. Pri každom titule môžeš niektorý z nich aj vyžadovať. Verzia bez uvedeného jazyka sa berie ako anglická.
+First choice ⇒ Prvá voľba
+Second choice ⇒ Druhá voľba
+Third choice ⇒ Tretia voľba
+Quality and languages ⇒ Kvalita a jazyky
+Audio languages, profiles, version scoring ⇒ Jazyky zvuku, profily, bodovanie verzií
+[server]
+Audio language not stated ⇒ Jazyk zvuku nie je uvedený
+Not in your audio languages ⇒ Nie je v tvojich jazykoch zvuku
+Choose at least one known audio language ⇒ Vyber aspoň jeden známy jazyk zvuku
+3D version ⇒ 3D verzia
+{}p instead of {}p ⇒ {}p namiesto {}p
+{} is not in the profile {} ⇒ {} nie je v profile {}
+{} is in {}{} ⇒ {} je v {}{}
+TMDB is connected ⇒ TMDB je pripojené
+This is the short API key, copy the API Read Access Token below it ⇒ Toto je krátky API kľúč, skopíruj API Read Access Token pod ním
+The TMDB token is not valid ⇒ Token TMDB je neplatný
+TMDB does not answer, try again in a moment ⇒ TMDB neodpovedá, skús to o chvíľu
+with a password ⇒ heslom
+with a passkey ⇒ passkey
+A backup can run every 0 to 30 days and 1 to 100 can be kept ⇒ Záloha môže byť každých 0 až 30 dní a ostať ich môže 1 až 100
+A bracket is missing in the name pattern ⇒ Vo vzore mena chýba zátvorka
+A downloaded file is being saved right now, try again in a moment ⇒ Práve sa ukladá stiahnutý súbor, skús to o chvíľu
+A new version of Ransackarr is out: {} ⇒ Vyšla nová verzia Ransackarru {}
+A passkey only works on a domain with HTTPS, not on an IP address ⇒ Passkey funguje len na doméne s HTTPS, nie na IP adrese
+A season can only be deleted with its files ⇒ Sériu sa dá zmazať len so súbormi
+A sync is already running ⇒ Synchronizácia už beží
+A system folder cannot be used ⇒ Systémový priečinok sa nedá použiť
+A whole disk cannot be used as a library ⇒ Celý disk sa ako knižnica použiť nedá
+Action ⇒ Akčný
+Action & Adventure ⇒ Akčný a Dobrodružný
+Add a passkey first ⇒ Najprv si pridaj passkey
+Added: {} ⇒ Pridané: {}
+Adventure ⇒ Dobrodružný
+Allow the password sign-in first, otherwise you could not get in from outside ⇒ Najprv povoľ prihlásenie heslom, inak by si sa zvonka nedostal
+Animation ⇒ Animovaný
+Animation direction ⇒ Animácia
+Another file already has this name ⇒ Také meno už má iný súbor
+Another season ⇒ Iná séria
+Another title from the library ⇒ Iný titul z knižnice
+Answers ⇒ Odpovedá
+Art Direction ⇒ Umelecké vedenie
+Assign at least one file ⇒ Priraď aspoň jeden súbor
+Automatic backup is off and there is no backup ⇒ Automatická záloha je vypnutá a žiadna záloha nie je
+Automatic backup is off, the last one was {} days ago ⇒ Automatická záloha je vypnutá, posledná pred {} dňami
+Backing up the database ⇒ Zálohujem databázu
+Backup ⇒ Záloha
+Backup created: {} ⇒ Vytvorená záloha {}
+Changes are sent as JSON ⇒ Zmeny sa posielajú ako JSON
+Characters ⇒ Postavy
+Checking the disk ⇒ Kontrolujem disk
+Checking the latest releases ⇒ Prechádzam najnovšie releasy
+Cinema recording ⇒ Nahrávka z kina
+Cinematography ⇒ Kamera
+Cloudflare may protect this tracker. If the test fails, enter a FlareSolverr address in settings. ⇒ Tracker môže chrániť Cloudflare. Ak skúška neprejde, zadaj v nastaveniach adresu FlareSolverr.
+Comedy ⇒ Komédia
+Comparing Plex and Trakt ⇒ Porovnávam Plex a Trakt
+Composer ⇒ Hudba
+Connected, libraries: {} ⇒ Pripojený, počet knižníc: {}
+Copy the cookie from your browser: sign in to the tracker, open the developer tools, the Network tab, reload the page and copy the whole Cookie header from the first request. ⇒ Cookie skopíruješ z prehliadača: prihlás sa na tracker, otvor nástroje pre vývojárov, záložku Sieť, obnov stránku a z prvej požiadavky skopíruj celú hlavičku Cookie.
+Costume Design ⇒ Kostýmy
+Create an account first ⇒ Najprv si vytvor účet
+Creator ⇒ Tvorca
+Crime ⇒ Krimi
+Data refresh ⇒ Obnova údajov
+Database backup ⇒ Záloha databázy
+Delay ⇒ Odklad
+Deleted in Ransackarr ⇒ Zmazané v Ransackarri
+Deluge has no server connected ⇒ Deluge nemá pripojený žiadny server
+Deluge reports: {} ⇒ Deluge hlási: {}
+Device {} signed in from {} (password) ⇒ Prihlásené zariadenie {} z {} (heslo)
+Device {} signed in from {} ({}) ⇒ Prihlásené zariadenie {} z {} ({})
+different numbering, season {} is not filled in ⇒ iné číslovanie, nedopĺňa sa séria {}
+Discord returned status {} ⇒ Discord vrátil stav {}
+Documentaries ⇒ Dokumenty
+Documentary ⇒ Dokumentárny
+Does not contain the wanted episode ⇒ Neobsahuje hľadanú epizódu
+download folder ⇒ priečinok sťahovania
+Downloaded files ⇒ Stiahnuté súbory
+Downloading {}: {} ⇒ Sťahuje sa {}: {}
+Downloads ⇒ Sťahovania
+Drama ⇒ Dráma
+dubbing by category ⇒ dabing podľa kategórie
+Editing ⇒ Strih
+Emptying the trash ⇒ Vyprázdnenie koša
+Enable the Label plugin in Deluge, without it the torrents cannot be told apart ⇒ V Deluge zapni doplnok Label, bez neho sa torrenty nedajú rozlíšiť
+Enter the list as name/list or its trakt.tv address ⇒ Zadaj zoznam ako meno/zoznam alebo jeho adresu na trakt.tv
+Enter the number or address of a TMDB list ⇒ Zadaj číslo alebo adresu zoznamu z TMDB
+Enter the source address ⇒ Zadaj adresu zdroja
+Enter your current password too ⇒ Zadaj aj terajšie heslo
+Executive Producer ⇒ Výkonná produkcia
+Family ⇒ Rodinný
+Fantasy ⇒ Fantasy
+File {} is not fully downloaded ⇒ Súbor {} nie je stiahnutý celý
+files ⇒ súbory
+Files renamed: {} ⇒ Premenované súbory: {}
+FlareSolverr did not open the tracker ⇒ FlareSolverr tracker neotvoril
+FlareSolverr does not answer ⇒ FlareSolverr neodpovedá
+FlareSolverr returned an invalid answer ⇒ FlareSolverr vrátil neplatnú odpoveď
+Folder {} already has such a file ⇒ V priečinku {} už taký súbor je
+Folder {} cannot be read ⇒ Priečinok {} sa nedá prečítať
+Folder {} could not be moved to the trash ⇒ Priečinok {} sa nepodarilo presunúť do koša
+Forbidden word “{}” ⇒ Zakázané slovo „{}“
+Higher resolution, you have {} ⇒ Vyššie rozlíšenie, máš {}
+History ⇒ Historický
+Horror ⇒ Horor
+In sync ⇒ Zosúladené
+In the library: {} ⇒ V knižnici: {}
+Internal server error ⇒ Vnútorná chyba servera
+Invalid address in the tracker definition ⇒ Neplatná adresa v definícii trackera
+Invalid answer from the browser ⇒ Neplatná odpoveď prehliadača
+Invalid backup name ⇒ Neplatné meno zálohy
+Invalid choice ⇒ Neplatná voľba
+invalid database path ⇒ neplatná cesta databázy
+Invalid folder ⇒ Neplatný priečinok
+invalid network: {} ⇒ neplatná sieť: {}
+invalid path ⇒ neplatná cesta
+Invalid path ⇒ Neplatná cesta
+Invalid path {} ⇒ Neplatná cesta {}
+Invalid profile identifier ⇒ Neplatné označenie profilu
+Invalid search ⇒ Neplatné hľadanie
+Invalid setting value ⇒ Neplatná hodnota nastavenia
+Invalid settings ⇒ Neplatné nastavenia
+invalid target ⇒ neplatný cieľ
+Invalid title folder ⇒ Neplatný priečinok titulu
+invalid trash ⇒ neplatný kôš
+Invalid trash item ⇒ Neplatná položka koša
+It contains several large videos, pick the right one yourself ⇒ Obsahuje viac veľkých videí, vyber správne ručne
+It could not be deleted from the trash ⇒ Z koša sa nepodarilo zmazať
+It does not have the last backup yet ⇒ Posledná záloha v nej ešte nie je
+It has the last backup too ⇒ Obsahuje aj poslednú zálohu
+It is a series ⇒ Je to seriál
+It is in the library, but the torrent could not be deleted: {} ⇒ V knižnici je, ale torrent sa nepodarilo zmazať: {}
+It is no longer in the trash ⇒ V koši to už nie je
+Jackett, Prowlarr or another source with its own address ⇒ Jackett, Prowlarr alebo iný zdroj s vlastnou adresou
+Jellyfin does not answer ⇒ Jellyfin neodpovedá
+Jellyfin is not set up ⇒ Jellyfin nie je nastavený
+Jellyfin is still starting ⇒ Jellyfin sa ešte len spúšťa
+Jellyfin redirects elsewhere, enter its final address ⇒ Jellyfin presmerúva inam, zadaj jeho konečnú adresu
+Jellyfin refused the API key ⇒ Jellyfin odmietol API kľúč
+Jellyfin refused the sign-in ⇒ Jellyfin odmietol prihlásenie
+Jellyfin returned an unknown answer ⇒ Jellyfin vrátil neznámu odpoveď
+Jellyfin returned status {} ⇒ Jellyfin vrátil stav {}
+Larger than {} GB ⇒ Väčší ako {} GB
+Last backup today ⇒ Posledná záloha dnes
+Last backup {} days ago ⇒ Posledná záloha pred {} dňami
+library folder ⇒ priečinok knižnice
+List {} ⇒ Zoznam {}
+Lists ⇒ Zoznamy
+Lower resolution, you have {} ⇒ Nižšie rozlíšenie, máš {}
+Many titles disappeared from the Watchlist at once ({}), nothing was removed ⇒ Z Watchlistu zmizlo naraz veľa titulov ({}), nič som neodobral
+Message sent ⇒ Správa odoslaná
+Move ⇒ Presun
+Moved: {} ⇒ Presunuté: {}
+Moved: {}, left in the original folder: {} ⇒ Presunuté: {}, v pôvodnom priečinku ostalo: {}
+Movies ⇒ Filmy
+Movies /{} ⇒ Filmy /{}
+Movies 3D ⇒ Filmy 3D
+Movies Blu-ray ⇒ Filmy Blu-ray
+Movies DVD ⇒ Filmy DVD
+Movies Foreign ⇒ Filmy zahraničné
+Movies HD ⇒ Filmy HD
+Movies Other ⇒ Filmy ostatné
+Movies SD ⇒ Filmy SD
+Movies UHD ⇒ Filmy UHD
+Movies WEB-DL ⇒ Filmy WEB-DL
+moving subtitles to the trash ⇒ presun titulkov do koša
+moving to the trash ⇒ presun do koša
+Moving {} to {} ({}) ⇒ Presúvam {} do {} ({})
+Music ⇒ Hudobný
+Mystery ⇒ Mysteriózny
+Name does not match ⇒ Názov nesedí
+Name matches, but the year is missing ⇒ Názov sedí, ale chýba rok
+Networks without a password were removed ⇒ Siete bez hesla sú zrušené
+Networks without a password: {} ⇒ Siete bez hesla: {}
+new episodes: {} ⇒ nové epizódy: {}
+New version ⇒ Nová verzia
+No answer ⇒ Neodpovedá
+No download link was found on the tracker page ⇒ Na stránke trackera sa nenašiel odkaz na stiahnutie
+No error ⇒ Bez chyby
+no other version found ⇒ iná verzia sa nenašla
+No proxy is entered in settings ⇒ Proxy nie je zadané v nastaveniach
+No seeders ⇒ Bez zdrojov
+No sign-in form was found on the tracker page ⇒ Na stránke trackera sa nenašiel prihlasovací formulár
+No tracker is turned on. Add one on the Indexers page. ⇒ Nie je zapnutý žiadny tracker. Pridáš ho na stránke Indexery.
+None added, there is nowhere to search ⇒ Žiadny nie je pridaný, nie je kde hľadať
+None needs your attention ⇒ Žiadne nečaká na zásah
+Not better than {} ⇒ Nie je lepší ako {}
+Not connected ⇒ Nie je pripojený
+Not found ⇒ Nenašlo sa
+Not found: {} ⇒ Nenašlo sa: {}
+Not set up ⇒ Nie je nastavený
+Not stated ⇒ Neuvedená
+Nothing monitored is missing here ⇒ Nič sledované tu nechýba
+Nothing new ⇒ Nič nové nepribudlo
+Nothing to search for, nothing aired is missing ⇒ Nie je čo hľadať, nič odvysielané nechýba
+Nothing was moved, you already have these episodes or they cannot be identified ⇒ Nič sa nepresunulo, tieto epizódy už máš alebo sa nedajú určiť
+Novel ⇒ Predloha
+Off the Plex Watchlist ⇒ Preč z Watchlistu v Plexe
+Off the Trakt Watchlist ⇒ Preč z Watchlistu v Trakte
+One episode is picked twice ⇒ Jedna epizóda je vybraná dvakrát
+Only a title added in Ransackarr that has no file yet can be removed ⇒ Odobrať sa dá len titul pridaný v Ransackarri, ktorý ešte nemá súbor
+Only {} seeders ⇒ Len {} zdrojov
+Passkey added, {} ⇒ Pridaný passkey, {}
+Permission missing: {} ⇒ Chýba oprávnenie: {}
+Pick an episode ⇒ Vyber epizódu
+Pick one file for a movie ⇒ Pre film vyber jeden súbor
+Plex did not refresh the library (status {}) ⇒ Plex knižnicu neobnovil (stav {})
+Plex did not return the whole library ⇒ Plex nevrátil celú knižnicu
+Plex does not answer ⇒ Plex neodpovedá
+Plex does not know: {} ⇒ Plex nepozná: {}
+Plex is not set up ⇒ Plex nie je nastavený
+Plex refused access (status {}) ⇒ Plex odmietol prístup (stav {})
+Plex returned an unknown answer ⇒ Plex vrátil neznámu odpoveď
+plex.tv did not return the servers (status {}) ⇒ plex.tv nevrátil servery (stav {})
+plex.tv did not start the sign-in (status {}) ⇒ plex.tv prihlásenie nezačal (stav {})
+plex.tv does not answer ⇒ plex.tv neodpovedá
+plex.tv returned an unknown answer ⇒ plex.tv vrátil neznámu odpoveď
+plex.tv returned status {} ⇒ plex.tv vrátil stav {}
+Points must be -1000 to 1000 ⇒ Body musia byť od -1000 do 1000
+Producer ⇒ Produkcia
+Production Design ⇒ Výprava
+Profile {} is still in use ⇒ Profil {} sa ešte používa
+Prowlarr does not answer ⇒ Prowlarr neodpovedá
+Prowlarr is not set up ⇒ Prowlarr nie je nastavený
+Prowlarr refused the API key ⇒ Prowlarr odmietol API kľúč
+Prowlarr returned an invalid answer ⇒ Prowlarr vrátil neplatnú odpoveď
+Prowlarr returned status {} ⇒ Prowlarr vrátil stav {}
+qBittorrent did not accept the torrent (status {}) ⇒ qBittorrent torrent neprijal (stav {})
+qBittorrent did not create the category (status {}) ⇒ qBittorrent kategóriu nevytvoril (stav {})
+qBittorrent did not move the torrents (status {}) ⇒ qBittorrent torrenty nepresunul (stav {})
+qBittorrent did not remove the old category (status {}) ⇒ qBittorrent starú kategóriu nezrušil (stav {})
+qBittorrent did not return the categories (status {}) ⇒ qBittorrent nevrátil kategórie (stav {})
+qBittorrent did not return the files (status {}) ⇒ qBittorrent nevrátil súbory (stav {})
+qBittorrent does not answer ⇒ qBittorrent neodpovedá
+qBittorrent is not set up ⇒ qBittorrent nie je nastavený
+qBittorrent refused the API key (status {}) ⇒ qBittorrent odmietol API kľúč (stav {})
+qBittorrent refused the sign-in ⇒ qBittorrent odmietol prihlásenie
+qBittorrent requires a sign-in (status {}) ⇒ qBittorrent vyžaduje prihlásenie (stav {})
+qBittorrent returned status {} ⇒ qBittorrent vrátil stav {}
+qBittorrent saves to {}, the folder /downloads was expected ⇒ qBittorrent ukladá do {}, čakal sa priečinok /downloads
+Quick Connect is turned off in Jellyfin ⇒ Quick Connect je v Jellyfine vypnutý
+random numbers are not available ⇒ náhodné čísla nie sú dostupné
+Ransackarr cannot write here ⇒ Ransackarr tu nemôže zapisovať
+Ransackarr cannot write to this folder ⇒ Do tohto priečinka Ransackarr nemôže zapisovať
+Ransackarr does not know the sign-in method {} ⇒ Spôsob prihlásenia {} Ransackarr nepozná
+Ransackarr does not know this download ⇒ Toto sťahovanie Ransackarr nepozná
+Ransackarr does not see such a folder ⇒ Taký priečinok Ransackarr nevidí
+Ransackarr is not seeding this torrent ⇒ Tento torrent Ransackarr neseeduje
+Ransackarr version ⇒ Verzia Ransackarru
+Ratings to Plex ⇒ Hodnotenia do Plexu
+Ratings to Trakt ⇒ Hodnotenia do Traktu
+Reading video ⇒ Čítanie videa
+Reading videos, {} left ⇒ Čítam videá, zostáva {}
+Refreshing title data ⇒ Obnovujem údaje o tituloch
+Releases checked: {}, picked: {} ⇒ Pozretých releasov: {}, vybraných: {}
+Resolution not stated ⇒ Rozlíšenie nie je uvedené
+Restoring the database from a backup ⇒ Obnovujem databázu zo zálohy
+Romance ⇒ Romantický
+Running {}, new versions are not checked ⇒ Beží {}, nové verzie sa nekontrolujú
+Running {}, there is no newer one ⇒ Beží {}, novšia nie je
+Same resolution, you have {} ⇒ Rovnaké rozlíšenie, máš {}
+Saving to the library: {} ⇒ Ukladám do knižnice: {}
+Science Fiction ⇒ Vedecko-fantastický
+Screenplay ⇒ Scenár
+Search for missing titles ⇒ Hľadanie chýbajúcich
+Searching for missing titles ⇒ Hľadám chýbajúce
+Searching for {} ⇒ Hľadám {}
+Second backup copy ⇒ Druhá kópia zálohy
+Series ⇒ Seriály
+Series /{} ⇒ Seriály /{}
+Series Foreign ⇒ Seriály zahraničné
+Series HD ⇒ Seriály HD
+Series Other ⇒ Seriály ostatné
+Series SD ⇒ Seriály SD
+Series UHD ⇒ Seriály UHD
+Series WEB-DL ⇒ Seriály WEB-DL
+Server {} cannot be reached from Ransackarr, enter its address manually and sign in again ⇒ Server {} sa z Ransackarru nedá dosiahnuť, zadaj jeho adresu ručne a prihlás sa znova
+Several seasons at once ⇒ Viac sérií naraz
+Sign in ⇒ Prihlás sa
+Sign in with an account that is an administrator in Jellyfin ⇒ Prihlás sa účtom, ktorý je v Jellyfine správca
+Sign-in details are missing ⇒ Chýbajú prihlasovacie údaje
+Sound ⇒ Zvuk
+Sport ⇒ Šport
+Status check ⇒ Kontrola stavu
+Story ⇒ Námet
+Suspiciously small file ⇒ Podozrivo malý súbor
+Syncing Plex and Trakt ⇒ Synchronizujem Plex a Trakt
+table {} ⇒ tabuľka {}
+Test message from Ransackarr ⇒ Skúšobná správa z Ransackarru
+The account already exists, sign in ⇒ Účet už existuje, prihlás sa
+The account can only be changed from the home network ⇒ Účet sa dá meniť len z domácej siete
+The account can only be changed from the local network ⇒ Účet sa dá meniť len z miestnej siete
+The account needs a name ⇒ Účet potrebuje meno
+The answer from the tracker is too large ⇒ Odpoveď trackera je príliš veľká
+The backup archive cannot be read ⇒ Archív zálohy sa nedá prečítať
+The backup could not be copied ⇒ Zálohu sa nepodarilo skopírovať
+The backup could not be deleted ⇒ Zálohu sa nepodarilo zmazať
+The backup could not be written ⇒ Zálohu sa nepodarilo zapísať
+The backup folder could not be created ⇒ Priečinok na zálohy sa nepodarilo vytvoriť
+The backup is from a newer version of Ransackarr ⇒ Záloha je z novšej verzie Ransackarru
+The backup is too large ⇒ Záloha je príliš veľká
+The basic profile is missing ⇒ Chýba základný profil
+The category was not changed ⇒ Kategória sa nezmenila
+The code does not match. You will find it in the container log ⇒ Kód nesedí. Nájdeš ho v logu kontajnera
+The connection works ⇒ Spojenie funguje
+The connection works, libraries: {} ⇒ Spojenie funguje, počet knižníc: {}
+The connection works, qBittorrent {} ⇒ Spojenie funguje, qBittorrent {}
+The connection works, the newest version is {}, running {} ⇒ Spojenie funguje, najnovšia verzia je {}, beží {}
+The connection works, {} {} ⇒ Spojenie funguje, {} {}
+The copy is done, the original could not be moved to the trash ⇒ Kópia je hotová, originál sa nepodarilo presunúť do koša
+the copy is incomplete ⇒ kópia nie je úplná
+The copy of {} is incomplete ⇒ Kópia súboru {} nie je úplná
+The current password is wrong ⇒ Terajšie heslo nesedí
+The daily download limit of {} is used up ⇒ Denný limit stiahnutí z {} je vyčerpaný
+The daily search limit is used up ⇒ Denný limit hľadaní je vyčerpaný
+The data in the backup is inconsistent, nothing was changed ⇒ Údaje v zálohe na seba nenadväzujú, nič sa nezmenilo
+The database could not be copied ⇒ Kópiu databázy sa nepodarilo vytvoriť
+The database in the backup is damaged ⇒ Databáza v zálohe je poškodená
+the database is from a newer version of Ransackarr ⇒ databáza je z novšej verzie Ransackarru
+The database is not stored in a file ⇒ Databáza nie je uložená v súbore
+The database was restored from backup {} ⇒ Databáza je obnovená zo zálohy {}
+The definition cannot be read ⇒ Definícia sa nedá prečítať
+The definition has no rows ⇒ Definícia nemá riadky
+The definition is incomplete ⇒ Definícia nie je úplná
+The definition is missing {} ⇒ Definícii chýba {}
+The delay must be 0 to 720 hours ⇒ Odklad musí byť od 0 do 720 hodín
+The device did not verify that it is you ⇒ Zariadenie neoverilo, že si to ty
+The Discord webhook address must start with https://discord.com/api/webhooks/ ⇒ Adresa Discord webhooku musí začínať https://discord.com/api/webhooks/
+The Discord webhook is not set up ⇒ Discord webhook nie je nastavený
+The disk is full ⇒ Na disku nie je miesto
+The download is already finished ⇒ Sťahovanie je už dokončené
+The download link does not go through Prowlarr ⇒ Odkaz na stiahnutie nevedie cez Prowlarr
+The download was stuck, {}: {} ⇒ Sťahovanie stálo, {}: {}
+The downloaded file is not a valid torrent ⇒ Stiahnutý súbor nie je platný torrent
+The episode could not be told from the new name ⇒ Z nového mena by sa nedala určiť epizóda
+The episode pattern must contain {} ⇒ Vzor epizódy musí obsahovať {}
+The file could not be moved ⇒ Súbor sa nepodarilo presunúť
+The file could not be renamed ⇒ Súbor sa nepodarilo premenovať
+The file could not be restored ⇒ Súbor sa nepodarilo vrátiť
+The file is not on the disk ⇒ Súbor na disku nie je
+The file is outside the download folder ⇒ Súbor je mimo priečinka sťahovania
+The file name is too long ⇒ Názov súboru je pridlhý
+The file {} already exists in the original place ⇒ Na pôvodnom mieste už súbor {} je
+The files could not be assigned: {} ⇒ Súbory sa nepodarilo priradiť: {}
+The first backup is yet to be made ⇒ Prvá záloha sa ešte len vytvorí
+The FlareSolverr address must start with http:// or https:// ⇒ Adresa FlareSolverr musí začínať http:// alebo https://
+The folder already belongs to another title ⇒ Priečinok už patrí inému titulu
+The folder cannot be read ⇒ Priečinok sa nedá prečítať
+The folder could not be created ⇒ Priečinok sa nepodarilo vytvoriť
+The folder could not be moved ⇒ Priečinok sa nepodarilo presunúť
+The folder holds library titles: {}. Only an unused one can be removed. ⇒ V priečinku sú tituly z knižnice: {}. Odobrať sa dá len nepoužívaný.
+The folder is not available ⇒ Priečinok nie je dostupný
+The folder of the movie {} was not found ⇒ Priečinok filmu {} sa nenašiel
+The folder the torrent client saves to is missing ⇒ Chýba priečinok, do ktorého torrent klient ukladá
+The folder was not found ⇒ Priečinok sa nenašiel
+The image has expired, try again ⇒ Obrázok už vypršal, skús to znova
+The image to type out is too large ⇒ Obrázok na opísanie je príliš veľký
+The indexer redirected to an unknown address ⇒ Indexer presmeroval na neznámu adresu
+The Jellyfin address must start with http:// or https:// ⇒ Adresa Jellyfinu musí začínať http:// alebo https://
+The last backup cannot be restored: {} ⇒ Z poslednej zálohy sa nedá obnoviť: {}
+The last backup is {} days old ⇒ Posledná záloha je stará {} dní
+The library folder is mounted read-only ⇒ Priečinok knižnice je pripojený len na čítanie
+The list needs a name ⇒ Zoznam potrebuje meno
+The main folder cannot be removed ⇒ Hlavný priečinok sa odobrať nedá
+The move failed, {}: {} ⇒ Presun zlyhal, {}: {}
+The movie already has the file {} ⇒ Pri filme už súbor {} je
+The movie is not in the library ⇒ Film v knižnici nie je
+The name pattern does not know {} ⇒ Vzor mena nepozná {}
+The name pattern must contain {} ⇒ Vzor mena musí obsahovať {}
+The name pattern must not contain a slash or be longer than 200 characters ⇒ Vzor mena nesmie obsahovať lomku ani byť dlhší než 200 znakov
+The name says {}p, the video is only {}p. The file you already have stayed in place ⇒ Názov uvádza {}p, video má len {}p. Súbor, ktorý už máš, ostal na mieste
+The name would be too long ⇒ Meno by bolo príliš dlhé
+The number of titles must be 1 to 200 ⇒ Počet titulov musí byť od 1 do 200
+The passkey belongs to another address ⇒ Passkey patrí inej adrese
+The passkey signature does not match ⇒ Podpis passkey nesedí
+The password does not work from outside, use a passkey ⇒ Heslom sa zvonka prihlásiť nedá, použi passkey
+The password must have at least 10 characters ⇒ Heslo musí mať aspoň 10 znakov
+The password must not contain the name ⇒ Heslo nesmie obsahovať meno
+The Plex Watchlist did not load completely ⇒ Watchlist z Plexu sa nenačítal celý
+The Plex Watchlist does not answer ⇒ Watchlist Plexu neodpovedá
+The Plex Watchlist returned status {} ⇒ Watchlist Plexu vrátil stav {}
+The priority must be 1 to 50 ⇒ Priorita musí byť od 1 do 50
+The profile needs a name ⇒ Profil potrebuje meno
+The Prowlarr address must start with http:// or https:// ⇒ Adresa Prowlarru musí začínať http:// alebo https://
+The proxy address is not valid ⇒ Adresa proxy nie je platná
+The proxy address must start with http://, https://, socks5:// or socks5h:// ⇒ Adresa proxy musí začínať http://, https://, socks5:// alebo socks5h://
+The qBittorrent address must start with http:// or https:// ⇒ Adresa qBittorrentu musí začínať http:// alebo https://
+The qBittorrent API key is missing ⇒ Chýba API kľúč qBittorrentu
+The qBittorrent category must not be empty ⇒ Kategória pre qBittorrent nesmie byť prázdna
+The release has no download link ⇒ Release nemá odkaz na stiahnutie
+The repository address must start with http:// or https:// ⇒ Adresa repozitára musí začínať http:// alebo https://
+The repository address should look like https://git.example.com/name/project ⇒ Adresa repozitára má mať tvar https://git.example.sk/meno/projekt
+The repository does not answer ⇒ Repozitár neodpovedá
+The repository has no released version ⇒ Repozitár nemá žiadnu vydanú verziu
+The repository is not set up ⇒ Repozitár nie je nastavený
+The repository returned status {} ⇒ Repozitár vrátil stav {}
+The repository was not found, or it is private and needs a token ⇒ Repozitár sa nenašiel alebo je súkromný a potrebuje token
+The request came from another website ⇒ Požiadavka prišla z cudzej stránky
+The resolution cannot be compared, you have {} ⇒ Rozlíšenie sa nedá porovnať, máš {}
+The result has expired, search again ⇒ Výsledok už vypršal, vyhľadaj znova
+The row selector is not supported ⇒ Selektor riadkov nie je podporovaný
+The rule needs a value ⇒ Pravidlo potrebuje hodnotu
+The second copy must be in a different folder than the database ⇒ Druhá kópia musí byť v inom priečinku než databáza
+The series has no such episode ⇒ Takú epizódu seriál nemá
+The series is not in the library ⇒ Seriál v knižnici nie je
+The service does not answer, try again later ⇒ Služba neodpovedá, skús to neskôr
+The sign-in field was not found ⇒ Prihlasovacie pole sa nenašlo
+The sign-in has expired, try again ⇒ Prihlásenie vypršalo, skús to znova
+The sign-in has not started, try again ⇒ Prihlásenie nezačalo, skús to znova
+The sign-in page is missing {} ⇒ Na prihlasovacej stránke chýba {}
+The sign-in page returned status {} ⇒ Prihlasovacia stránka vrátila stav {}
+The sign-in worked, but the tracker showed no releases ⇒ Prihlásenie prešlo, ale tracker neukázal žiadne releasy
+The source reports: {} ⇒ Zdroj hlási: {}
+The subtitles could not be moved ⇒ Titulky sa nepodarilo presunúť
+The subtitles could not be renamed ⇒ Titulky sa nepodarilo premenovať
+the target appeared in the meantime ⇒ cieľ medzitým vznikol
+The target disk is full ⇒ Na cieľovom disku nie je miesto
+The target folder already has {} ⇒ V cieľovom priečinku už {} je
+The target folder is not available ⇒ Cieľový priečinok nie je dostupný
+The target is outside the library ⇒ Cieľ je mimo knižnice
+The time limit must be 5 to 180 seconds ⇒ Časový limit musí byť od 5 do 180 sekúnd
+The title folder is not on the disk ⇒ Priečinok titulu na disku nie je
+The title folder is outside the library ⇒ Priečinok titulu je mimo knižnice
+The title has an unknown folder {} ⇒ Titul má neznámy priečinok {}
+The TMDB token is missing ⇒ Chýba token TMDB
+The token is missing, titles cannot be added ⇒ Chýba token, tituly sa nedajú pridávať
+The torrent category must not be empty ⇒ Kategória torrentov nesmie byť prázdna
+The torrent client address must start with http:// or https:// ⇒ Adresa torrent klienta musí začínať http:// alebo https://
+The torrent client is not set up ⇒ Torrent klient nie je nastavený
+The torrent client saves to {}, the folder {} was expected ⇒ Torrent klient ukladá do {}, čakal sa priečinok {}
+The torrent could not be deleted ⇒ Torrent sa nepodarilo zmazať
+The torrent could not be deleted, nothing else was changed ⇒ Torrent sa nepodarilo zmazať, nič iné sa nezmenilo
+The torrent could not be downloaded (status {}) ⇒ Torrent sa nepodarilo stiahnuť (stav {})
+The torrent was deleted in qBittorrent, {}: {} ⇒ Torrent bol zmazaný v qBittorrente, {}: {}
+The torrent was deleted in the torrent client, {}: {} ⇒ Torrent bol zmazaný v torrent klientovi, {}: {}
+The tracker address is not valid ⇒ Adresa trackera nie je platná
+The tracker did not return valid JSON ⇒ Tracker nevrátil platný JSON
+The tracker is down (status {}) ⇒ Tracker má výpadok (stav {})
+The tracker list cannot be downloaded ⇒ Zoznam trackerov sa nedá stiahnuť
+The tracker list cannot be downloaded (status {}) ⇒ Zoznam trackerov sa nedá stiahnuť (stav {})
+The tracker list cannot be saved ⇒ Zoznam trackerov sa nedá uložiť
+The tracker list is empty ⇒ Zoznam trackerov je prázdny
+The tracker list is not a valid archive ⇒ Zoznam trackerov nie je platný archív
+The tracker list is too large ⇒ Zoznam trackerov je príliš veľký
+The tracker points to a forbidden address ⇒ Tracker odkazuje na nepovolenú adresu
+The tracker sent something other than a torrent ⇒ Tracker namiesto torrentu poslal niečo iné
+The tracker wants an image typed out to sign in. Click Test. ⇒ Tracker chce pri prihlásení opísať obrázok. Klikni na Vyskúšať.
+The Trakt account has reached its item limit ⇒ Účet na Trakte dosiahol svoj limit položiek
+The Trakt account is locked ⇒ Účet na Trakte je zamknutý
+The Trakt Client ID is missing ⇒ Chýba Client ID z Traktu
+The trash could not be created ⇒ Kôš sa nepodarilo vytvoriť
+The value must not be negative ⇒ Hodnota nesmie byť záporná
+The value must not be negative or too large ⇒ Hodnota nesmie byť záporná ani príliš veľká
+The video is only {} min, the movie is {} min ⇒ Video má len {} min, film má {} min
+The video is packed in an archive, unpack it yourself ⇒ Video je zabalené v archíve, rozbaľ ho ručne
+The Watchlist needs you to sign in with Plex again ⇒ Na Watchlist sa treba znova prihlásiť cez Plex
+The Watchlist was skipped, sign in with Plex again ⇒ Watchlist sa preskočil, treba sa znova prihlásiť cez Plex
+There can be 1 to 30 profiles ⇒ Profilov môže byť 1 až 30
+There can be at most 100 rules ⇒ Pravidiel môže byť najviac 100
+There is no such backup ⇒ Taká záloha neexistuje
+There is no such file in the title folder ⇒ Taký súbor v priečinku titulu nie je
+There is no such file in the torrent ⇒ Taký súbor v torrente nie je
+There is no such quality profile ⇒ Taký profil kvality neexistuje
+There is no video in the download ⇒ V stiahnutom nie je video
+There is not enough space on the target disk ⇒ Na cieľovom disku nie je dosť miesta
+This account does not own a Plex server ⇒ Tento účet nevlastní žiadny Plex server
+This folder does not belong to the library ⇒ Tento priečinok do knižnice nepatrí
+This folder overlaps with {} ⇒ Tento priečinok sa prekrýva s {}
+This is not a Ransackarr database ⇒ Toto nie je databáza Ransackarru
+This is not a title folder ⇒ Toto nie je priečinok s titulom
+This is the main file. Choose another one first ⇒ Toto je hlavný súbor. Najprv urč iný
+This kind of passkey is not supported ⇒ Tento druh passkey nie je podporovaný
+This list no longer exists ⇒ Tento zoznam už neexistuje
+This passkey does not belong to the account ⇒ Tento passkey k účtu nepatrí
+This profile is used for titles without a choice, it cannot be removed ⇒ Tento profil sa používa pre tituly bez výberu, odobrať sa nedá
+This title is no longer in the library ⇒ Tento titul už v knižnici nie je
+This title is not in the library ⇒ Tento titul v knižnici nie je
+This torrent already belongs to a title ⇒ Tento torrent už k titulu patrí
+This torrent is already downloading ⇒ Tento torrent sa už sťahuje
+This torrent is not in qBittorrent ⇒ Tento torrent v qBittorrente nie je
+This torrent is not in the torrent client ⇒ Tento torrent v torrent klientovi nie je
+This tracker has no movies or series ⇒ Tento tracker nemá filmy ani seriály
+This tracker is no longer in Ransackarr ⇒ Tento tracker už v Ransackarri nie je
+This tracker is not on the list ⇒ Tento tracker v zozname nie je
+This version is not in the library ⇒ Táto verzia v knižnici nie je
+Thriller ⇒ Triler
+title ⇒ titul
+title and files ⇒ titul aj súbory
+title, the files stayed on the disk ⇒ titul, súbory ostali na disku
+TMDB did not return {} ⇒ TMDB nevrátilo {}
+TMDB does not answer, try again later ⇒ TMDB neodpovedá, skús to neskôr
+TMDB does not know the title ⇒ TMDB titul nepozná
+TMDB has too many requests, try again in a moment ⇒ TMDB má priveľa požiadaviek, skús to o chvíľu
+TMDB refused the token ⇒ TMDB odmietlo token
+TMDB returned incomplete data ⇒ TMDB vrátilo neúplné údaje
+TMDB returned status {} ⇒ TMDB vrátilo stav {}
+To the Plex Watchlist ⇒ Na Watchlist v Plexe
+To the Trakt Watchlist ⇒ Na Watchlist v Trakte
+Too few points: {} of {} ⇒ Málo bodov: {} z {}
+Too many attempts, try again in 15 minutes ⇒ Priveľa pokusov, skús to o 15 minút
+Too many failed attempts, the last one from {} ⇒ Priveľa zlých pokusov, posledný z {}
+Torrent client ⇒ Torrent klient
+Tracker list ⇒ Zoznam trackerov
+Tracker {} does not work: {} ⇒ Tracker {} nefunguje: {}
+Trakt did not return the watched episodes ⇒ Trakt nevrátil videné epizódy
+Trakt does not answer ⇒ Trakt neodpovedá
+Trakt does not know this list ⇒ Trakt taký zoznam nepozná
+Trakt does not know: {} ⇒ Trakt nepozná: {}
+Trakt does not know: {} and {} more ⇒ Trakt nepozná: {} a ďalšie {}
+Trakt is not connected ⇒ Trakt nie je pripojený
+Trakt is overloaded, try again later ⇒ Trakt je preťažený, skús to neskôr
+Trakt refused the Client ID ⇒ Trakt odmietol Client ID
+Trakt refused the Client ID, or the list is private ⇒ Trakt odmietol Client ID, alebo je zoznam súkromný
+Trakt returned an unknown answer ⇒ Trakt vrátil neznámu odpoveď
+Trakt returned status {} ⇒ Trakt vrátil stav {}
+Trakt revoked the access, sign in again ⇒ Trakt prístup zrušil, prihlás sa znova
+Transmission reports: {} ⇒ Transmission hlási: {}
+trash ⇒ kôš
+trying {} ⇒ skúša sa {}
+TV Movie ⇒ TV film
+TVmaze returned status {} ⇒ TVmaze vrátilo stav {}
+type missing ⇒ chýba druh
+Unidentified files: {} ⇒ Neurčené súbory: {}
+unknown ⇒ neznámy
+Unknown language ⇒ Neznámy jazyk
+Unknown list source ⇒ Neznámy zdroj zoznamu
+unknown quality ⇒ neznáma kvalita
+Unknown rule {} ⇒ Neznáme pravidlo {}
+Unknown setting {} ⇒ Neznáme nastavenie {}
+Unknown test ⇒ Neznámy test
+Unknown torrent client ⇒ Neznámy torrent klient
+Unknown way to sign in to qBittorrent ⇒ Neznámy spôsob prihlásenia do qBittorrentu
+uTorrent reports: {} ⇒ uTorrent hlási: {}
+Verifying a backup ⇒ Overujem zálohu
+Version {} ⇒ Verzia {}
+Visual Effects ⇒ Vizuálne efekty
+Waiting for the first run ⇒ Čaká na prvé spustenie
+Waiting for you: {} ⇒ Čakajú na teba: {}
+War ⇒ Vojnový
+War & Politics ⇒ Vojnový a Politický
+Watched to Plex ⇒ Videné do Plexu
+Watched to Trakt ⇒ Videné do Traktu
+Western ⇒ Western
+When changing the FlareSolverr address, enter the proxy again too, it contains a password ⇒ Pri zmene adresy FlareSolverr zadaj znova aj proxy, je v nej heslo
+Whole season, you already have most of it ⇒ Celá séria, väčšinu už máš
+Without a passwordless network the account is needed, otherwise nobody could sign in ⇒ Bez siete bez hesla je účet potrebný, inak by sa nikto neprihlásil
+Wrong name or password ⇒ Nesprávne meno alebo heslo
+Wrong name or password from {} ⇒ Nesprávne meno alebo heslo z {}
+You already have the movie, pick another version in Interactive search ⇒ Film už máš, inú verziu si vyber v Interaktívnom hľadaní
+You declined the sign-in on Trakt ⇒ Prihlásenie si na Trakte odmietol
+You have {} in folder {}. Ransackarr does not move files between library folders, move them on the disk. ⇒ {} máš v priečinku {}. Medzi priečinkami knižnice Ransackarr súbory nepresúva, presuň ich na disku.
+{} files are missing from {} at once, nothing was changed. Check that the disk is mounted. ⇒ V {2} chýba naraz {1} súborov, nič som nezmenil. Skontroluj, či je disk pripojený.
+{} already exists in the library and is different ⇒ {} už v knižnici existuje a je iný
+{} assigned to {} ⇒ {} priradený k titulu {}
+{} cut off the answer ⇒ {} prerušil odpoveď
+{} did not accept the sign-in. Check the sign-in details. ⇒ {} neprijal prihlásenie. Skontroluj prihlasovacie údaje.
+{} did not accept the torrent ⇒ {} torrent neprijal
+{} did not allow searching after the sign-in ⇒ {} po prihlásení nepustil do hľadania
+{} did not delete the torrent ⇒ {} torrent nezmazal
+{} did not send the image to type out ⇒ {} neposlal obrázok na opísanie
+{} does not answer ⇒ {} neodpovedá
+{} GB free ⇒ voľné {} GB
+{} is already good enough ⇒ {} už stačí
+{} is already in the library and has a file ⇒ {} už v knižnici je a má súbor
+{} is in {} ⇒ {} je v {}
+{} is in {}. The original stayed in the trash, space is freed once the trash is emptied ⇒ {} je v {}. Originál ostal v koši, miesto sa uvoľní po jeho vyprázdnení
+{} is not a home network. Only a private range, such as 192.168.1.0/24, can go without a password ⇒ {} nie je domáca sieť. Bez hesla sa dá povoliť len súkromný rozsah, napríklad 192.168.1.0/24
+{} is not a regular file ⇒ {} nie je obyčajný súbor
+{} is out, {} is running ⇒ Vyšla {}, beží {}
+{} is protected by Cloudflare and FlareSolverr did not get through ⇒ {} chráni Cloudflare a FlareSolverr ho neprešiel
+{} is protected by Cloudflare. Enter a FlareSolverr address in settings. ⇒ {} chráni Cloudflare. V nastaveniach zadaj adresu FlareSolverr.
+{} redirected the search elsewhere, check the address ⇒ {} presmeroval hľadanie inam, skontroluj adresu
+{} redirects in circles ⇒ {} presmerováva dookola
+{} refused the sign-in ⇒ {} odmietol prihlásenie
+{} refused the sign-in: {} ⇒ {} odmietol prihlásenie: {}
+{} returned an unknown answer ⇒ {} vrátil neznámu odpoveď
+{} returned status {} ⇒ {} vrátil stav {}
+{} TB free ⇒ voľné {} TB
+{}, automation waits until space is freed ⇒ {}, automatika čaká na uvoľnenie miesta
+{}, episode {} ⇒ {}, {}. časť
+{}, season {} ⇒ {}, {}. séria
+{}, the database is {} MB ⇒ {}, databáza má {} MB
+{}, verified ⇒ {}, overená
+{}: added {} ⇒ {}: pridané {}
+{}: available {} ⇒ {}: dostupný {}
+{}: deleted {} ⇒ {}: zmazané {}
+{}: deleted {} (to trash: {}) ⇒ {}: zmazané {} (do koša: {})
+{}: different numbering, season {} is not filled in ⇒ {}: iné číslovanie, nedopĺňa sa séria {}
+{}: files renamed: {} ⇒ {}: premenované súbory: {}
+{}: fine again ⇒ {}: už je v poriadku
+{}: found {}, matching {} ⇒ {}: nájdené {}, vyhovuje {}
+{}: nothing new ⇒ {}: nič nové
+{}: pick at least one quality ⇒ {}: vyber aspoň jednu kvalitu
+{}: the cutoff must be one of the allowed qualities ⇒ {}: hranica musí byť jedna z povolených kvalít
+{}: the name says {}p, the video is {}p ⇒ {}: názov uvádza {}p, video má {}p
+{}: the original folder is not available ⇒ {}: pôvodný priečinok nie je dostupný
+{}: the target folder already has another title with the same name ⇒ {}: v cieľovom priečinku je už iný titul s rovnakým menom
+{}: title {} could not be added: {} ⇒ {}: titul {} sa nepodarilo pridať: {}
+{}: too little disk space, not downloading {} ⇒ {}: na disku je málo miesta, nesťahuje sa {}
+{}: waiting for a better version than {} ⇒ {}: čaká sa na lepšiu verziu než {}
