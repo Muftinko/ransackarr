@@ -14,7 +14,6 @@
 !/^(Name does not match|Another title)/ ⇒ /^(Il nome non corrisponde|Altro titolo)/
 !Episode ${e.number}< ⇒ Episodio ${e.number}<
 ! of 10 ( ⇒  su 10 (
-!git.example.com/name/project ⇒ git.example.com/name/project
 !indexers/name/results ⇒ indexers/name/results
 !' the season' ⇒ ' la stagione'
 !t.movies && 'movies' ⇒ t.movies && 'film'
@@ -33,7 +32,6 @@
 !T('public') ⇒ T('pubblico')
 !T('off') ⇒ T('disattivata')
 !T('disabled') ⇒ T('disattivato')
-!T('on') ⇒ T('attivata')
 !T('series') ⇒ T('serie')
 !'version ' ⇒ 'versione '
 !"far"> files< ⇒ "far"> file<
@@ -398,7 +396,6 @@ Location ⇒ Posizione
 Log ⇒ Registro
 Look at the trial run first. ⇒ Prima guarda la simulazione.
 Looking at folders… ⇒ Lettura delle cartelle…
-Looks at the version tags in a GitHub or Gitea repository once a day. Nothing is updated by itself. A token is needed only for a private repository, read access is enough. ⇒ Una volta al giorno guarda i tag di versione in un repository GitHub o Gitea. Nulla si aggiorna da solo. Il token serve solo per un repository privato, basta il permesso di lettura.
 loose file, it will get its own folder ⇒ file sciolto, avrà una propria cartella
 Main file ⇒ File principale
 Main menu ⇒ Menu principale
@@ -458,7 +455,6 @@ New titles from them are added automatically twice a day. What you already have 
 New tracker ⇒ Nuovo tracker
 New version ⇒ Nuova versione
 New version available: ⇒ Nuova versione disponibile:
-New version check ⇒ Controllo nuova versione
 Newest release ⇒ Uscite più recenti
 No ⇒ No
 No change ⇒ Nessuna modifica
@@ -613,7 +609,6 @@ Renaming… ⇒ Ridenominazione…
 Replace ⇒ Sostituisci
 Replace existing ones too ⇒ Sostituisci anche quelli esistenti
 Replaced ⇒ Sostituito
-Repository address ⇒ Indirizzo del repository
 Response time ⇒ Tempo di risposta
 Restore ⇒ Ripristina
 Restored ⇒ Recuperato
@@ -912,7 +907,15 @@ Second choice ⇒ Seconda scelta
 Third choice ⇒ Terza scelta
 Quality and languages ⇒ Qualità e lingue
 Audio languages, profiles, version scoring ⇒ Lingue audio, profili, punteggio delle versioni
+Source code ⇒ Codice sorgente
+Check for new versions ⇒ Controlla le nuove versioni
+Asks GitHub once a day. Nothing is updated by itself. ⇒ Chiede a GitHub una volta al giorno. Nulla si aggiorna da solo.
+Check now ⇒ Controlla ora
+Signed in as ⇒ Accesso come
+It is on the line Setup code. In Unraid: Docker, the Ransackarr icon, Logs. Elsewhere: docker logs ransackarr ⇒ Si trova nella riga Setup code. In Unraid: Docker, icona Ransackarr, Logs. Altrove: docker logs ransackarr
 [server]
+New version check ⇒ Controllo nuova versione
+The repository was not found ⇒ Il repository non è stato trovato
 Audio language not stated ⇒ Lingua audio non indicata
 Not in your audio languages ⇒ Non nelle tue lingue audio
 Choose at least one known audio language ⇒ Scegli almeno una lingua audio conosciuta
@@ -1301,9 +1304,7 @@ The repository address must start with http:// or https:// ⇒ L’indirizzo del
 The repository address should look like https://git.example.com/name/project ⇒ L’indirizzo del repository deve avere la forma https://git.example.com/name/project
 The repository does not answer ⇒ Il repository non risponde
 The repository has no released version ⇒ Il repository non ha nessuna versione pubblicata
-The repository is not set up ⇒ Il repository non è configurato
 The repository returned status {} ⇒ Il repository ha restituito lo stato {}
-The repository was not found, or it is private and needs a token ⇒ Il repository non è stato trovato, oppure è privato e serve un token
 The request came from another website ⇒ La richiesta proviene da un altro sito
 The resolution cannot be compared, you have {} ⇒ Impossibile confrontare la risoluzione, hai {}
 The result has expired, search again ⇒ Il risultato è scaduto, cerca di nuovo

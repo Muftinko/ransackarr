@@ -543,7 +543,7 @@ impl App {
         if self.store.due("backup_check", DAILY).await? && let Err(e) = self.check_newest().await {
             self.store.trouble("Backup", &e).await;
         }
-        if !s.update_url.is_empty() && self.store.due("version", DAILY).await? && let Err(e) = self.check_version().await {
+        if s.update_check && self.store.due("version", DAILY).await? && let Err(e) = self.check_version().await {
             self.store.trouble("New version", &e).await;
         }
         // The time is written beforehand so that a failure does not cause a search every minute.

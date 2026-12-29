@@ -902,7 +902,7 @@ async fn test(State(app): State<App>, Path(what): Path<String>) -> Api {
             "plex" => json!({"text": format!("The connection works, libraries: {}", app.plex_refresh(&s, None).await?)}),
             "jellyfin" => json!({"text": format!("The connection works, libraries: {}", app.jellyfin_check(&s).await?)}),
             "version" => {
-                let l = app.check_version().await?.ok_or_else(|| anyhow::anyhow!("The repository is not set up"))?;
+                let l = app.check_version().await?;
                 json!({"text": format!("The connection works, the newest version is {}, running {}", l.version, env!("CARGO_PKG_VERSION"))})
             }
             "tmdb" => {

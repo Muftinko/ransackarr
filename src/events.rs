@@ -87,7 +87,7 @@ impl App {
             ("definitions", "Tracker list", engine::DAILY, true),
             ("health", "Status check", crate::health::EVERY, true),
             ("backup", "Database backup", s.backup_days.max(1) * engine::DAILY, s.backup_days > 0),
-            ("version", "New version check", engine::DAILY, !s.update_url.is_empty()),
+            ("version", "New version check", engine::DAILY, s.update_check),
         ].into_iter().map(|(key, name, every, on)| {
             let last = last.iter().find(|l| l.0 == key).map(|l| l.1);
             json!({"key": key, "name": name, "every": every, "on": on, "last": last})

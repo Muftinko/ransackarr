@@ -65,6 +65,9 @@ pub fn newer(a: &str, than: &str) -> bool {
     numbers(a).zip(numbers(than)).is_some_and(|(a, b)| a > b)
 }
 
+/// Where the new versions come from.
+pub const REPO: &str = "https://github.com/Muftinko/ransackarr";
+
 /// The address of the repository on GitHub or Gitea and the address of its list of tags.
 pub fn tags_url(repo: &str) -> Result<String> {
     let u = reqwest::Url::parse(repo.trim_end_matches('/')).ok().filter(|u| ["http", "https"].contains(&u.scheme()) && u.username().is_empty()).context("The repository address must start with http:// or https://")?;
@@ -83,21 +86,14 @@ impl App {
     }
 
     /// Finds the latest version by the tags in the repository.
-    pub async fn check_version(&self) -> Result<Option<Latest>> {
+    pub async fn check_version(&self) -> Result<Latest> {
         let s = Settings::load(&self.store).await?;
-        if s.update_url.is_empty() {
-            return Ok(None);
-        }
-        // A redirect could carry the token elsewhere.
         let http = reqwest::Client::builder().timeout(Duration::from_secs(12)).user_agent(crate::AGENT).redirect(reqwest::redirect::Policy::none()).build()?;
-        let mut req = http.get(tags_url(&s.update_url)?).query(&[("limit", "50")]);
-        if !s.update_token.is_empty() {
-            req = req.header("Authorization", format!("token {}", s.update_token));
-        }
+        let req = http.get(tags_url(&s.update_url)?).query(&[("limit", "50")]);
         let res = req.send().await.map_err(|e| e.without_url()).context("The repository does not answer")?;
         match res.status().as_u16() {
             200 => {}
-            401 | 403 | 404 => bail!("The repository was not found, or it is private and needs a token"),
+            401 | 403 | 404 => bail!("The repository was not found"),
             n => bail!("The repository returned status {n}"),
         }
         let tags: Vec<serde_json::Value> = res.json().await.map_err(|e| e.without_url())?;
@@ -109,7 +105,7 @@ impl App {
         if newer(&found.version, env!("CARGO_PKG_VERSION")) && old.is_none_or(|o| o.version != found.version) {
             self.notify(&s, Note::Version, &format!("A new version of Ransackarr is out: {}", found.version)).await;
         }
-        Ok(Some(found))
+        Ok(found)
     }
 
     /// A newer version than the one running.
@@ -246,7 +242,7 @@ impl App {
 
         out.push(match self.update_ready().await? {
             Some(l) => item("version", "Ransackarr version", State::Warn, format!("{} is out, {} is running", l.version, env!("CARGO_PKG_VERSION")), "settings-about"),
-            None if s.update_url.is_empty() => item("version", "Ransackarr version", State::Off, format!("Running {}, new versions are not checked", env!("CARGO_PKG_VERSION")), "settings-about"),
+            None if !s.update_check => item("version", "Ransackarr version", State::Off, format!("Running {}, new versions are not checked", env!("CARGO_PKG_VERSION")), "settings-about"),
             None => item("version", "Ransackarr version", State::Ok, format!("Running {}, there is no newer one", env!("CARGO_PKG_VERSION")), "settings-about"),
         });
 

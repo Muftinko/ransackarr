@@ -18,3 +18,4 @@ MMM dd, yyyy
 Director of Photography
 Ransackarr is not available from here. With your own domain, set RANSACKARR_HOSTS and RANSACKARR_TRUSTED_PROXIES.
 TMDB
+GitHub

@@ -110,6 +110,8 @@ None of them is required.
 
 ## Update and backup
 
+Once a day Ransackarr asks GitHub whether a new version is out and tells you. It never updates itself, and the check can be turned off in Settings, About.
+
 Pull the new image and recreate the container. Before the first start of a new version the database is backed up to `config/backups`. Backups are also made daily and can be restored in Settings, Backups. They contain your tracker sign-ins, so keep them private.
 
 ## Build from source

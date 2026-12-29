@@ -97,9 +97,10 @@ pub struct Settings {
     pub backup_copy: String,
     /// Below this limit of free space automation does not download, 0 means no guarding.
     pub min_free_gb: f64,
-    /// The repository used to find out about a new version. An empty one turns the check off.
+    /// Asks once a day whether a new version is out.
+    pub update_check: bool,
+    /// The repository with the versions. Only for those who build their own, it is not in the interface.
     pub update_url: String,
-    pub update_token: String,
 }
 
 impl Default for Settings {
@@ -159,13 +160,13 @@ impl Default for Settings {
             backup_keep: 7,
             backup_copy: String::new(),
             min_free_gb: 50.0,
-            update_url: String::new(),
-            update_token: String::new(),
+            update_check: true,
+            update_url: crate::health::REPO.into(),
         }
     }
 }
 
-const SECRETS: [&str; 10] = ["tmdb_token", "jellyfin_key", "update_token", "trakt_id", "proxy_url", "prowlarr_api_key", "plex_token", "qbit_api_key", "qbit_password", "discord_webhook"];
+const SECRETS: [&str; 9] = ["tmdb_token", "jellyfin_key", "trakt_id", "proxy_url", "prowlarr_api_key", "plex_token", "qbit_api_key", "qbit_password", "discord_webhook"];
 
 impl Settings {
     /// Whether the notification should go to Discord.
@@ -191,6 +192,10 @@ impl Settings {
         // Up to version 0.5.1 there was one switch for both.
         if v.get("auto_missing").is_none() {
             v["auto_missing"] = json!(v["automation"] == true);
+        }
+        // Up to version 1.0.0 the address had to be entered, an empty one turned the check off.
+        if v["update_url"].as_str().is_none_or(str::is_empty) {
+            v["update_url"] = json!(crate::health::REPO);
         }
         // Whoever used the app before the introduction existed does not need it.
         if v.get("welcomed").is_none() {
@@ -245,12 +250,7 @@ impl Settings {
         } else {
             new.backup_copy = new.backup_copy.trim().into();
         }
-        if !new.update_url.is_empty() {
-            crate::health::tags_url(&new.update_url)?;
-        }
-        if new.update_url.trim_end_matches('/') != old.update_url.trim_end_matches('/') && patch.get("update_token").is_none() {
-            new.update_token.clear();
-        }
+        crate::health::tags_url(&new.update_url)?;
         new.tmdb_token = new.tmdb_token.trim().into();
         if !new.language.is_empty() && !crate::lang::known(&new.language) {
             bail!("Unknown language");

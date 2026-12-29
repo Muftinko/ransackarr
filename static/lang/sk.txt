@@ -14,7 +14,6 @@
 !/^(Name does not match|Another title)/ ⇒ /^(Názov nesedí|Iný titul)/
 !Episode ${e.number}< ⇒ ${e.number}. časť<
 ! of 10 ( ⇒  z 10 (
-!git.example.com/name/project ⇒ git.example.sk/meno/projekt
 !indexers/name/results ⇒ indexers/nazov/results
 !' the season' ⇒ ' sériu'
 !t.movies && 'movies' ⇒ t.movies && 'filmy'
@@ -33,7 +32,6 @@
 !T('public') ⇒ T('verejný')
 !T('off') ⇒ T('vypnutá')
 !T('disabled') ⇒ T('vypnutý')
-!T('on') ⇒ T('zapnutá')
 !T('series') ⇒ T('seriál')
 !'version ' ⇒ 'verzia '
 !"far"> files< ⇒ "far"> súbory<
@@ -398,7 +396,6 @@ Location ⇒ Umiestnenie
 Log ⇒ Záznam
 Look at the trial run first. ⇒ Najprv si pozri skúšku nanečisto.
 Looking at folders… ⇒ Pozerám priečinky…
-Looks at the version tags in a GitHub or Gitea repository once a day. Nothing is updated by itself. A token is needed only for a private repository, read access is enough. ⇒ Raz denne pozrie značky verzií v repozitári na GitHube alebo v Gitei. Samo sa nič neaktualizuje. Token treba len pri súkromnom repozitári, stačí právo čítať.
 loose file, it will get its own folder ⇒ voľný súbor, dostane vlastný priečinok
 Main file ⇒ Hlavný súbor
 Main menu ⇒ Hlavné menu
@@ -458,7 +455,6 @@ New titles from them are added automatically twice a day. What you already have 
 New tracker ⇒ Nový tracker
 New version ⇒ Nová verzia
 New version available: ⇒ Vyšla verzia
-New version check ⇒ Kontrola novej verzie
 Newest release ⇒ Najnovšie vydané
 No ⇒ Nie
 No change ⇒ Bez zmeny
@@ -613,7 +609,6 @@ Renaming… ⇒ Premenúvam…
 Replace ⇒ Nahradiť
 Replace existing ones too ⇒ Nahradiť aj existujúce
 Replaced ⇒ Nahradené
-Repository address ⇒ Adresa repozitára
 Response time ⇒ Odpoveď
 Restore ⇒ Obnoviť
 Restored ⇒ Vrátené
@@ -912,7 +907,15 @@ Second choice ⇒ Druhá voľba
 Third choice ⇒ Tretia voľba
 Quality and languages ⇒ Kvalita a jazyky
 Audio languages, profiles, version scoring ⇒ Jazyky zvuku, profily, bodovanie verzií
+Source code ⇒ Zdrojový kód
+Check for new versions ⇒ Kontrolovať nové verzie
+Asks GitHub once a day. Nothing is updated by itself. ⇒ Raz denne sa opýta GitHubu. Samo sa nič neaktualizuje.
+Check now ⇒ Skontrolovať teraz
+Signed in as ⇒ Prihlásený účet:
+It is on the line Setup code. In Unraid: Docker, the Ransackarr icon, Logs. Elsewhere: docker logs ransackarr ⇒ Je v riadku Setup code. V Unraide: Docker, ikona Ransackarr, Logs. Inde: docker logs ransackarr
 [server]
+New version check ⇒ Kontrola novej verzie
+The repository was not found ⇒ Repozitár sa nenašiel
 Audio language not stated ⇒ Jazyk zvuku nie je uvedený
 Not in your audio languages ⇒ Nie je v tvojich jazykoch zvuku
 Choose at least one known audio language ⇒ Vyber aspoň jeden známy jazyk zvuku
@@ -1301,9 +1304,7 @@ The repository address must start with http:// or https:// ⇒ Adresa repozitár
 The repository address should look like https://git.example.com/name/project ⇒ Adresa repozitára má mať tvar https://git.example.sk/meno/projekt
 The repository does not answer ⇒ Repozitár neodpovedá
 The repository has no released version ⇒ Repozitár nemá žiadnu vydanú verziu
-The repository is not set up ⇒ Repozitár nie je nastavený
 The repository returned status {} ⇒ Repozitár vrátil stav {}
-The repository was not found, or it is private and needs a token ⇒ Repozitár sa nenašiel alebo je súkromný a potrebuje token
 The request came from another website ⇒ Požiadavka prišla z cudzej stránky
 The resolution cannot be compared, you have {} ⇒ Rozlíšenie sa nedá porovnať, máš {}
 The result has expired, search again ⇒ Výsledok už vypršal, vyhľadaj znova

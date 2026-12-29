@@ -1253,19 +1253,19 @@ async fn status_and_new_version() {
     let store = Store::memory().await.unwrap();
     let dir = fixture();
     let git = serve(Router::new().route("/api/v1/repos/ja/projekt/tags", get(|h: HeaderMap| async move {
-        assert_eq!(h["authorization"], "token tajny");
+        assert!(h.get("authorization").is_none());
         Json(json!([{"name": "v0.8.0"}, {"name": "v99.10.0"}, {"name": "v99.9.0"}, {"name": "pokus"}]))
     }))).await;
     let a = app_in(&store, None, &dir);
     let go = async |m: &str, p: &str, b: Value| send(a.clone(), "10.0.0.2", ask(m, p, b)).await;
-    assert_eq!(go("POST", "/api/test/version", Value::Null).await.0, 502);
+    // The check is on and points to the public repository without any setup.
+    let (_, s) = go("PUT", "/api/settings", json!({"min_seeders": 1})).await;
+    assert_eq!((&s["update_check"], &s["update_url"]), (&json!(true), &json!(ransackarr::health::REPO)));
     assert_eq!(go("PUT", "/api/settings", json!({"update_url": "nic"})).await.0, 400);
-    let (_, s) = go("PUT", "/api/settings", json!({"update_url": format!("{git}/ja/projekt"), "update_token": "tajny"})).await;
-    assert_eq!(s["update_token"], true);
+    assert_eq!(go("PUT", "/api/settings", json!({"update_url": format!("{git}/ja/projekt")})).await.0, 200);
     assert!(go("POST", "/api/test/version", Value::Null).await.1["text"].as_str().unwrap().contains("99.10.0"));
     assert_eq!(go("GET", "/api/status", Value::Null).await.1["update"]["version"], "99.10.0");
-    // The token must not go to another address.
-    assert_eq!(go("PUT", "/api/settings", json!({"update_url": "http://127.0.0.1:1/ja/projekt"})).await.1["update_token"], false);
+    assert_eq!(go("PUT", "/api/settings", json!({"update_url": "http://127.0.0.1:1/ja/projekt"})).await.0, 200);
     assert_eq!(go("GET", "/api/status", Value::Null).await.1["update"], Value::Null);
 
     std::fs::create_dir_all(dir.join("movies")).unwrap();
