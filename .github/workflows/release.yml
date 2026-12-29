@@ -1,43 +1,146 @@
-# A version tag (v1.0.0) runs the tests, builds the image and sends it to Docker Hub.
+# A version tag (v1.0.0) runs the tests and builds the image and the programs for every platform.
+# Only when all of them succeed does the version become public on Docker Hub and in GitHub Releases.
 name: Release
 on:
   push:
     tags: ['v*']
 permissions:
   contents: read
+env:
+  IMAGE: mjmproject/ransackarr
 jobs:
-  image:
+  draft:
     runs-on: ubuntu-latest
-    env:
-      IMAGE: mjmproject/ransackarr
+    permissions:
+      contents: write
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Version
+        id: version
         run: |
           V=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
           if [ "$GITHUB_REF_NAME" != "v$V" ]; then
             echo "The tag $GITHUB_REF_NAME does not match version $V in Cargo.toml"; exit 1
           fi
-          echo "VERSION=$V" >> "$GITHUB_ENV"
-          echo "MINOR=${V%.*}" >> "$GITHUB_ENV"
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          awk -v v="## $V " 'index($0, "## ") == 1 { on = index($0, v) == 1; next } on' CHANGELOG.md > notes.md
+          test -s notes.md
+      - name: Draft of the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 ||
+            gh release create "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --draft --verify-tag --title "Ransackarr ${GITHUB_REF_NAME#v}" --notes-file notes.md
+
+  image:
+    needs: draft
+    strategy:
+      matrix:
+        include:
+          - { arch: amd64, os: ubuntu-latest }
+          - { arch: arm64, os: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.os }}
+    outputs:
+      amd64: ${{ steps.digest.outputs.amd64 }}
+      arm64: ${{ steps.digest.outputs.arm64 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - name: Tests
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
           target: test
-      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        with:
-          username: mjmproject
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
       - name: Image
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
-          push: true
-          tags: |
-            ${{ env.IMAGE }}:${{ env.VERSION }}
-            ${{ env.IMAGE }}:${{ env.MINOR }}
-            ${{ env.IMAGE }}:latest
+          load: true
+          tags: ransackarr:check
+      - run: sh .github/check-image.sh ransackarr:check
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          username: mjmproject
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      # Without a tag, nobody gets it until the last job names it.
+      - name: Upload
+        id: upload
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          outputs: type=image,name=${{ env.IMAGE }},push-by-digest=true,name-canonical=true,push=true
+      - id: digest
+        env:
+          DIGEST: ${{ steps.upload.outputs.digest }}
+        run: echo "${{ matrix.arch }}=$DIGEST" >> "$GITHUB_OUTPUT"
+
+  program:
+    needs: draft
+    strategy:
+      matrix:
+        include:
+          - { name: linux-x86_64, os: ubuntu-latest }
+          - { name: linux-arm64, os: ubuntu-24.04-arm }
+          - { name: macos-arm64, os: macos-latest }
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: write
+    env:
+      NAME: ransackarr-${{ needs.draft.outputs.version }}-${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Debian 12 has an older system library, the program then runs on more distributions.
+      - if: runner.os == 'Linux'
+        run: |
+          docker run --rm -v "$PWD:/src" -w /src rust:1-slim-bookworm sh -c \
+            'apt-get update -q && apt-get install -yq --no-install-recommends gcc g++ make cmake libc6-dev && cargo build --release --locked'
+      - if: runner.os == 'macOS'
+        run: cargo build --release --locked
+      - name: Check that it starts
+        run: |
+          mkdir try; cd try
+          ../target/release/ransackarr & P=$!
+          for i in 1 2 3 4 5 6 7 8 9 10; do sleep 1; curl -fsS http://127.0.0.1:7979/ | grep -q Ransackarr && break; done
+          curl -fsS http://127.0.0.1:7979/ | grep -q Ransackarr
+          kill $P
+      - name: Upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir "$NAME"
+          cp target/release/ransackarr LICENSE THIRD-PARTY.md README.md CHANGELOG.md "$NAME/"
+          tar -czf "$NAME.tar.gz" "$NAME"
+          gh release upload "$GITHUB_REF_NAME" "$NAME.tar.gz" -R "$GITHUB_REPOSITORY" --clobber
+
+  publish:
+    needs: [draft, image, program]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.draft.outputs.version }}
+      AMD64: ${{ needs.image.outputs.amd64 }}
+      ARM64: ${{ needs.image.outputs.arm64 }}
+    steps:
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          username: mjmproject
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: One image for both architectures
+        run: |
+          test -n "$AMD64" && test -n "$ARM64"
+          docker buildx imagetools create -t "$IMAGE:$VERSION" -t "$IMAGE:${VERSION%.*}" -t "$IMAGE:latest" "$IMAGE@$AMD64" "$IMAGE@$ARM64"
+          docker buildx imagetools inspect "$IMAGE:$VERSION"
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release edit "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --draft=false --latest

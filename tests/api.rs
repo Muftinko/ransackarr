@@ -1259,7 +1259,7 @@ async fn status_and_new_version() {
     let a = app_in(&store, None, &dir);
     let go = async |m: &str, p: &str, b: Value| send(a.clone(), "10.0.0.2", ask(m, p, b)).await;
     // The check is on and points to the public repository without any setup.
-    let (_, s) = go("PUT", "/api/settings", json!({"min_seeders": 1})).await;
+    let (_, s) = go("PUT", "/api/settings", json!({"min_free_gb": 0})).await;
     assert_eq!((&s["update_check"], &s["update_url"]), (&json!(true), &json!(ransackarr::health::REPO)));
     assert_eq!(go("PUT", "/api/settings", json!({"update_url": "nic"})).await.0, 400);
     assert_eq!(go("PUT", "/api/settings", json!({"update_url": format!("{git}/ja/projekt")})).await.0, 200);

@@ -31,7 +31,7 @@ The screenshots show freely available films, see [THIRD-PARTY.md](THIRD-PARTY.md
 
 ## Install
 
-You need a torrent client and a free [TMDB](https://www.themoviedb.org/settings/api) token for titles and posters. The image is built for x86-64.
+You need a torrent client and a free [TMDB](https://www.themoviedb.org/settings/api) token for titles and posters. The image runs on x86-64 and 64-bit ARM, so also on a Raspberry Pi 4 and 5 with a 64-bit system, on ARM NAS devices and on Apple silicon. Docker picks the right one by itself.
 
 ### Docker Compose
 
@@ -60,10 +60,25 @@ The `config` folder must exist and belong to the user from the `user` line. With
 
 The template is in [`unraid/ransackarr.xml`](unraid/ransackarr.xml). Copy it to `/boot/config/plugins/dockerMan/templates-user/` on the flash drive, then choose it in Docker, Add Container.
 
+### Windows
+
+Use Docker Desktop and the Compose file above, with Windows paths such as `C:\media\movies:/movies`. Leave out the `user` line. There is no separate Windows program. This way has not been tested yet, please report what does not work.
+
+### Without Docker
+
+[Releases](https://github.com/Muftinko/ransackarr/releases) have the program for Linux (x86-64 and ARM, Debian 12, Ubuntu 24.04 or newer) and for macOS on Apple silicon. Install `ffmpeg` too, Ransackarr uses its `ffprobe` to read video files.
+
+```
+export RANSACKARR_MOVIES=/path/to/movies RANSACKARR_TV=/path/to/series RANSACKARR_DOWNLOADS=/path/to/downloads
+./ransackarr     # http://localhost:7979, the database is in ./data
+```
+
+It only listens on this computer. For the whole network add `RANSACKARR_LISTEN=0.0.0.0:7979`. The macOS program is not signed by Apple, allow it with `xattr -d com.apple.quarantine ransackarr`.
+
 ### First start
 
 1. Open `http://your-server:7979` from your home network.
-2. Create an account. The page asks for a **setup code**, which is in the container log: `docker logs ransackarr`.
+2. Create an account. The page asks for a **setup code**, which is in the container log: `docker logs ransackarr`. Without Docker it is in the terminal.
 3. A short introduction walks you through the TMDB token, the torrent client, the library and the trackers.
 
 Movies and series you already have are added in Settings, Library.

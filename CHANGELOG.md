@@ -1,5 +1,9 @@
 # Changes
 
+## 1.1.0 (2026-12-29)
+- The Docker image also runs on 64-bit ARM: Raspberry Pi 4 and 5, ARM NAS devices, Apple silicon.
+- Programs for Linux and macOS, for those who do not use Docker.
+
 ## 1.0.1 (2026-12-29)
 - Sign out is in the side menu and at the end of Settings, on the phone too.
 - New versions are looked for on GitHub without any setup. It can be turned off in Settings, About.
