@@ -1,5 +1,8 @@
 # Changes
 
+## 1.2.6 (2026-12-30)
+- The grid of posters is displayed correctly again, 1.2.5 broke it.
+
 ## 1.2.5 (2026-12-30)
 - Statistics: plays over time, by day of the week and by hour, the most played movies and series.
 - Playing now shows whether the file is sent directly or converted, from what to what, the bit rate, and whether the graphics card helps.
