@@ -332,6 +332,10 @@ async fn storing_in_the_library() {
     let deleted: Arc<std::sync::Mutex<Vec<String>>> = Default::default();
     let log = deleted.clone();
     let list = json!([item("AA", 1.0), item("bb", 1.0), item("cc", 0.4), item("dd", 1.0)]);
+    let watching = Arc::new(std::sync::atomic::AtomicBool::new(true));
+    let on_now = watching.clone();
+    sqlx::query("UPDATE movie SET imdb_id = 'tt0000001' WHERE id = (SELECT min(id) FROM movie)").execute(&store.db).await.unwrap();
+    sqlx::query("UPDATE series SET imdb_id = 'tt0000002' WHERE id = (SELECT min(id) FROM series)").execute(&store.db).await.unwrap();
     let fake = serve(Router::new()
         .route("/api/v2/torrents/info", get(move || async move { Json(list) }))
         .route("/api/v2/torrents/files", get(move |Query(q): Query<HashMap<String, String>>| async move {
@@ -342,6 +346,8 @@ async fn storing_in_the_library() {
             })
         }))
         .route("/api/v2/torrents/delete", axum::routing::post(move |body: String| async move { log.lock().unwrap().push(body); "" }))
+        .route("/status/sessions", get(move || async move { Json(json!({"MediaContainer": {"Metadata": if on_now.load(Ordering::Relaxed) { json!([{"type": "movie", "ratingKey": "1"}, {"type": "episode", "grandparentRatingKey": "2", "parentIndex": 1, "index": 2}]) } else { json!([]) }}})) }))
+        .route("/library/metadata/{id}", get(|axum::extract::Path(id): axum::extract::Path<String>| async move { Json(json!({"MediaContainer": {"Metadata": [{"Guid": [{"id": if id == "1" { "imdb://tt0000001" } else { "imdb://tt0000002" }}]}]}})) }))
         .route("/library/sections", get(|| async { Json(json!({"MediaContainer": {"Directory": [{"key": "1", "type": "movie"}, {"key": "2", "type": "show"}]}})) }))
         .route("/library/sections/{id}/refresh", get(move || async move { seen.fetch_add(1, Ordering::Relaxed); "" }))).await;
 
@@ -362,8 +368,18 @@ async fn storing_in_the_library() {
     let (_, s) = set(json!({"import_files": true})).await;
     assert_eq!(s["plex_token"], true);
 
-    assert_eq!(a.import_done().await.unwrap(), 2);
     let read = |p: &str| fs::read_to_string(dir.join(p)).ok();
+    // Somebody is watching both, saving waits and nothing is reported as a problem. It is said only once.
+    for _ in 0..2 {
+        assert_eq!(a.import_done().await.unwrap(), 0);
+    }
+    assert_eq!(read("movies/P/a.mkv").as_deref(), Some("old movie"));
+    let waits: i64 = sqlx::query_scalar("SELECT count(*) FROM event WHERE text LIKE 'Saving waits%'").fetch_one(&store.db).await.unwrap();
+    let problems: i64 = sqlx::query_scalar("SELECT count(*) FROM download WHERE problem IS NOT NULL").fetch_one(&store.db).await.unwrap();
+    assert_eq!((waits, problems), (3, 0));
+    watching.store(false, Ordering::Relaxed);
+
+    assert_eq!(a.import_done().await.unwrap(), 2);
     assert_eq!(read("movies/P/Pelisky.2160p.mkv").as_deref(), Some("new movie"));
     assert_eq!(read("movies/P/Pelisky.2160p.cs.srt").as_deref(), Some("subtitles"));
     assert!(read("downloads/Pelisky/Pelisky.2160p.mkv").is_some(), "the original stays for seeding");
@@ -1527,6 +1543,7 @@ struct World {
     broken: bool,
     film: &'static str,
     plays: Vec<Value>,
+    sessions: Vec<Value>,
 }
 
 type Shared = Arc<std::sync::Mutex<World>>;
@@ -1546,7 +1563,7 @@ async fn world(axum::extract::State(w): axum::extract::State<Shared>, req: axum:
     if path.starts_with("/sync/") || path.starts_with("/users/") {
         assert_eq!(bearer, format!("Bearer pristup{}", w.refreshes));
         if w.broken { return StatusCode::BAD_GATEWAY.into_response(); }
-    } else if path.starts_with("/actions") || path.contains("watchlist") || path.starts_with("/library/metadata") || path == "/library/search" {
+    } else if path.starts_with("/actions") || path.contains("watchlist") || (path.starts_with("/library/metadata") && !["105", "200"].iter().any(|k| path.ends_with(k))) || path == "/library/search" {
         assert_eq!(plex, "token-uctu");
     } else if !path.starts_with("/oauth") {
         assert_eq!(plex, "token-servera");
@@ -1613,6 +1630,9 @@ async fn world(axum::extract::State(w): axum::extract::State<Shared>, req: axum:
             if w.seen.contains(&key) { v["viewCount"] = json!(2); }
             v
         }).collect()),
+        "/status/sessions" => media(w.sessions.clone()),
+        "/library/metadata/105" => media(vec![json!({"ratingKey": "105", "Guid": [{"id": "tmdb://5"}]})]),
+        "/library/metadata/200" => media(vec![json!({"ratingKey": "200", "Guid": [{"id": "tmdb://8"}]})]),
         "/status/sessions/history/all" => {
             assert_eq!(arg("sort"), "viewedAt%3Adesc");
             media(w.plays.iter().rev().cloned().collect())
@@ -1731,6 +1751,40 @@ async fn cleanup_suggestions() {
     assert_eq!(go("PUT", "/api/settings", json!({"idle_months": 0})).await.0, 400);
     assert_eq!(go("PUT", "/api/settings", json!({"idle_months": 12})).await.0, 200);
     assert_eq!(names(&go("GET", "/api/cleanup", Value::Null).await.1), [("M1".into(), 15, false)]);
+}
+
+#[tokio::test]
+async fn watched_files_are_protected() {
+    let w: Shared = Arc::new(std::sync::Mutex::new(World { film: "105", sessions: vec![
+        json!({"type": "movie", "ratingKey": "105", "viewOffset": 300, "duration": 1000, "User": {"title": "Somebody"}, "Player": {"state": "paused"}}),
+        json!({"type": "episode", "ratingKey": "1", "grandparentRatingKey": "200", "parentIndex": 1, "index": 2, "viewOffset": 10, "duration": 40, "Player": {"state": "playing"}}),
+        json!({"type": "track", "ratingKey": "9"}),
+    ], ..Default::default() }));
+    let (a, _) = synced_app(&w).await;
+    for sql in ["INSERT INTO movie (id, tmdb_id, title, monitored, path, file) VALUES (50, 5, 'Five', 1, '/movies/Five', 'f.mkv')", "INSERT INTO series (id, tmdb_id, title, monitored, path) VALUES (60, 8, 'Eight', 1, '/tv/Eight')",
+        "INSERT INTO episode (series_id, season, number, monitored, file) VALUES (60, 1, 1, 1, 'a.mkv'), (60, 1, 2, 1, 'b.mkv'), (60, 2, 1, 1, 'c.mkv')"] {
+        sqlx::query(sql).execute(&a.store.db).await.unwrap();
+    }
+    let go = async |m: &str, p: &str, b: Value| send(a.clone(), "10.0.0.2", ask(m, p, b)).await;
+    let (_, now) = go("GET", "/api/playing", Value::Null).await;
+    assert_eq!(now, json!([{"kind": "movie", "id": 50, "part": null, "title": "Five", "percent": 30, "paused": true}, {"kind": "series", "id": 60, "part": [1, 2], "title": "Eight", "percent": 25, "paused": false}]));
+
+    let refused = |r: (u16, Value)| r.1["error"].as_str().is_some_and(|e| e.contains("watching"));
+    let files = json!({"what": "files"});
+    assert!(refused(go("DELETE", "/api/library/movie/50", json!({"what": "all"})).await));
+    assert!(refused(go("DELETE", "/api/library/series/60", files.clone()).await));
+    assert!(refused(go("DELETE", "/api/library/series/60", json!({"what": "files", "season": 1, "episode": 2})).await));
+    assert!(refused(go("DELETE", "/api/library/movie/50/files", json!({"file": "f.mkv"})).await));
+    assert!(refused(go("POST", "/api/library/movie/50/rename", json!({})).await));
+    // Another episode and another season are free, so is removing only the title.
+    assert!(!refused(go("DELETE", "/api/library/series/60", json!({"what": "files", "season": 1, "episode": 1})).await));
+    assert!(!refused(go("DELETE", "/api/library/series/60", json!({"what": "files", "season": 2})).await));
+    assert!(!refused(go("DELETE", "/api/library/movie/50", json!({"what": "title"})).await));
+
+    // With Plex unavailable nothing is blocked.
+    ransackarr::settings::Settings::update(&a.store, json!({"plex_url": "http://127.0.0.1:1"})).await.unwrap();
+    assert_eq!(go("GET", "/api/playing", Value::Null).await, (200, json!([])));
+    assert!(!refused(go("DELETE", "/api/library/series/60", files).await));
 }
 
 #[tokio::test]

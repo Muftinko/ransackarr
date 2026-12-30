@@ -5,6 +5,8 @@
 - Tlačidlo na odhlásenie je v každom prehliadači hneď nad verziou.
 - Upratanie: tituly, ktoré dlho nikto nepozeral, od najväčších. O mazaní rozhoduješ ty a súbory idú do koša. Nastavenia, Knižnica.
 - Riadky epizód majú na telefóne viac miesta.
+- Súbor, ktorý niekto práve pozerá, sa nenahradí, nepresunie, nepremenuje ani nezmaže. Stiahnutá verzia počká, kým dopozerá.
+- Prehľad ukazuje, čo sa práve prehráva.
 
 ## 1.1.0 (2026-12-29)
 - Obraz pre Docker beží aj na 64-bitovom ARM: Raspberry Pi 4 a 5, NAS-y s ARM, Apple silicon.

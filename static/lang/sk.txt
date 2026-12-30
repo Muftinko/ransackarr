@@ -943,7 +943,11 @@ Titles nobody has watched for a long time, the largest first. You decide what to
 6 months ⇒ 6 mesiacov
 1 year ⇒ 1 rok
 2 years ⇒ 2 roky
+Playing now ⇒ Práve sa prehráva
+paused ⇒ pozastavené
 [server]
+Someone is watching it right now, try again when they finish ⇒ Niekto to práve pozerá, skús to znova, keď dopozerá
+Saving waits until someone finishes watching: {} ⇒ Uloženie čaká, kým niekto dopozerá: {}
 Watching ⇒ Pozeranie
 New version check ⇒ Kontrola novej verzie
 The repository was not found ⇒ Repozitár sa nenašiel

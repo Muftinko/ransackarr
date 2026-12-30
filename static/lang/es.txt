@@ -943,7 +943,11 @@ Titles nobody has watched for a long time, the largest first. You decide what to
 6 months ⇒ 6 meses
 1 year ⇒ 1 año
 2 years ⇒ 2 años
+Playing now ⇒ Reproduciendo ahora
+paused ⇒ en pausa
 [server]
+Someone is watching it right now, try again when they finish ⇒ Alguien lo está viendo ahora, inténtalo cuando termine
+Saving waits until someone finishes watching: {} ⇒ El guardado espera a que alguien termine de ver: {}
 Watching ⇒ Reproducción
 New version check ⇒ Comprobación de nueva versión
 The repository was not found ⇒ No se encontró el repositorio

@@ -3,7 +3,7 @@
 //! Only the title and the time are stored, never who watched it.
 
 use crate::{engine::DAILY, plex::{Play, Plex}, settings::Settings, sync::Ids, tmdb::Kind, web::App};
-use anyhow::Result;
+use anyhow::{Result, ensure};
 use serde::Serialize;
 use std::collections::{HashMap, HashSet};
 
@@ -145,4 +145,50 @@ impl App {
         sqlx::query(sqlx::AssertSqlSafe(sql)).bind(id).execute(&self.store.db).await?;
         Ok(())
     }
+}
+
+/// What is being played right now.
+#[derive(Debug, Clone, Serialize)]
+pub struct Playing {
+    pub kind: Kind,
+    pub id: i64,
+    pub part: Option<(i64, i64)>,
+    pub title: String,
+    pub percent: i64,
+    pub paused: bool,
+}
+
+impl App {
+    /// Titles from our library playing on Plex now. An unavailable Plex plays nothing.
+    pub async fn playing(&self) -> Result<Vec<Playing>> {
+        let s = Settings::load(&self.store).await?;
+        if s.plex_url.is_empty() {
+            return Ok(vec![]);
+        }
+        let Ok(list) = Plex::quick(&s)?.now().await else { return Ok(vec![]) };
+        if list.is_empty() {
+            return Ok(vec![]);
+        }
+        let titles = self.local_titles(list.iter().map(|(p, kind, ids, _)| (p.title.clone(), *kind, ids.clone())).collect()).await?;
+        let mut out: Vec<Playing> = vec![];
+        for (p, _, _, (percent, paused)) in list {
+            let Some(&(kind, id)) = titles.get(&p.title) else { continue };
+            let sql = if kind == Kind::Movie { "SELECT coalesce(local_title, title) FROM movie m LEFT JOIN meta ON meta.kind = 'movie' AND meta.tmdb_id = m.tmdb_id WHERE id = ?" }
+                else { "SELECT coalesce(local_title, title) FROM series s LEFT JOIN meta ON meta.kind = 'series' AND meta.tmdb_id = s.tmdb_id WHERE id = ?" };
+            let title = sqlx::query_scalar(sql).bind(id).fetch_one(&self.store.db).await?;
+            out.push(Playing { kind, id, part: p.part, title, percent, paused });
+        }
+        Ok(out)
+    }
+
+    /// Refuses a change of files somebody is watching right now. Without a season it applies to the whole title.
+    pub(crate) async fn not_playing(&self, kind: Kind, id: i64, season: Option<i64>, episode: Option<i64>) -> Result<()> {
+        ensure!(!is_playing(&self.playing().await?, kind, id, season, episode.as_slice()), "Someone is watching it right now, try again when they finish");
+        Ok(())
+    }
+}
+
+/// No episodes mean the whole season.
+pub(crate) fn is_playing(now: &[Playing], kind: Kind, id: i64, season: Option<i64>, episodes: &[i64]) -> bool {
+    now.iter().any(|p| p.kind == kind && p.id == id && p.part.is_none_or(|(s, e)| season.is_none_or(|x| x == s) && (episodes.is_empty() || episodes.contains(&e))))
 }

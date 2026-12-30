@@ -613,6 +613,7 @@ impl App {
 
     /// Moves another version of a movie to the trash.
     pub async fn remove_version(&self, movie: i64, file: &str) -> Result<()> {
+        self.not_playing(Kind::Movie, movie, None, None).await?;
         let _busy = files::free().await?;
         ensure!(self.store.versions(movie).await?.iter().any(|v| v.file == file), "This version is not in the library");
         let k = self.store.known_files(Kind::Movie).await?.into_iter().find(|k| k.job.id == movie).context("The movie is not in the library")?;

@@ -267,6 +267,31 @@ impl Plex {
         Ok(Self { http: client(60)?, url: s.plex_url.trim_end_matches('/').into(), token: s.plex_token.clone() })
     }
 
+    /// For questions somebody waits for.
+    pub fn quick(s: &Settings) -> Result<Self> {
+        Ok(Self { http: client(4)?, ..Self::new(s)? })
+    }
+
+    /// What is playing now: the title and the part, the numbers of the title, the percentage and whether it is paused.
+    pub async fn now(&self) -> Result<Vec<(Play, Kind, Ids, (i64, bool))>> {
+        let get = async |path: &str, query: &[(&str, String)]| -> Result<Value> {
+            self.send(Method::GET, path, query).await?.json().await.map_err(|e| e.without_url()).context("Plex returned an unknown answer")
+        };
+        let v = get("/status/sessions", &[]).await?;
+        let mut out = vec![];
+        for m in list(&v["MediaContainer"]["Metadata"]) {
+            // A session has no record in the history yet.
+            let mut m = m.clone();
+            (m["historyKey"], m["viewedAt"]) = (json!("now"), json!(0));
+            let Some(p) = Play::from(&m).filter(|p| !p.title.is_empty() && p.title.bytes().all(|b| b.is_ascii_digit())) else { continue };
+            let title = get(&format!("/library/metadata/{}", p.title), &[("includeGuids", "1".into())]).await?;
+            let kind = if p.part.is_some() { Kind::Series } else { Kind::Movie };
+            let percent = m["viewOffset"].as_i64().unwrap_or(0) * 100 / m["duration"].as_i64().filter(|d| *d > 0).unwrap_or(1).max(1);
+            out.push((p, kind, Ids::plex(&title["MediaContainer"]["Metadata"][0]), (percent.clamp(0, 100), m["Player"]["state"] == "paused")));
+        }
+        Ok(out)
+    }
+
     async fn send(&self, method: Method, path: &str, query: &[(&str, String)]) -> Result<reqwest::Response> {
         let res = self.http.request(method, format!("{}{path}", self.url)).query(query).header("Accept", "application/json");
         let res = signed(res, &self.token).send().await.map_err(|e| e.without_url()).context("Plex does not answer")?;

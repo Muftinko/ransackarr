@@ -243,6 +243,7 @@ impl App {
         }
         let client = self.qbit(&s).await?;
         let live = client.list(&s.qbit_category).await?;
+        let playing = self.playing().await?;
         let _busy = BUSY.lock().await;
         let mut total = 0;
         for job in jobs {
@@ -268,6 +269,13 @@ impl App {
                 continue;
             }
             if !s.import_files || item.state.starts_with("checking") || item.state == "moving" {
+                continue;
+            }
+            // It would replace the file under their hands. The next minute asks again.
+            if crate::watched::is_playing(&playing, job.kind, job.id, job.season, &job.episodes) {
+                if self.store.due(&format!("held_{}", job.hash), 6 * 3600).await? {
+                    self.store.say(Level::Info, "Downloads", format!("Saving waits until someone finishes watching: {}", job.title)).await;
+                }
                 continue;
             }
             let _doing = doing(format!("Saving to the library: {}", job.title));

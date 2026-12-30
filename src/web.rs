@@ -138,6 +138,7 @@ pub fn router(app: App) -> Router {
         .route("/api/scan/{kind}", post(scan))
         .route("/api/adopt", post(adopt))
         .route("/api/movies/{id}/version", delete(remove_version))
+        .route("/api/playing", get(playing))
         .route("/api/cleanup", get(cleanup))
         .route("/api/cleanup/{kind}/{id}", axum::routing::put(keep).delete(unkeep))
         .route("/api/trash", get(trash).delete(empty_trash))
@@ -315,6 +316,11 @@ async fn movie(State(app): State<App>, Path(id): Path<i64>) -> Api {
         },
         None => not_found(),
     })
+}
+
+async fn playing(State(app): State<App>) -> Api {
+    let on = Settings::load(&app.store).await?.watched;
+    Ok(Json(if on { app.playing().await? } else { vec![] }).into_response())
 }
 
 async fn cleanup(State(app): State<App>) -> Api {

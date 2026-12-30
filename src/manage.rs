@@ -167,6 +167,7 @@ impl App {
 
     /// Renames the selected files together with their subtitles. Returns how many.
     pub async fn rename_files(&self, kind: Kind, id: i64, only: Option<&[String]>) -> Result<usize> {
+        self.not_playing(kind, id, None, None).await?;
         let _busy = files::free().await?;
         let plan = self.rename_plan(kind, id).await?;
         let (_, job, _, dir) = self.title(kind, id).await?;
@@ -260,6 +261,7 @@ impl App {
 
     /// One file to the trash. When another version of the movie remains, it becomes the main one.
     pub async fn trash_file(&self, kind: Kind, id: i64, file: &str) -> Result<()> {
+        self.not_playing(kind, id, None, None).await?;
         {
             let _busy = files::free().await?;
             let (_, job, root, dir) = self.title(kind, id).await?;
@@ -298,6 +300,7 @@ impl App {
         if new.path == old.path {
             return Ok(None);
         }
+        self.not_playing(kind, id, None, None).await?;
         let _doing = doing(format!("Moving {} to {} ({step})", job.title, new.path));
         let name = base(job.path.trim_end_matches('/')).to_string();
         let path = format!("{}/{name}", new.path);

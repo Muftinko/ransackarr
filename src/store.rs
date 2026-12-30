@@ -1079,6 +1079,7 @@ impl Store {
     }
 
     pub async fn drop_download(&self, hash: &str) -> Result<()> {
+        sqlx::query("DELETE FROM setting WHERE key = 'last_held_' || ?").bind(hash).execute(&self.db).await?;
         sqlx::query("DELETE FROM download WHERE hash = ?").bind(hash).execute(&self.db).await?;
         Ok(())
     }

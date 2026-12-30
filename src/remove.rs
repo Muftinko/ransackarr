@@ -46,6 +46,9 @@ impl App {
         let job = rows.first().context("This title is no longer in the library")?.job.clone();
         let whole = how.season.is_none();
         ensure!(whole || (kind == Kind::Series && how.what == What::Files), "A season can only be deleted with its files");
+        if how.what != What::Title {
+            self.not_playing(kind, id, how.season, how.episode).await?;
+        }
         let s = Settings::load(&self.store).await?;
 
         // Torrents first: if qBittorrent does not answer, nothing has changed on the disk yet.
