@@ -1526,6 +1526,7 @@ struct World {
     signed: bool,
     broken: bool,
     film: &'static str,
+    plays: Vec<Value>,
 }
 
 type Shared = Arc<std::sync::Mutex<World>>;
@@ -1612,6 +1613,10 @@ async fn world(axum::extract::State(w): axum::extract::State<Shared>, req: axum:
             if w.seen.contains(&key) { v["viewCount"] = json!(2); }
             v
         }).collect()),
+        "/status/sessions/history/all" => {
+            assert_eq!(arg("sort"), "viewedAt%3Adesc");
+            media(w.plays.iter().rev().cloned().collect())
+        }
         "/:/scrobble" => { w.writes.push(format!("plex videne {}", arg("key"))); w.seen.insert(arg("key")); StatusCode::OK.into_response() }
         "/:/rate" => { assert_eq!(method, "PUT"); w.writes.push(format!("plex hviezdy {} {}", arg("key"), arg("rating"))); w.stars.insert(arg("key"), arg("rating").parse().unwrap()); StatusCode::OK.into_response() }
         "/library/sections/watchlist/all" => media(w.list.iter().map(|k| json!({"ratingKey": k, "type": "movie", "title": CATALOG.iter().find(|c| c.0 == k).unwrap().2})).collect()),
@@ -1643,6 +1648,53 @@ async fn tap(a: &web::App, path: &str) -> (u16, Value) {
 
 fn set<T: Ord>(l: impl IntoIterator<Item = T>) -> std::collections::BTreeSet<T> {
     l.into_iter().collect()
+}
+
+#[tokio::test]
+async fn watched_titles() {
+    let movie = |n: i64, key: &str, at: i64| json!({"historyKey": format!("/status/sessions/history/{n}"), "type": "movie", "key": format!("/library/metadata/{key}"), "ratingKey": key, "title": "x", "viewedAt": at, "accountID": 77});
+    let part = |n: i64, e: i64, at: i64| json!({"historyKey": format!("/status/sessions/history/{n}"), "type": "episode", "ratingKey": "1", "grandparentKey": "/library/metadata/200", "parentIndex": 1, "index": e, "viewedAt": at, "accountID": 78});
+    let w: Shared = Arc::new(std::sync::Mutex::new(World { film: "105", plays: vec![
+        movie(1, "105", 1000), part(2, 1, 5000), part(3, 1, 6000),
+        // Not in our library, deleted from Plex, a song.
+        movie(4, "107", 6500), json!({"historyKey": "/status/sessions/history/5", "type": "movie", "viewedAt": 6600}), json!({"historyKey": "/status/sessions/history/6", "type": "track", "ratingKey": "9", "viewedAt": 6700}),
+    ], ..Default::default() }));
+    let (a, _) = synced_app(&w).await;
+    sqlx::query("INSERT INTO movie (id, tmdb_id, title, monitored, path) VALUES (50, 5, 'Five', 1, 'Five'), (51, 6, 'Six', 1, 'Six')").execute(&a.store.db).await.unwrap();
+    sqlx::query("INSERT INTO series (id, tmdb_id, title, monitored, path) VALUES (60, 8, 'Eight', 1, 'Eight')").execute(&a.store.db).await.unwrap();
+    sqlx::query("INSERT INTO episode (series_id, season, number, monitored) VALUES (60, 1, 1, 1), (60, 1, 2, 1)").execute(&a.store.db).await.unwrap();
+    let get = async |p: &str| send(a.clone(), "10.0.0.2", ask("GET", p, Value::Null)).await.1;
+    let s = ransackarr::settings::Settings::load(&a.store).await.unwrap();
+
+    // Before the first load nothing is claimed.
+    assert_eq!(get("/api/movies/50").await["plays"], Value::Null);
+    a.watched_tick(&s).await.unwrap();
+    assert_eq!(get("/api/movies/50").await["plays"], json!({"count": 1, "last": 1000}));
+    assert_eq!(get("/api/movies/51").await["plays"], json!({"count": 0, "last": null}));
+    let show = get("/api/series/60").await;
+    assert_eq!((&show["plays"], &show["episodes"][0]["seen"], &show["episodes"][1]["seen"]), (&json!({"count": 2, "last": 6000}), &json!(6000), &Value::Null));
+
+    // Nothing is counted twice, a new play is added. A title added later gets its older plays with the daily full load.
+    w.lock().unwrap().plays.push(movie(7, "105", 9000));
+    assert_eq!(a.load_watched(&s, false).await.unwrap(), 1);
+    assert_eq!(a.load_watched(&s, false).await.unwrap(), 0);
+    sqlx::query("INSERT INTO movie (id, tmdb_id, title, monitored, path) VALUES (52, 7, 'Seven', 1, 'Seven')").execute(&a.store.db).await.unwrap();
+    assert_eq!(a.load_watched(&s, true).await.unwrap(), 1);
+    assert_eq!(get("/api/movies/50").await["plays"], json!({"count": 2, "last": 9000}));
+    assert_eq!(get("/api/movies/52").await["plays"], json!({"count": 1, "last": 6500}));
+
+    // Who watched is nowhere in the database.
+    let columns: Vec<String> = sqlx::query_scalar("SELECT name FROM pragma_table_info('play')").fetch_all(&a.store.db).await.unwrap();
+    assert_eq!(columns, ["id", "movie_id", "series_id", "season", "episode", "at"]);
+
+    // A deleted title takes its plays along, turning it off deletes everything.
+    sqlx::query("DELETE FROM movie WHERE id = 52").execute(&a.store.db).await.unwrap();
+    let left = async || sqlx::query_scalar::<_, i64>("SELECT count(*) FROM play").fetch_one(&a.store.db).await.unwrap();
+    assert_eq!(left().await, 4);
+    assert_eq!(send(a.clone(), "10.0.0.2", ask("PUT", "/api/settings", json!({"watched": false}))).await.0, 200);
+    assert_eq!((left().await, get("/api/movies/50").await["plays"].clone()), (0, Value::Null));
+    a.watched_tick(&ransackarr::settings::Settings::load(&a.store).await.unwrap()).await.unwrap();
+    assert_eq!(left().await, 0);
 }
 
 #[tokio::test]
@@ -2085,7 +2137,7 @@ async fn older_installation_keeps_its_languages() {
     let path = dir.join("old.db");
     let store = Store::open_file(&path).await.unwrap();
     sqlx::query("INSERT OR REPLACE INTO setting (key, value) VALUES ('settings', '{\"min_seeders\": 3}')").execute(&store.db).await.unwrap();
-    sqlx::query("PRAGMA user_version = 19").execute(&store.db).await.unwrap();
+    sqlx::query("DROP TABLE play; PRAGMA user_version = 19").execute(&store.db).await.unwrap();
     store.db.close().await;
     let store = Store::open_file(&path).await.unwrap();
     let s = ransackarr::settings::Settings::load(&store).await.unwrap();

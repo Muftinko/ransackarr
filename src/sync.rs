@@ -42,7 +42,7 @@ impl Ids {
         Self { tmdb: v["tmdb"].as_i64(), imdb: v["imdb"].as_str().filter(|i| !i.is_empty()).map(String::from), tvdb: v["tvdb"].as_i64() }
     }
 
-    fn keys(&self) -> impl Iterator<Item = String> + '_ {
+    pub fn keys(&self) -> impl Iterator<Item = String> + '_ {
         [self.tmdb.map(|i| format!("tmdb:{i}")), self.imdb.as_ref().map(|i| format!("imdb:{i}")), self.tvdb.map(|i| format!("tvdb:{i}"))].into_iter().flatten()
     }
 

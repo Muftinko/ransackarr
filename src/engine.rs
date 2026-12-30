@@ -536,6 +536,7 @@ impl App {
         let s = Settings::load(&self.store).await?;
         // It can take minutes, storing finished downloads does not wait for it.
         self.sync_tick(&s).await?;
+        self.watched_tick(&s).await?;
         if s.backup_days > 0 && self.store.due("backup", s.backup_days * DAILY).await? && let Err(e) = self.backup("daily").await {
             self.store.trouble("Backup", &e).await;
         }

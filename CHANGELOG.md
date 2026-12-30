@@ -1,5 +1,9 @@
 # Changes
 
+## 1.2.0 (in progress)
+- Movies, series and episodes show when they were last watched and how many times, read from Plex. Who watched is not stored.
+- The sign out button sits right above the version in every browser.
+
 ## 1.1.0 (2026-12-29)
 - The Docker image also runs on 64-bit ARM: Raspberry Pi 4 and 5, ARM NAS devices, Apple silicon.
 - Programs for Linux and macOS, for those who do not use Docker.

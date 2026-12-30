@@ -531,6 +531,8 @@ pub struct Episode {
     languages: Option<String>,
     file: Option<String>,
     size: Option<i64>,
+    /// When it was last watched.
+    seen: Option<i64>,
 }
 
 #[derive(Serialize, sqlx::FromRow)]
@@ -601,8 +603,20 @@ PRAGMA user_version = 20;
 COMMIT;
 ";
 
+/// What was watched on the media server. Who watched it is not stored.
+const V21: &str = "
+BEGIN;
+CREATE TABLE play (
+  id TEXT PRIMARY KEY, movie_id INTEGER REFERENCES movie(id) ON DELETE CASCADE, series_id INTEGER REFERENCES series(id) ON DELETE CASCADE,
+  season INTEGER, episode INTEGER, at INTEGER NOT NULL);
+CREATE INDEX play_movie ON play(movie_id, at);
+CREATE INDEX play_series ON play(series_id, season, episode, at);
+PRAGMA user_version = 21;
+COMMIT;
+";
+
 /// The steps that create the current database. The order is the version number, a finished step never changes.
-const STEPS: [&str; 20] = [SCHEMA, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20];
+const STEPS: [&str; 21] = [SCHEMA, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20, V21];
 /// The number of the latest schema.
 pub const SCHEMA_VERSION: i64 = STEPS.len() as i64;
 
@@ -762,7 +776,8 @@ impl Store {
         Ok(sqlx::query_as(
             "SELECT season, number, title, air_date, monitored, file IS NOT NULL AS has_file, quality, languages, file, size,
                EXISTS (SELECT 1 FROM download d WHERE d.series_id = e.series_id AND d.season = e.season
-                 AND (d.episodes = '[]' OR e.number IN (SELECT value FROM json_each(d.episodes)))) AS queued
+                 AND (d.episodes = '[]' OR e.number IN (SELECT value FROM json_each(d.episodes)))) AS queued,
+               (SELECT max(at) FROM play p WHERE p.series_id = e.series_id AND p.season = e.season AND p.episode = e.number) AS seen
              FROM episode e WHERE series_id = ? ORDER BY season DESC, number",
         )
         .bind(series)

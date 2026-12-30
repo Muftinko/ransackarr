@@ -1,5 +1,9 @@
 # Zmeny
 
+## 1.2.0 (rozpracovaná)
+- Pri filmoch, seriáloch a epizódach je vidieť, kedy sa naposledy pozerali a koľkokrát. Číta sa to z Plexu a kto pozeral, sa neukladá.
+- Tlačidlo na odhlásenie je v každom prehliadači hneď nad verziou.
+
 ## 1.1.0 (2026-12-29)
 - Obraz pre Docker beží aj na 64-bitovom ARM: Raspberry Pi 4 a 5, NAS-y s ARM, Apple silicon.
 - Programy pre Linux a macOS pre tých, čo nepoužívajú Docker.

@@ -217,6 +217,31 @@ pub(crate) struct Library {
     pub title: String,
 }
 
+/// One record of the history.
+#[derive(Debug, PartialEq)]
+pub(crate) struct Play {
+    pub id: String,
+    /// The Plex number of the movie or series.
+    pub title: String,
+    pub part: Option<(i64, i64)>,
+    pub at: i64,
+}
+
+impl Play {
+    /// A title already deleted from Plex has no number and is left out.
+    fn from(v: &Value) -> Option<Self> {
+        let number = |a: &str, b: &str| Some(text(&v[a])).filter(|k| !k.is_empty()).or_else(|| v[b].as_str()?.rsplit('/').next().map(String::from));
+        let at = v["viewedAt"].as_i64()?;
+        let (title, part) = match v["type"].as_str()? {
+            "movie" => (number("ratingKey", "key")?, None),
+            "episode" => (number("grandparentRatingKey", "grandparentKey")?, Some((v["parentIndex"].as_i64()?, v["index"].as_i64()?))),
+            _ => return None,
+        };
+        let id = v["historyKey"].as_str()?.rsplit('/').next()?;
+        Some(Self { id: format!("plex:{id}:{at}"), title, part, at })
+    }
+}
+
 /// A connection to a Plex server.
 pub(crate) struct Plex {
     http: Client,
@@ -300,6 +325,36 @@ impl Plex {
             out.extend(shows.into_values().map(|i| Item { seen: false, seen_at: None, ..i }));
         }
         out.retain(|i| !i.key.is_empty() && i.ids != Ids::default());
+        Ok(out)
+    }
+
+    /// Movies and series of all libraries: the Plex number, the kind and the numbers of the title.
+    pub async fn titles(&self) -> Result<Vec<(String, Kind, Ids)>> {
+        let mut out = vec![];
+        for l in self.libraries().await? {
+            let what = if l.kind == Kind::Movie { 1 } else { 2 };
+            out.extend(self.section(&l.key, what).await?.iter().map(|v| (text(&v["ratingKey"]), l.kind, Ids::plex(v))));
+        }
+        Ok(out)
+    }
+
+    /// The history of everyone on the server, the newest first, back to the given time. Who watched is not read.
+    pub async fn plays(&self, since: i64) -> Result<Vec<Play>> {
+        let (mut out, mut read) = (vec![], 0);
+        for _ in 0..1000 {
+            let query = [("sort", "viewedAt:desc".to_string()), ("X-Plex-Container-Start", read.to_string()), ("X-Plex-Container-Size", "500".into())];
+            let v: Value = self.send(Method::GET, "/status/sessions/history/all", &query).await?.json().await.map_err(|e| e.without_url()).context("Plex returned an unknown answer")?;
+            let c = &v["MediaContainer"];
+            ensure!(c.is_object(), "Plex returned an unknown answer");
+            let page = list(&c["Metadata"]);
+            read += page.len();
+            let before = out.len();
+            out.extend(page.iter().filter_map(Play::from).filter(|p| p.at >= since));
+            let older = page.iter().any(|m| m["viewedAt"].as_i64().is_some_and(|t| t < since));
+            if page.is_empty() || older || (out.len() == before && since > 0) || c["totalSize"].as_i64().is_none_or(|t| read as i64 >= t) {
+                break;
+            }
+        }
         Ok(out)
     }
 

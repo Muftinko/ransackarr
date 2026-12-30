@@ -29,6 +29,7 @@ pub mod store;
 pub mod sync;
 pub mod tmdb;
 pub mod trakt;
+mod watched;
 pub mod web;
 pub mod probe;
 pub mod trash;

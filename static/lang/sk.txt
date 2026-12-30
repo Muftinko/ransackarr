@@ -913,6 +913,13 @@ Asks GitHub once a day. Nothing is updated by itself. ⇒ Raz denne sa opýta Gi
 Check now ⇒ Skontrolovať teraz
 Signed in as ⇒ Prihlásený účet:
 It is on the line Setup code. In Unraid: Docker, the Ransackarr icon, Logs. Elsewhere: docker logs ransackarr ⇒ Je v riadku Setup code. V Unraide: Docker, ikona Ransackarr, Logs. Inde: docker logs ransackarr
+Not yet ⇒ Zatiaľ nie
+Watching ⇒ Pozeranie
+Show what was watched ⇒ Ukazovať, čo sa pozeralo
+Reads from Plex when a title was last played and how many times, everyone together. Who watched is not stored. Turning it off deletes the data. ⇒ Číta z Plexu, kedy a koľkokrát sa titul prehral, spolu za všetkých. Kto pozeral, sa neukladá. Vypnutím sa údaje zmažú.
+last on ⇒ naposledy
+plays: ⇒ prehratí:
+watched ⇒ pozerané
 [server]
 New version check ⇒ Kontrola novej verzie
 The repository was not found ⇒ Repozitár sa nenašiel

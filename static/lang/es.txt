@@ -913,6 +913,13 @@ Asks GitHub once a day. Nothing is updated by itself. ⇒ Pregunta a GitHub una 
 Check now ⇒ Comprobar ahora
 Signed in as ⇒ Sesión iniciada como
 It is on the line Setup code. In Unraid: Docker, the Ransackarr icon, Logs. Elsewhere: docker logs ransackarr ⇒ Está en la línea Setup code. En Unraid: Docker, el icono de Ransackarr, Logs. En otros sistemas: docker logs ransackarr
+Not yet ⇒ Todavía no
+Watching ⇒ Reproducción
+Show what was watched ⇒ Mostrar lo que se ha visto
+Reads from Plex when a title was last played and how many times, everyone together. Who watched is not stored. Turning it off deletes the data. ⇒ Lee de Plex cuándo y cuántas veces se reprodujo un título, de todos juntos. No se guarda quién lo vio. Al desactivarlo se borran los datos.
+last on ⇒ última vez el
+plays: ⇒ reproducciones:
+watched ⇒ visto el
 [server]
 New version check ⇒ Comprobación de nueva versión
 The repository was not found ⇒ No se encontró el repositorio

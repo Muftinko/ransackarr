@@ -83,6 +83,8 @@ pub struct Settings {
     pub jellyfin_url: String,
     pub jellyfin_key: String,
     /// Brings Plex and Trakt into line every hour.
+    /// Reads from Plex when titles were watched.
+    pub watched: bool,
     pub sync_on: bool,
     pub sync_watched: bool,
     pub sync_ratings: bool,
@@ -151,6 +153,7 @@ impl Default for Settings {
             plex_name: String::new(),
             jellyfin_url: String::new(),
             jellyfin_key: String::new(),
+            watched: true,
             sync_on: false,
             sync_watched: true,
             sync_ratings: true,

@@ -309,7 +309,7 @@ async fn movie(State(app): State<App>, Path(id): Path<i64>) -> Api {
     Ok(match app.store.movie(id).await? {
         Some(m) => {
             let meta = app.optional(Kind::Movie, Some(m.tmdb_id)).await;
-            Json(json!({"movie": m, "versions": app.store.versions(id).await?, "media": app.store.media(&m.path).await?, "history": app.store.history(Some(id), 20).await?, "meta": meta})).into_response()
+            Json(json!({"movie": m, "versions": app.store.versions(id).await?, "media": app.store.media(&m.path).await?, "history": app.store.history(Some(id), 20).await?, "plays": app.plays(Kind::Movie, id).await?, "meta": meta})).into_response()
         },
         None => not_found(),
     })
@@ -327,7 +327,7 @@ async fn series_one(State(app): State<App>, Path(id): Path<i64>) -> Api {
     Ok(match app.store.series_one(id).await? {
         Some(s) => {
             let meta = app.optional(Kind::Series, s.tmdb_id).await;
-            Json(json!({"series": s, "episodes": app.store.episodes(id).await?, "media": app.store.media(&s.path).await?, "meta": meta})).into_response()
+            Json(json!({"series": s, "episodes": app.store.episodes(id).await?, "plays": app.plays(Kind::Series, id).await?, "media": app.store.media(&s.path).await?, "meta": meta})).into_response()
         },
         None => not_found(),
     })
@@ -865,6 +865,9 @@ async fn save_settings(State(app): State<App>, Json(patch): Json<serde_json::Val
     let mut result = Settings::update(&app.store, patch).await;
     if result.is_ok() && let Some(t) = token {
         app.tmdb.set(t);
+    }
+    if result.as_ref().is_ok_and(|s| !s.watched || (s.plex_url.is_empty() && !before.plex_url.is_empty())) && let Err(e) = app.forget_watched().await {
+        result = Err(e);
     }
     if let Ok(s) = &result
         && s.qbit_category != before.qbit_category && !before.qbit_url.is_empty() && s.qbit_url == before.qbit_url && s.torrent_client == before.torrent_client
