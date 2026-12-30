@@ -67,14 +67,14 @@ Use Docker Desktop and the Compose file above, with Windows paths such as `C:\me
 
 ### Without Docker
 
-[Releases](https://github.com/Muftinko/ransackarr/releases) have the program for Linux (x86-64 and ARM, Debian 12, Ubuntu 24.04 or newer) and for macOS on Apple silicon. Install `ffmpeg` too, Ransackarr uses its `ffprobe` to read video files.
+[Releases](https://github.com/Muftinko/ransackarr/releases) have the program for Linux (x86-64 and ARM, Debian 12, Ubuntu 24.04 or newer). On a Mac use Docker. Install `ffmpeg` too, Ransackarr uses its `ffprobe` to read video files.
 
 ```
 export RANSACKARR_MOVIES=/path/to/movies RANSACKARR_TV=/path/to/series RANSACKARR_DOWNLOADS=/path/to/downloads
 ./ransackarr     # http://localhost:7979, the database is in ./data
 ```
 
-It only listens on this computer. For the whole network add `RANSACKARR_LISTEN=0.0.0.0:7979`. The macOS program is not signed by Apple, allow it with `xattr -d com.apple.quarantine ransackarr`.
+It only listens on this computer. For the whole network add `RANSACKARR_LISTEN=0.0.0.0:7979`.
 
 ### First start
 

@@ -87,7 +87,6 @@ jobs:
         include:
           - { name: linux-x86_64, os: ubuntu-latest }
           - { name: linux-arm64, os: ubuntu-24.04-arm }
-          - { name: macos-arm64, os: macos-latest }
     runs-on: ${{ matrix.os }}
     permissions:
       contents: write
@@ -98,12 +97,9 @@ jobs:
         with:
           persist-credentials: false
       # Debian 12 has an older system library, the program then runs on more distributions.
-      - if: runner.os == 'Linux'
-        run: |
+      - run: |
           docker run --rm -v "$PWD:/src" -w /src rust:1-slim-bookworm sh -c \
             'apt-get update -q && apt-get install -yq --no-install-recommends gcc g++ make cmake libc6-dev && cargo build --release --locked'
-      - if: runner.os == 'macOS'
-        run: cargo build --release --locked
       - name: Check that it starts
         run: |
           mkdir try; cd try
