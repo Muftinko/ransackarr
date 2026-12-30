@@ -126,7 +126,8 @@ pub async fn mail(s: &Settings, text: &str) -> Result<()> {
     match tokio::time::timeout(WAIT * 2, server.build().send(m)).await {
         Ok(Ok(_)) => Ok(()),
         Ok(Err(e)) if e.is_permanent() || e.is_transient() => bail!("The mail server refused the message: {e}"),
-        Ok(Err(e)) if e.is_tls() => bail!("An encrypted connection to the mail server failed, check the port and encryption"),
+        // An untrusted certificate is reported only as a failed connection.
+        Ok(Err(e)) if e.is_tls() || ["InvalidCertificate", "InvalidMessage"].iter().any(|w| format!("{e:?}").contains(w)) => bail!("An encrypted connection to the mail server failed, check the port and encryption"),
         _ => bail!("The mail server does not answer, check the address, port and encryption"),
     }
 }

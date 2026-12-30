@@ -1,6 +1,6 @@
 # Zmeny
 
-## 1.2.5 (rozpracovaná)
+## 1.2.5 (2026-12-30)
 - Štatistiky: prehratia v čase, podľa dňa v týždni a podľa hodiny, najprehrávanejšie filmy a seriály.
 - Práve sa prehráva ukazuje, či súbor ide priamo alebo sa prekódováva, z čoho na čo, dátový tok a či pomáha grafická karta.
 - Štatistiky ukazujú, ktoré tituly sa musia prekódovávať najčastejšie. Divák ani zariadenie sa neukladajú.
