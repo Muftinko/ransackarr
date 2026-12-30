@@ -3,6 +3,7 @@
 # A [page] translation must not contain a straight apostrophe or quote, it becomes part of the page source.
 # [server]: messages from the server, {} stands for a value; {2} takes the second value when the order differs.
 [page]
+!'watched ' + day( ⇒ 'visto il ' + day(
 !T('movie') ⇒ T('film')
 !('en-GB' ⇒ ('it-IT'
 !lang="en" ⇒ lang="it"
@@ -918,13 +919,13 @@ It is on the line Setup code. In Unraid: Docker, the Ransackarr icon, Logs. Else
 Not yet ⇒ Non ancora
 Watching ⇒ Visione
 Show what was watched ⇒ Mostra ciò che è stato visto
-Reads from Plex when a title was last played and how many times, everyone together. Who watched is not stored. Turning it off deletes the data. ⇒ Legge da Plex quando e quante volte un titolo è stato riprodotto, per tutti insieme. Chi ha guardato non viene salvato. Disattivandolo i dati vengono eliminati.
+Reads from Plex and Jellyfin when a title was last played and how many times, everyone together. Who watched is not stored. Turning it off deletes the data. ⇒ Legge da Plex e Jellyfin quando e quante volte un titolo è stato riprodotto, per tutti insieme. Chi ha guardato non viene salvato. Disattivandolo i dati vengono eliminati.
+Jellyfin remembers only the last play of each title, older ones are not counted. ⇒ Jellyfin ricorda solo l’ultima riproduzione di ogni titolo, quelle precedenti non vengono contate.
 last on ⇒ ultima volta il
 plays: ⇒ riproduzioni:
-watched ⇒ visto il
 Clean up ⇒ Pulizia
 The watching history is not loaded yet ⇒ La cronologia di visione non è ancora caricata
-It is read from Plex. Connect it in settings and leave “Show what was watched” on. ⇒ Viene letta da Plex. Collegalo nelle impostazioni e lascia attivo “Mostra ciò che è stato visto”.
+It is read from Plex and Jellyfin. Connect one of them in settings and leave “Show what was watched” on. ⇒ Viene letta da Plex e Jellyfin. Collega uno dei due nelle impostazioni e lascia attivo “Mostra ciò che è stato visto”.
 Keep ⇒ Conserva
 Suggest again ⇒ Suggerisci di nuovo
 last watched on ⇒ visto l’ultima volta il

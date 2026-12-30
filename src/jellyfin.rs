@@ -1,8 +1,8 @@
-//! Jellyfin: signing in and refreshing the library after files change.
+//! Jellyfin: signing in, refreshing the library after files change and what is watched there.
 //!
 //! It connects with an API key, with a name and a password, or with a code (Quick Connect). The password is not stored, only the access Jellyfin gives for it.
 
-use crate::{settings::Settings, web::App};
+use crate::{plex::{Now, Play}, settings::Settings, sync::Ids, tmdb::Kind, tracker::time, web::App};
 use anyhow::{Context, Result, bail, ensure};
 use reqwest::{Client, Method, redirect::Policy};
 use serde_json::{Value, json};
@@ -74,8 +74,12 @@ impl App {
     }
 
     async fn jellyfin(&self, s: &Settings, method: Method, path: &str) -> Result<reqwest::Response> {
+        self.jellyfin_in(s, method, path, 15).await
+    }
+
+    async fn jellyfin_in(&self, s: &Settings, method: Method, path: &str, seconds: u64) -> Result<reqwest::Response> {
         ensure!(!s.jellyfin_url.is_empty() && !s.jellyfin_key.is_empty(), "Jellyfin is not set up");
-        let res = http()?.request(method, format!("{}{path}", s.jellyfin_url.trim_end_matches('/'))).header("Authorization", format!("MediaBrowser Token=\"{}\"", s.jellyfin_key))
+        let res = http()?.request(method, format!("{}{path}", s.jellyfin_url.trim_end_matches('/'))).timeout(Duration::from_secs(seconds)).header("Authorization", format!("MediaBrowser Token=\"{}\"", s.jellyfin_key))
             .send().await.map_err(|e| e.without_url()).context("Jellyfin does not answer")?;
         match res.status().as_u16() {
             200..=299 => Ok(res),
@@ -99,4 +103,115 @@ impl App {
         }
         self.jellyfin(s, Method::POST, "/Library/Refresh").await.map(|_| ())
     }
+
+    async fn jellyfin_read(&self, s: &Settings, path: &str, seconds: u64) -> Result<Value> {
+        self.jellyfin_in(s, Method::GET, path, seconds).await?.json().await.map_err(|e| e.without_url()).context("Jellyfin returned an unknown answer")
+    }
+
+    /// All movies and series with their numbers.
+    pub(crate) async fn jellyfin_titles(&self, s: &Settings) -> Result<Vec<(String, Kind, Ids)>> {
+        let v = self.jellyfin_read(s, "/Items?recursive=true&includeItemTypes=Movie,Series&fields=ProviderIds&enableImages=false", 60).await?;
+        Ok(items(&v)?.iter().filter_map(title).collect())
+    }
+
+    /// Jellyfin keeps no history, only the last play of every item for each user. Those since the given time, the newest first.
+    pub(crate) async fn jellyfin_plays(&self, s: &Settings, since: i64) -> Result<Vec<Play>> {
+        const PAGE: usize = 500;
+        let users = self.jellyfin_read(s, "/Users", 15).await?;
+        let mut out = vec![];
+        for user in users.as_array().context("Jellyfin returned an unknown answer")?.iter().filter_map(|u| id(&u["Id"])) {
+            for page in 0..200 {
+                let path = format!("/Items?userId={user}&recursive=true&includeItemTypes=Movie,Episode&sortBy=DatePlayed&sortOrder=Descending&enableImages=false&limit={PAGE}&startIndex={}", page * PAGE);
+                let v = self.jellyfin_read(s, &path, 60).await?;
+                let list = items(&v)?;
+                // Items nobody played have no date and come last.
+                let played = list.iter().map_while(|x| Some((x, when(&x["UserData"]["LastPlayedDate"]).filter(|at| *at >= since)?))).collect::<Vec<_>>();
+                out.extend(played.iter().filter_map(|(x, at)| play(x, *at)));
+                if played.len() < PAGE {
+                    break;
+                }
+            }
+        }
+        Ok(out)
+    }
+
+    pub(crate) async fn jellyfin_now(&self, s: &Settings) -> Result<Vec<Now>> {
+        let v = self.jellyfin_read(s, "/Sessions", 4).await?;
+        let mut out: Vec<Now> = vec![];
+        for x in v.as_array().context("Jellyfin returned an unknown answer")? {
+            let (item, state) = (&x["NowPlayingItem"], &x["PlayState"]);
+            let Some((item_id, own, part)) = parts(item) else { continue };
+            let length = seconds(&item["RunTimeTicks"]);
+            let at = seconds(&state["PositionTicks"]);
+            let at = if length > 0 { at.min(length) } else { at };
+            let play = Play { id: item_id, title: own.clone(), part, at: 0 };
+            let (kind, ids) = if part.is_none() {
+                (Kind::Movie, numbers(item))
+            } else {
+                // An episode does not carry the numbers of its series.
+                let v = self.jellyfin_read(s, &format!("/Items?ids={own}&fields=ProviderIds"), 4).await?;
+                (Kind::Series, items(&v)?.first().map(numbers).unwrap_or_default())
+            };
+            out.push((play, kind, ids, (at, length, state["IsPaused"] == true)));
+        }
+        Ok(out)
+    }
+}
+
+fn items(v: &Value) -> Result<&[Value]> {
+    v["Items"].as_array().map(Vec::as_slice).context("Jellyfin returned an unknown answer")
+}
+
+/// The numbers go into addresses, nothing else than letters and digits may be in them.
+fn id(v: &Value) -> Option<String> {
+    v.as_str().filter(|x| !x.is_empty() && x.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-')).map(String::from)
+}
+
+fn numbers(v: &Value) -> Ids {
+    let get = |name: &str| v["ProviderIds"].as_object().and_then(|o| o.iter().find(|(k, _)| k.eq_ignore_ascii_case(name))).and_then(|(_, x)| x.as_str()).filter(|x| !x.is_empty());
+    Ids { tmdb: get("tmdb").and_then(|x| x.parse().ok()), imdb: get("imdb").map(String::from), tvdb: get("tvdb").and_then(|x| x.parse().ok()) }
+}
+
+fn title(v: &Value) -> Option<(String, Kind, Ids)> {
+    let kind = match v["Type"].as_str()? { "Movie" => Kind::Movie, "Series" => Kind::Series, _ => return None };
+    Some((id(&v["Id"])?, kind, numbers(v)))
+}
+
+/// The number of the item, of the movie or series it belongs to, and the season with the episode.
+type Parts = (String, String, Option<(i64, i64)>);
+
+fn parts(v: &Value) -> Option<Parts> {
+    let own = id(&v["Id"])?;
+    match v["Type"].as_str()? {
+        "Movie" => Some((own.clone(), own, None)),
+        "Episode" => Some((own, id(&v["SeriesId"])?, Some((v["ParentIndexNumber"].as_i64()?, v["IndexNumber"].as_i64()?)))),
+        _ => None,
+    }
+}
+
+/// A title that was only opened for a moment is not a play. An unfinished one has a single record that moves with every continuation.
+fn play(v: &Value, at: i64) -> Option<Play> {
+    let (item, title, part) = parts(v)?;
+    let done = v["UserData"]["Played"] == true;
+    (done || v["UserData"]["PlaybackPositionTicks"].as_i64().unwrap_or(0) > 0)
+        .then(|| Play { id: if done { format!("jellyfin:{item}:{at}") } else { unfinished(&item) }, title, part, at })
+}
+
+fn unfinished(item: &str) -> String {
+    format!("jellyfin:{item}:part")
+}
+
+/// The record of the unfinished play that a newer play of the same item replaces.
+pub(crate) fn replaced(play: &str) -> Option<String> {
+    play.strip_prefix("jellyfin:")?.split(':').next().map(unfinished)
+}
+
+/// Jellyfin counts in tenths of a microsecond.
+fn seconds(v: &Value) -> i64 {
+    v.as_i64().unwrap_or(0).max(0) / 10_000_000
+}
+
+/// The time is in UTC, with fractions of a second that vary in length.
+fn when(v: &Value) -> Option<i64> {
+    time::guess(v.as_str()?.get(..19)?, 0)
 }

@@ -3,6 +3,7 @@
 # A [page] translation must not contain a straight apostrophe or quote, it becomes part of the page source.
 # [server]: messages from the server, {} stands for a value; {2} takes the second value when the order differs.
 [page]
+!'watched ' + day( ⇒ 'angesehen am ' + day(
 !T('movie') ⇒ T('Film')
 !('en-GB' ⇒ ('de-DE'
 !lang="en" ⇒ lang="de"
@@ -918,13 +919,13 @@ It is on the line Setup code. In Unraid: Docker, the Ransackarr icon, Logs. Else
 Not yet ⇒ Noch nicht
 Watching ⇒ Wiedergabe
 Show what was watched ⇒ Anzeigen, was angesehen wurde
-Reads from Plex when a title was last played and how many times, everyone together. Who watched is not stored. Turning it off deletes the data. ⇒ Liest aus Plex, wann und wie oft ein Titel abgespielt wurde, für alle zusammen. Wer geschaut hat, wird nicht gespeichert. Beim Ausschalten werden die Daten gelöscht.
+Reads from Plex and Jellyfin when a title was last played and how many times, everyone together. Who watched is not stored. Turning it off deletes the data. ⇒ Liest aus Plex und Jellyfin, wann und wie oft ein Titel abgespielt wurde, für alle zusammen. Wer geschaut hat, wird nicht gespeichert. Beim Ausschalten werden die Daten gelöscht.
+Jellyfin remembers only the last play of each title, older ones are not counted. ⇒ Jellyfin merkt sich nur die letzte Wiedergabe jedes Titels, ältere werden nicht gezählt.
 last on ⇒ zuletzt am
 plays: ⇒ Wiedergaben:
-watched ⇒ angesehen am
 Clean up ⇒ Aufräumen
 The watching history is not loaded yet ⇒ Der Wiedergabeverlauf ist noch nicht geladen
-It is read from Plex. Connect it in settings and leave “Show what was watched” on. ⇒ Er wird aus Plex gelesen. Verbinde es in den Einstellungen und lass „Anzeigen, was angesehen wurde“ an.
+It is read from Plex and Jellyfin. Connect one of them in settings and leave “Show what was watched” on. ⇒ Er wird aus Plex und Jellyfin gelesen. Verbinde eines davon in den Einstellungen und lass „Anzeigen, was angesehen wurde“ an.
 Keep ⇒ Behalten
 Suggest again ⇒ Wieder vorschlagen
 last watched on ⇒ zuletzt angesehen am

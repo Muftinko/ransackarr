@@ -221,7 +221,7 @@ pub(crate) struct Library {
 #[derive(Debug, PartialEq)]
 pub(crate) struct Play {
     pub id: String,
-    /// The Plex number of the movie or series.
+    /// The number of the movie or series on the media server.
     pub title: String,
     pub part: Option<(i64, i64)>,
     pub at: i64,
@@ -241,6 +241,9 @@ impl Play {
         Some(Self { id: format!("plex:{id}:{at}"), title, part, at })
     }
 }
+
+/// What is playing: the title and the part, the numbers of the title, the position and length in seconds and whether it is paused.
+pub(crate) type Now = (Play, Kind, Ids, (i64, i64, bool));
 
 /// A connection to a Plex server.
 pub(crate) struct Plex {
@@ -272,8 +275,8 @@ impl Plex {
         Ok(Self { http: client(4)?, ..Self::new(s)? })
     }
 
-    /// What is playing now: the title and the part, the numbers of the title, the position and length in seconds and whether it is paused.
-    pub async fn now(&self) -> Result<Vec<(Play, Kind, Ids, (i64, i64, bool))>> {
+    /// What is playing now.
+    pub async fn now(&self) -> Result<Vec<Now>> {
         let get = async |path: &str, query: &[(&str, String)]| -> Result<Value> {
             self.send(Method::GET, path, query).await?.json().await.map_err(|e| e.without_url()).context("Plex returned an unknown answer")
         };

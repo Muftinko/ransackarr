@@ -3,6 +3,7 @@
 # A [page] translation must not contain a straight apostrophe or quote, it becomes part of the page source.
 # [server]: messages from the server, {} stands for a value; {2} takes the second value when the order differs.
 [page]
+!'watched ' + day( ⇒ 'visto el ' + day(
 !T('movie') ⇒ T('película')
 !('en-GB' ⇒ ('es-ES'
 !lang="en" ⇒ lang="es"
@@ -918,13 +919,13 @@ It is on the line Setup code. In Unraid: Docker, the Ransackarr icon, Logs. Else
 Not yet ⇒ Todavía no
 Watching ⇒ Reproducción
 Show what was watched ⇒ Mostrar lo que se ha visto
-Reads from Plex when a title was last played and how many times, everyone together. Who watched is not stored. Turning it off deletes the data. ⇒ Lee de Plex cuándo y cuántas veces se reprodujo un título, de todos juntos. No se guarda quién lo vio. Al desactivarlo se borran los datos.
+Reads from Plex and Jellyfin when a title was last played and how many times, everyone together. Who watched is not stored. Turning it off deletes the data. ⇒ Lee de Plex y Jellyfin cuándo y cuántas veces se reprodujo un título, de todos juntos. No se guarda quién lo vio. Al desactivarlo se borran los datos.
+Jellyfin remembers only the last play of each title, older ones are not counted. ⇒ Jellyfin solo recuerda la última reproducción de cada título, las anteriores no se cuentan.
 last on ⇒ última vez el
 plays: ⇒ reproducciones:
-watched ⇒ visto el
 Clean up ⇒ Limpieza
 The watching history is not loaded yet ⇒ El historial de reproducción aún no está cargado
-It is read from Plex. Connect it in settings and leave “Show what was watched” on. ⇒ Se lee de Plex. Conéctalo en los ajustes y deja activado “Mostrar lo que se ha visto”.
+It is read from Plex and Jellyfin. Connect one of them in settings and leave “Show what was watched” on. ⇒ Se lee de Plex y Jellyfin. Conecta uno de ellos en los ajustes y deja activado “Mostrar lo que se ha visto”.
 Keep ⇒ Conservar
 Suggest again ⇒ Volver a sugerir
 last watched on ⇒ visto por última vez el

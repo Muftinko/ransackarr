@@ -886,7 +886,7 @@ async fn save_settings(State(app): State<App>, Json(patch): Json<serde_json::Val
     if result.is_ok() && let Some(t) = token {
         app.tmdb.set(t);
     }
-    if result.as_ref().is_ok_and(|s| !s.watched || (s.plex_url.is_empty() && !before.plex_url.is_empty())) && let Err(e) = app.forget_watched().await {
+    if let Ok(s) = &result && (!s.watched || (s.plex_url.is_empty() && !before.plex_url.is_empty()) || (s.jellyfin_url.is_empty() && !before.jellyfin_url.is_empty())) && let Err(e) = app.forget_watched(s).await {
         result = Err(e);
     }
     if let Ok(s) = &result

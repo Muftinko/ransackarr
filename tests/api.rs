@@ -1717,6 +1717,85 @@ async fn watched_titles() {
     assert_eq!(left().await, 0);
 }
 
+/// Answers of a real Jellyfin 12.4, shortened.
+#[tokio::test]
+async fn watched_in_jellyfin() {
+    use axum::{Json, Router, extract::{Query, State}, http::{HeaderMap, StatusCode}, routing::get as route};
+    use ransackarr::settings::Settings;
+    use std::collections::HashMap;
+    #[derive(Default)]
+    struct Jf { plays: HashMap<String, Value>, sessions: Value, down: bool }
+    type Shared = Arc<std::sync::Mutex<Jf>>;
+    let film = |at: &str, done: bool, ticks: i64| json!({"Id": "aa5", "Type": "Movie", "UserData": {"LastPlayedDate": at, "Played": done, "PlaybackPositionTicks": ticks}});
+    let part = |e: i64, at: &str| json!({"Id": format!("ee{e}"), "Type": "Episode", "SeriesId": "bb8", "ParentIndexNumber": 1, "IndexNumber": e, "UserData": {"LastPlayedDate": at, "Played": true, "PlaybackPositionTicks": 0}});
+    let never = json!({"Id": "aa6", "Type": "Movie", "UserData": {"Played": false, "PlaybackPositionTicks": 0}});
+    let w: Shared = Arc::new(std::sync::Mutex::new(Jf { plays: [
+        ("u1".to_string(), json!([film("2026-12-30T12:11:43.9788697Z", true, 0), part(1, "2026-12-20T10:00:00.91461Z"), never])),
+        // Only opened, then an unfinished one.
+        ("u2".to_string(), json!([{"Id": "aa6", "Type": "Movie", "UserData": {"LastPlayedDate": "2026-12-30T13:00:00Z", "Played": false, "PlaybackPositionTicks": 0}}, film("2026-12-29T12:00:00Z", false, 3_000_000_000)])),
+    ].into(), sessions: json!([]), down: false }));
+    async fn items(State(w): State<Shared>, h: HeaderMap, Query(q): Query<HashMap<String, String>>) -> (StatusCode, Json<Value>) {
+        let w = w.lock().unwrap();
+        if w.down || h["authorization"] != "MediaBrowser Token=\"kluc\"" {
+            return (StatusCode::SERVICE_UNAVAILABLE, Json(Value::Null));
+        }
+        let titles = json!([{"Id": "aa5", "Type": "Movie", "ProviderIds": {"Imdb": "tt5", "Tmdb": "5"}}, {"Id": "aa6", "Type": "Movie", "ProviderIds": {"Tmdb": "6"}}, {"Id": "bb8", "Type": "Series", "ProviderIds": {"Tmdb": "8"}}]);
+        let list = match (q.get("userId"), q.get("ids")) {
+            (Some(u), _) => w.plays[u].clone(),
+            (_, Some(i)) => titles.as_array().unwrap().iter().filter(|t| t["Id"] == i.as_str()).cloned().collect(),
+            _ => titles,
+        };
+        (StatusCode::OK, Json(json!({"Items": list})))
+    }
+    let url = serve(Router::new().route("/Items", route(items)).route("/Users", route(|| async { Json(json!([{"Id": "u1", "Name": "Somebody"}, {"Id": "u2"}])) }))
+        .route("/Sessions", route(|State(w): State<Shared>| async move { Json(w.lock().unwrap().sessions.clone()) })).with_state(w.clone())).await;
+    let store = Store::memory().await.unwrap();
+    let a = app(&store, None);
+    sqlx::query("INSERT INTO movie (id, tmdb_id, title, monitored, path) VALUES (50, 5, 'Five', 1, '/movies/Five'), (51, 6, 'Six', 1, '/movies/Six')").execute(&store.db).await.unwrap();
+    sqlx::query("INSERT INTO series (id, tmdb_id, title, monitored, path) VALUES (60, 8, 'Eight', 1, '/tv/Eight')").execute(&store.db).await.unwrap();
+    sqlx::query("INSERT INTO episode (series_id, season, number, monitored, file) VALUES (60, 1, 1, 1, 'a.mkv')").execute(&store.db).await.unwrap();
+    let go = async |m: &str, p: &str, b: Value| send(a.clone(), "10.0.0.2", ask(m, p, b)).await.1;
+    let plays = async |p: &str| go("GET", p, Value::Null).await["plays"].clone();
+    // The history of Plex is there already. Until Jellyfin is read too, nothing is claimed.
+    sqlx::query("INSERT INTO play (id, movie_id, at) VALUES ('plex:1:1000', 51, 1000)").execute(&store.db).await.unwrap();
+    store.set_json("watched_at", &1).await.unwrap();
+    assert_eq!(plays("/api/movies/51").await, json!({"count": 1, "last": 1000}));
+    let s = Settings::update(&store, json!({"jellyfin_url": url, "jellyfin_key": "kluc"})).await.unwrap();
+    assert_eq!((plays("/api/movies/51").await, go("GET", "/api/cleanup", Value::Null).await), (Value::Null, Value::Null));
+    a.watched_tick(&s).await.unwrap();
+    let (full, half) = (1_798_632_703, 1_798_545_600);
+    assert_eq!(plays("/api/movies/50").await, json!({"count": 2, "last": full}));
+    assert_eq!(plays("/api/movies/51").await, json!({"count": 1, "last": 1000}), "only opened");
+    assert_eq!(plays("/api/series/60").await["count"], 1);
+    assert_eq!(a.load_watched(&s, false).await.unwrap(), 0);
+    assert_eq!(a.load_watched(&s, true).await.unwrap(), 0);
+
+    // Continuing moves the unfinished play, finishing replaces it. A repeated play is added.
+    let ids = async || sqlx::query_as::<_, (String, i64)>("SELECT id, at FROM play WHERE movie_id = 50 ORDER BY at").fetch_all(&store.db).await.unwrap();
+    assert_eq!(ids().await, [("jellyfin:aa5:part".into(), half), (format!("jellyfin:aa5:{full}"), full)]);
+    w.lock().unwrap().plays.insert("u2".into(), json!([film("2026-12-30T14:00:00Z", false, 5_000_000_000)]));
+    a.load_watched(&s, false).await.unwrap();
+    assert_eq!(ids().await, [(format!("jellyfin:aa5:{full}"), full), ("jellyfin:aa5:part".into(), 1_798_639_200)]);
+    w.lock().unwrap().plays.insert("u2".into(), json!([film("2026-12-30T15:00:00Z", true, 0)]));
+    a.load_watched(&s, false).await.unwrap();
+    assert_eq!(ids().await, [(format!("jellyfin:aa5:{full}"), full), ("jellyfin:aa5:1798642800".into(), 1_798_642_800)]);
+
+    // Playing now, with protection.
+    w.lock().unwrap().sessions = json!([{"DeviceId": "x"}, {"UserName": "Somebody", "NowPlayingItem": {"Id": "aa5", "Type": "Movie", "ProviderIds": {"Tmdb": "5"}, "RunTimeTicks": 6_000_000_000i64}, "PlayState": {"PositionTicks": 2_000_000_000i64, "IsPaused": true}},
+        {"NowPlayingItem": {"Id": "ee1", "Type": "Episode", "SeriesId": "bb8", "ParentIndexNumber": 1, "IndexNumber": 1, "ProviderIds": {"Tmdb": "999"}, "RunTimeTicks": 6_000_000_000i64}, "PlayState": {"PositionTicks": 1_250_000_000, "IsPaused": false}}, {"NowPlayingItem": {"Id": "zz", "Type": "Audio"}}]);
+    assert_eq!(go("GET", "/api/playing", Value::Null).await, json!([{"kind": "movie", "id": 50, "part": null, "title": "Five", "at": 200, "length": 600, "paused": true}, {"kind": "series", "id": 60, "part": [1, 1], "title": "Eight", "at": 125, "length": 600, "paused": false}]));
+    assert!(go("DELETE", "/api/library/series/60", json!({"what": "files"})).await["error"].as_str().unwrap().contains("watching"));
+
+    // An outage loses nothing, disconnecting deletes only what came from Jellyfin.
+    w.lock().unwrap().down = true;
+    assert!(a.load_watched(&s, true).await.is_err());
+    assert_eq!(ids().await.len(), 2);
+    Settings::update(&store, json!({"plex_url": "http://127.0.0.1:1"})).await.unwrap();
+    go("PUT", "/api/settings", json!({"jellyfin_url": "", "jellyfin_key": ""})).await;
+    let left: Vec<String> = sqlx::query_scalar("SELECT id FROM play").fetch_all(&store.db).await.unwrap();
+    assert_eq!(left, ["plex:1:1000"]);
+}
+
 #[tokio::test]
 async fn cleanup_suggestions() {
     let store = Store::memory().await.unwrap();

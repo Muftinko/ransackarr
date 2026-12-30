@@ -1,7 +1,7 @@
 # Zmeny
 
 ## 1.2.0 (rozpracovaná)
-- Pri filmoch, seriáloch a epizódach je vidieť, kedy sa naposledy pozerali a koľkokrát. Číta sa to z Plexu a kto pozeral, sa neukladá.
+- Pri filmoch, seriáloch a epizódach je vidieť, kedy sa naposledy pozerali a koľkokrát. Číta sa to z Plexu a Jellyfinu a kto pozeral, sa neukladá.
 - Tlačidlo na odhlásenie je v každom prehliadači hneď nad verziou.
 - Upratanie: tituly, ktoré dlho nikto nepozeral, od najväčších. O mazaní rozhoduješ ty a súbory idú do koša. Nastavenia, Knižnica.
 - Riadky epizód majú na telefóne viac miesta.

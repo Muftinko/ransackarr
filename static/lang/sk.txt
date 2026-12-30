@@ -3,6 +3,7 @@
 # A [page] translation must not contain a straight apostrophe or quote, it becomes part of the page source.
 # [server]: messages from the server, {} stands for a value; {2} takes the second value when the order differs.
 [page]
+!'watched ' + day( ⇒ 'pozerané ' + day(
 !T('movie') ⇒ T('film')
 !('en-GB' ⇒ ('sk'
 !lang="en" ⇒ lang="sk"
@@ -918,13 +919,13 @@ It is on the line Setup code. In Unraid: Docker, the Ransackarr icon, Logs. Else
 Not yet ⇒ Zatiaľ nie
 Watching ⇒ Pozeranie
 Show what was watched ⇒ Ukazovať, čo sa pozeralo
-Reads from Plex when a title was last played and how many times, everyone together. Who watched is not stored. Turning it off deletes the data. ⇒ Číta z Plexu, kedy a koľkokrát sa titul prehral, spolu za všetkých. Kto pozeral, sa neukladá. Vypnutím sa údaje zmažú.
+Reads from Plex and Jellyfin when a title was last played and how many times, everyone together. Who watched is not stored. Turning it off deletes the data. ⇒ Číta z Plexu a Jellyfinu, kedy a koľkokrát sa titul prehral, spolu za všetkých. Kto pozeral, sa neukladá. Vypnutím sa údaje zmažú.
+Jellyfin remembers only the last play of each title, older ones are not counted. ⇒ Jellyfin si pamätá len posledné prehratie každého titulu, staršie sa nezapočítajú.
 last on ⇒ naposledy
 plays: ⇒ prehratí:
-watched ⇒ pozerané
 Clean up ⇒ Upratanie
 The watching history is not loaded yet ⇒ História pozerania ešte nie je načítaná
-It is read from Plex. Connect it in settings and leave “Show what was watched” on. ⇒ Číta sa z Plexu. Pripoj ho v nastaveniach a nechaj zapnuté „Ukazovať, čo sa pozeralo“.
+It is read from Plex and Jellyfin. Connect one of them in settings and leave “Show what was watched” on. ⇒ Číta sa z Plexu a Jellyfinu. Pripoj jeden z nich v nastaveniach a nechaj zapnuté „Ukazovať, čo sa pozeralo“.
 Keep ⇒ Ponechať
 Suggest again ⇒ Znova navrhovať
 last watched on ⇒ naposledy pozerané

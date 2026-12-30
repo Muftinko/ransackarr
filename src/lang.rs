@@ -255,6 +255,16 @@ mod tests {
         assert!(open.is_empty(), "without a translation ({}):\n{}", open.len(), open.into_iter().collect::<Vec<_>>().join("\n"));
     }
 
+    /// The names of settings, addresses and the like must stay the same in every language.
+    #[test]
+    fn code_values_are_not_translated() {
+        let code = regex::Regex::new(r#"\b(?:sw|field|on|api)\('[^']*'|\b(?:name|id|data-[a-z]+|value)="[^"$]*"|send\('[A-Z]+', '[^']*'"#).unwrap();
+        let all = |s: &str| code.find_iter(s).map(|m| m.as_str().to_string()).collect::<Vec<_>>();
+        for (l, _) in SOURCES {
+            assert_eq!(all(app(l)), all(APP), "{l}");
+        }
+    }
+
     #[test]
     fn server_messages_are_covered() {
         let (text, hole) = (regex::Regex::new(r#""((?:[^"\\]|\\.)*)""#).unwrap(), regex::Regex::new(r"\{[^{}]*\}").unwrap());
