@@ -68,8 +68,15 @@ pub fn resolution(quality: &str) -> i64 {
     [2160, 1080, 720, 576, 480].into_iter().find(|r| quality.contains(&r.to_string())).unwrap_or(0)
 }
 
+/// Whole words only, "cam" must not match Camera.
 fn contains_word(title: &str, word: &str) -> bool {
-    !word.trim().is_empty() && title.to_lowercase().contains(&word.trim().to_lowercase())
+    let (title, word) = (title.to_lowercase(), word.trim().to_lowercase());
+    let letter = |c: Option<char>| c.is_some_and(char::is_alphanumeric);
+    // An edge that is not a letter or a digit, as in "+cz", ends the word by itself.
+    let (first, last) = (letter(word.chars().next()), letter(word.chars().next_back()));
+    !word.is_empty() && title.match_indices(&word).any(|(at, _)| {
+        !(first && letter(title[..at].chars().next_back())) && !(last && letter(title[at + word.len()..].chars().next()))
+    })
 }
 
 pub fn decide(found: &Found, r: &Release, hit: Option<(i64, Confidence)>, t: &Target, s: &Settings, blocked: bool) -> Decision {
@@ -314,6 +321,10 @@ mod tests {
 
     #[test]
     fn words() {
+        for (title, word, yes) in [("Film.2024.CAM.x264", "cam", true), ("Camera Obscura 2024", "cam", false), ("Cats 2019 1080p", "ts", false), ("Film 2024 TS", " ts ", true), ("Draw.raw.mkv", "raw", true),
+            ("Film.WEB-DL.1080p", "web-dl", true), ("Film [HEVC]", "hevc", true), ("Žaba", "aba", false), ("Film+CZ", "+cz", true), ("Film HDR10", "hdr", false), ("x", "", false)] {
+            assert_eq!(contains_word(title, word), yes, "{title}: {word}");
+        }
         let s = Settings { banned: vec!["hevc".into(), " ".into()], preferred: vec!["remux".into()], ..ours() };
         assert!(!run(&found("Film (2015)(CZ)[1080p][HEVC]", 5.0, 9), &movie(), &s).accepted);
         let plain = run(&found("Film (2015)(CZ)[1080p]", 5.0, 9), &movie(), &ours()).score;

@@ -202,3 +202,18 @@ fn check(p: &std::path::Path) -> Vec<String> {
     }
     bad
 }
+
+#[test]
+fn sign_in_stays_encrypted() {
+    use reqwest::cookie::CookieStore;
+    let make = |url: &str| Tracker::new(1, "X", def(), url, &json!({}), Options::default(), Net::default()).unwrap();
+    let (safe, plain) = (make("https://t.example/"), make("http://t.example/"));
+    let sent = |t: &Tracker, url: &str| t.jar.cookies(&Url::parse(url).unwrap()).is_some();
+    safe.cookie("sid=ok");
+    plain.cookie("sid=ok");
+    assert!(sent(&safe, "https://t.example/a") && !sent(&safe, "http://t.example/a") && sent(&plain, "http://t.example/a"));
+    let join = |t: &Tracker, to: &str| t.join(&t.base, to).unwrap().to_string();
+    assert_eq!(join(&safe, "http://t.example/a?b=1"), "https://t.example/a?b=1");
+    assert_eq!(join(&safe, "http://other.example/a"), "http://other.example/a");
+    assert_eq!(join(&plain, "http://t.example/a"), "http://t.example/a");
+}

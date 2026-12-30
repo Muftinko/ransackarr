@@ -120,13 +120,22 @@ impl Tracker {
         Ok(Self { id, name: name.into(), options, config: config(&def, &base, settings), enc: filters::encoding(&def), def, base, http, net, jar, delay: Duration::from_secs_f64(delay), state: Default::default() })
     }
 
+    /// A cookie from an encrypted address is never sent without encryption.
+    fn cookie(&self, pair: &str) {
+        let secure = if self.base.scheme() == "https" { "; Secure" } else { "" };
+        self.jar.add_cookie_str(&format!("{pair}; Path=/{secure}"), &self.base);
+    }
+
     fn join(&self, base: &Url, path: &str) -> Result<Url> {
-        let url = base.join(path.trim()).context("Invalid address in the tracker definition")?;
+        let mut url = base.join(path.trim()).context("Invalid address in the tracker definition")?;
         ensure!(["http", "https"].contains(&url.scheme()), "Invalid address in the tracker definition");
         // Neither the definition nor the tracker may send the server into the home network.
         if url.host_str() != self.base.host_str() {
             let host = url.host_str().unwrap_or_default().trim_matches(['[', ']']);
             ensure!(host.parse::<std::net::IpAddr>().is_err() && host.contains('.') && !host.ends_with(".local") && !host.ends_with(".lan"), "The tracker points to a forbidden address");
+        } else if self.base.scheme() == "https" && url.scheme() == "http" && url.port().is_none() {
+            // The sign-in must not leave encryption on the way to the same tracker.
+            let _ = url.set_scheme("https");
         }
         Ok(url)
     }
@@ -174,7 +183,7 @@ impl Tracker {
         ensure!(v["status"] == "ok", "FlareSolverr did not open the tracker");
         for c in list(&v["solution"]["cookies"]) {
             if let (Some(k), Some(x)) = (c["name"].as_str(), c["value"].as_str()) {
-                self.jar.add_cookie_str(&format!("{k}={x}; Path=/"), &self.base);
+                self.cookie(&format!("{k}={x}"));
             }
         }
         state.agent = v["solution"]["userAgent"].as_str().map(String::from);
@@ -255,7 +264,7 @@ impl Tracker {
             let needed = pairs(&login["inputs"]).any(|(_, v)| text(v).is_some_and(|t| t.trim_matches(['{', '}', ' ']) == format!(".Config.{name}"))) || (method == "cookie" && name == "cookie");
             ensure!(!needed || !vars.get(&format!(".Config.{name}")).is_empty(), "Sign-in details are missing");
         }
-        let put_cookies = |all: &str| all.split(';').map(str::trim).filter(|c| c.contains('=')).for_each(|c| self.jar.add_cookie_str(&format!("{c}; Path=/"), &self.base));
+        let put_cookies = |all: &str| all.split(';').map(str::trim).filter(|c| c.contains('=')).for_each(|c| self.cookie(c));
         for c in list(&login["cookies"]).iter().filter_map(Value::as_str) {
             put_cookies(&vars.render(c));
         }
@@ -571,7 +580,7 @@ impl Tracker {
 
     pub async fn resume(&self, session: &str) {
         for c in session.split("; ").filter(|c| c.contains('=')) {
-            self.jar.add_cookie_str(&format!("{c}; Path=/"), &self.base);
+            self.cookie(c);
         }
         self.state.lock().await.logged = true;
     }

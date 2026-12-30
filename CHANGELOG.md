@@ -10,6 +10,8 @@
 - Disk check: added titles leave the list one by one, fast clicks wait for their turn instead of failing, and suggestions are there for every folder, not only the first 40.
 - Disk check warns when the year of the chosen title does not match the folder.
 - Cast and crew photos are larger and no longer cut off.
+- Forbidden and preferred words match whole words only: “cam” no longer matches Camera.
+- The sign-in to a tracker never leaves encryption when the tracker redirects to http.
 
 ## 1.1.0 (2026-12-29)
 - The Docker image also runs on 64-bit ARM: Raspberry Pi 4 and 5, ARM NAS devices, Apple silicon.

@@ -22,6 +22,8 @@ use std::{
 };
 
 const KEEP: Duration = Duration::from_secs(1800);
+/// More found releases are not kept, the oldest go first.
+const MOST: usize = 5000;
 pub(crate) const RSS_EVERY: i64 = 15 * 60;
 pub(crate) const MISSING_EVERY: i64 = 6 * 3600;
 pub(crate) const DAILY: i64 = 24 * 3600;
@@ -37,8 +39,9 @@ pub struct Cache {
 
 impl Cache {
     fn put(&mut self, found: Found, target: Target) -> u64 {
-        self.items.retain(|_, (at, ..)| at.elapsed() < KEEP);
         self.next += 1;
+        let oldest = self.next.saturating_sub(MOST as u64);
+        self.items.retain(|id, (at, ..)| *id > oldest && at.elapsed() < KEEP);
         self.items.insert(self.next, (Instant::now(), found, target));
         self.next
     }

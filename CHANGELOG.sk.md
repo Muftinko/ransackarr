@@ -10,6 +10,8 @@
 - Kontrola disku: pridané tituly postupne miznú zo zoznamu, rýchle klikanie čaká v poradí a neskončí chybou. Návrhy má každý priečinok, nielen prvých 40.
 - Kontrola disku upozorní, keď rok vybraného titulu nesedí s priečinkom.
 - Fotky hercov a tvorcov sú väčšie a neorezané.
+- Zakázané a preferované slová platia len ako celé slová: „cam“ už netrafí Camera.
+- Prihlásenie k trackeru neodíde nešifrovane, ani keď tracker presmeruje na http.
 
 ## 1.1.0 (2026-12-29)
 - Obraz pre Docker beží aj na 64-bitovom ARM: Raspberry Pi 4 a 5, NAS-y s ARM, Apple silicon.
