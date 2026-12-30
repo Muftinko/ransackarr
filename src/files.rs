@@ -28,9 +28,9 @@ pub(crate) const SUBTITLES: [&str; 4] = ["srt", "ass", "ssa", "sub"];
 /// A move and a disk check must not run at once, the check would see a half-finished state.
 pub(crate) static BUSY: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
 
-/// A short move is waited for, when a large file is being copied the user is told why.
+/// Short work is waited for, during a long one the user is told why.
 pub(crate) async fn free() -> Result<tokio::sync::MutexGuard<'static, ()>> {
-    tokio::time::timeout(std::time::Duration::from_secs(10), BUSY.lock()).await.context("A downloaded file is being saved right now, try again in a moment")
+    tokio::time::timeout(std::time::Duration::from_secs(10), BUSY.lock()).await.context("Another change in the library is still running, try again in a moment")
 }
 
 /// Where the folders that qBittorrent calls `/downloads` and the library `/movies` and `/tv` are on this machine.

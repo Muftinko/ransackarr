@@ -7,6 +7,9 @@
 - Riadky epizód majú na telefóne viac miesta.
 - Súbor, ktorý niekto práve pozerá, sa nenahradí, nepresunie, nepremenuje ani nezmaže. Stiahnutá verzia počká, kým dopozerá.
 - Prehľad ukazuje, čo sa práve prehráva.
+- Kontrola disku: pridané tituly postupne miznú zo zoznamu, rýchle klikanie čaká v poradí a neskončí chybou. Návrhy má každý priečinok, nielen prvých 40.
+- Kontrola disku upozorní, keď rok vybraného titulu nesedí s priečinkom.
+- Fotky hercov a tvorcov sú väčšie a neorezané.
 
 ## 1.1.0 (2026-12-29)
 - Obraz pre Docker beží aj na 64-bitovom ARM: Raspberry Pi 4 a 5, NAS-y s ARM, Apple silicon.

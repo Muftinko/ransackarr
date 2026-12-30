@@ -351,7 +351,7 @@ impl App {
                     self.apply(a).await?;
                 }
                 self.store.main_versions().await?;
-                self.fill_quality(kind).await?;
+                self.fill_quality(kind, None).await?;
             }
             for (name, (loose, videos)) in disk {
                 if folders.contains(&name) || videos.is_empty() || (loose && kind == Kind::Series) {
@@ -370,8 +370,19 @@ impl App {
         report.unknown.sort_by(|a, b| a.name.cmp(&b.name));
         if suggest && let Some(tmdb) = self.tmdb.get() {
             let settings = Settings::load(&self.store).await?;
-            for f in report.unknown.iter_mut().take(40) {
-                let mut hits: Vec<Hit> = tmdb.search(&f.title, settings.lang()).await.inspect_err(|e| eprintln!("tmdb: {e:#}")).unwrap_or_default().into_iter().filter(|h| h.kind == f.kind).collect();
+            // A few at a time, a new library can have hundreds of folders.
+            let mut found: HashMap<usize, Vec<Hit>> = HashMap::new();
+            let titles: Vec<(usize, String)> = report.unknown.iter().map(|f| f.title.clone()).enumerate().take(500).collect();
+            for some in titles.chunks(8) {
+                let mut jobs = tokio::task::JoinSet::new();
+                for (i, title) in some.iter().cloned() {
+                    let (tmdb, lang) = (tmdb.clone(), settings.lang().to_string());
+                    jobs.spawn(async move { (i, tmdb.search(&title, &lang).await.inspect_err(|e| eprintln!("tmdb: {e:#}")).unwrap_or_default()) });
+                }
+                found.extend(jobs.join_all().await);
+            }
+            for (i, f) in report.unknown.iter_mut().enumerate() {
+                let mut hits: Vec<Hit> = found.remove(&i).unwrap_or_default().into_iter().filter(|h| h.kind == f.kind).collect();
                 let want = key(&f.title);
                 let same = |h: &Hit| key(&h.title) == want || h.original_title.as_deref().is_some_and(|t| key(t) == want);
                 hits.sort_by_key(|h| (!same(h), f.year.is_some() && h.year != f.year));
@@ -541,8 +552,8 @@ impl App {
     }
 
     /// Files without a quality in the name get it from the video, otherwise every other version would seem better.
-    async fn fill_quality(&self, kind: Kind) -> Result<()> {
-        for k in self.store.known_files(kind).await? {
+    async fn fill_quality(&self, kind: Kind, only: Option<i64>) -> Result<()> {
+        for k in self.store.known_files(kind).await?.into_iter().filter(|k| only.is_none_or(|id| k.job.id == id)) {
             let (Some(file), "" | "Unknown") = (&k.file, k.quality.as_deref().unwrap_or("")) else { continue };
             let mut r = parser::parse(files::stem(files::base(file)));
             probe::complete(&mut r, inside(&self.place(kind, &k.job.path).await?.1, file)?).await;
@@ -636,6 +647,9 @@ impl App {
     /// Adds a title to the library whose folder is already on the disk.
     pub async fn adopt(&self, kind: Kind, root: Option<&str>, name: &str, tmdb_id: i64, how: Option<Merge>) -> Result<Adopted> {
         ensure!(!name.contains('/') && !name.starts_with('.'), "Invalid folder");
+        // The data are downloaded before the library is locked, so that others do not wait for TMDB.
+        let known = self.store.known_files(kind).await?.iter().any(|k| k.tmdb_id == Some(tmdb_id) && k.file.is_some());
+        let ready = if known { None } else { Some(self.title_data(kind, tmdb_id).await?) };
         let _busy = files::free().await?;
         let place = self.root(kind, root).await?;
         let root = &place.dir;
@@ -650,9 +664,10 @@ impl App {
                 _ => bail!("{} is already in the library and has a file", own.job.title),
             };
         }
-        let tmdb = self.tmdb.get().context("The TMDB token is missing")?;
-        let d = self.details(kind, tmdb_id).await?;
-        let episodes = if kind == Kind::Series { tmdb.episodes_in(crate::lang::tag(&d.lang), tmdb_id, &d.seasons).await? } else { vec![] };
+        let (d, episodes) = match ready {
+            Some(x) => x,
+            None => self.title_data(kind, tmdb_id).await?,
+        };
         let folder = if info.is_file() {
             // A loose file gets its own folder, as the other movies have.
             let folder = crate::store::folder(&d.title, d.year);
@@ -666,8 +681,31 @@ impl App {
             name.to_string()
         };
         let id = self.store.adopt(&d, &episodes, &format!("{}/{folder}", place.path)).await?;
-        self.scan_now(Some(kind), true, false).await?;
+        self.find_files(kind, &place, id).await?;
         Ok(Adopted { id, note: None })
+    }
+
+    async fn title_data(&self, kind: Kind, tmdb_id: i64) -> Result<(crate::tmdb::Details, Vec<EpisodeInfo>)> {
+        let tmdb = self.tmdb.get().context("The TMDB token is missing")?;
+        let d = self.details(kind, tmdb_id).await?;
+        let episodes = if kind == Kind::Series { tmdb.episodes_in(crate::lang::tag(&d.lang), tmdb_id, &d.seasons).await? } else { vec![] };
+        Ok((d, episodes))
+    }
+
+    /// Finds the files of a single title, without going through the whole library.
+    async fn find_files(&self, kind: Kind, root: &Root, id: i64) -> Result<()> {
+        let known: Vec<KnownFile> = self.store.known_files(kind).await?.into_iter().filter(|k| k.job.id == id).collect();
+        let Some(name) = known.first().map(|k| files::base(k.job.path.trim_end_matches('/')).to_string()) else { return Ok(()) };
+        let at = inside(&root.dir, &name)?;
+        let videos = tokio::task::spawn_blocking(move || {
+            let mut out = vec![];
+            walk(&at, "", 4, &mut out).map(|()| out)
+        }).await?.context("The folder cannot be read")?;
+        for a in compare(known, &Tree::from([(name, (false, videos))]), &mut Report::default()) {
+            self.apply(a).await?;
+        }
+        self.store.main_versions().await?;
+        self.fill_quality(kind, Some(id)).await
     }
 
     /// Adds new episodes and dates from TMDB. Returns what was added.

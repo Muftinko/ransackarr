@@ -7,6 +7,9 @@
 - Episode rows have more room on a phone.
 - A file somebody is watching right now is not replaced, moved, renamed or deleted. A finished download waits for them.
 - Overview shows what is playing now.
+- Disk check: added titles leave the list one by one, fast clicks wait for their turn instead of failing, and suggestions are there for every folder, not only the first 40.
+- Disk check warns when the year of the chosen title does not match the folder.
+- Cast and crew photos are larger and no longer cut off.
 
 ## 1.1.0 (2026-12-29)
 - The Docker image also runs on 64-bit ARM: Raspberry Pi 4 and 5, ARM NAS devices, Apple silicon.

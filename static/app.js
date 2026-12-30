@@ -217,17 +217,18 @@
   let toastTimer = 0;
   const toast = (text) => { clearTimeout(toastTimer); $('toast').textContent = text; toastTimer = setTimeout(() => { $('toast').textContent = ''; }, 5000); };
   // Disk check: corrects files of the known ones, offers unknown folders for adding.
-  const options = (hits) => hits.length ? hits.map((x) => h`<option value="${x.tmdb_id}">${join(x.title, x.year)}</option>`) : h`<option value="">Nothing found</option>`;
+  const options = (hits) => hits.length ? hits.map((x) => h`<option value="${x.tmdb_id}" data-year="${x.year || ''}">${join(x.title, x.year)}</option>`) : h`<option value="">Nothing found</option>`;
   let owned = new Map();
   const loadOwned = async (kind) => { owned = new Map((kind === 'movie' ? await api('movies') : (await api('series')).series).map((x) => [x.tmdb_id, x])); };
   // By the chosen title it offers adding, or the choices for a movie that already has a file.
+  const otherYear = (row) => { const a = row.dataset.name.match(/\((\d{4})\)/)?.[1], b = row.querySelector('select').selectedOptions[0]?.dataset.year; return a && b && a !== b; };
   const rowState = (row) => {
     const id = +row.querySelector('select').value, own = owned.get(id), out = row.querySelector('[role=status]'), acts = row.querySelector('.rowacts'), movie = row.dataset.kind === 'movie';
     const taken = own && (!movie || own.has_file);
     if (taken) row.dataset.sure = 'false';
     const sure = row.dataset.sure === 'true';
     out.className = 'small ' + (sure ? 'yes' : 'no');
-    out.textContent = !id ? 'Try another name' : taken ? (movie ? `You already have this movie: ${join(own.quality, gb(own.size))}` : 'This series is already in the library, the episodes will move to it') : sure ? (/\(\d{4}\)/.test(row.dataset.name) ? 'Name and year match' : 'Name matches') : 'Check that the title is right';
+    out.textContent = !id ? 'Try another name' : taken ? (movie ? `You already have this movie: ${join(own.quality, gb(own.size))}` : 'This series is already in the library, the episodes will move to it') : sure ? (/\(\d{4}\)/.test(row.dataset.name) ? 'Name and year match' : 'Name matches') : otherYear(row) ? 'The year does not match the folder, check that the title is right' : 'Check that the title is right';
     acts.innerHTML = taken ? h`<button class="pill blue" data-adopt="version">${movie ? 'Add as another version' : 'Add missing episodes'}</button><button class="pill soft" data-adopt="replace">${movie ? 'Replace' : 'Replace existing ones too'}</button>` : h`<button class="pill ${sure ? 'blue' : 'soft'}" data-adopt="new"${!id && new Html(' disabled')}>Add</button>`;
   };
   const openScan = async (kind) => {
@@ -239,12 +240,21 @@
     try {
       const r = await send('POST', 'scan/' + kind); await loadOwned(kind); const part = (name, l) => l.length > 0 && h`<details class="other"><summary><span>${name}</span><span class="sub small">${l.length}</span></summary>${l.map((x) => h`<p class="small line">${x}</p>`)}</details>`;
       const sure = r.unknown.filter((x) => { const own = owned.get(x.hits[0]?.tmdb_id); return x.sure && !(own && (kind !== 'movie' || own.has_file)); }).length;
-      put(h`${r.unknown.length ? h`<h3>New on disk</h3><p class="sub">Pick the right title and add it. It is added unmonitored, so nothing downloads for it by itself.</p>${sure > 1 && h`<div class="acts tools"><button class="pill blue" data-adoptall>Add all certain (${sure})</button></div>`}${r.unknown.map((x) => h`<div class="rel found" data-kind="${kind}" data-root="${x.root}" data-name="${x.name}" data-sure="${x.sure}"><div class="grow"><div class="strong">${x.name}</div><div class="small sub">${join(!['/movies', '/tv'].includes(x.root) && x.root, x.loose ? 'loose file, it will get its own folder' : `videos: ${x.videos}`, gb(x.size))}</div><div class="pick"><select aria-label="Title">${options(x.hits)}</select><input type="search" value="${x.title}" aria-label="Search for another title"><button class="pill soft" data-lookup="1">Search</button></div><div class="small" role="status"></div></div><div class="acts rowacts"></div></div>`)}` : h`<p>All folders with a video are already in the library.</p>`}
+      put(h`${r.unknown.length ? h`<h3>New on disk <span class="sub small" id="foundleft">${r.unknown.length}</span></h3><p class="sub">Pick the right title and add it. It is added unmonitored, so nothing downloads for it by itself.</p>${sure > 1 && h`<div class="acts tools"><button class="pill blue" data-adoptall>Add all certain (${sure})</button></div>`}${r.unknown.map((x) => h`<div class="rel found" data-kind="${kind}" data-root="${x.root}" data-name="${x.name}" data-sure="${x.sure}"><div class="grow"><div class="strong">${x.name}</div><div class="small sub">${join(!['/movies', '/tv'].includes(x.root) && x.root, x.loose ? 'loose file, it will get its own folder' : `videos: ${x.videos}`, gb(x.size))}</div><div class="pick"><select aria-label="Title">${options(x.hits)}</select><input type="search" value="${x.title}" aria-label="Search for another title"><button class="pill soft" data-lookup="1">Search</button></div><div class="small" role="status"></div></div><div class="acts rowacts"></div></div>`)}` : h`<p>All folders with a video are already in the library.</p>`}
         ${part('Files added', r.found)}${part('Files no longer on disk', r.gone)}${part('Unidentified videos', r.unclear)}`);
       if (me === opened) $('winbody').querySelectorAll('.found').forEach(rowState);
       show(true);
     } catch (err) { put(h`<p>${err.message}</p><button class="pill soft" data-scan="${kind}">Try again</button>`); }
   };
+  // Added titles leave the list one by one, the numbers follow them.
+  const foundLeft = () => {
+    const rows = [...$('winbody').querySelectorAll('.found:not(.gone)')], all = $('winbody').querySelector('[data-adoptall]'), sure = rows.filter((x) => x.dataset.sure === 'true').length;
+    if ($('foundleft')) $('foundleft').textContent = rows.length;
+    if (all) { all.textContent = `Add all certain (${sure})`; all.parentElement.hidden = !sure; }
+  };
+  const leave = (row) => { row.classList.add('gone'); foundLeft(); setTimeout(() => { row.remove(); if ($('foundleft') && !$('winbody').querySelector('.found')) $('foundleft').parentElement.nextElementSibling.textContent = 'All folders with a video are already in the library.'; }, 900); };
+  // The library takes one title at a time, the next ones wait here for their turn.
+  let adopting = Promise.resolve();
   const adoptRow = async (row, b = row.querySelector('[data-adopt=new]')) => {
     const out = row.querySelector('[role=status]'), id = +row.querySelector('select').value, how = b?.dataset.adopt;
     if (!id || !b || b.disabled) return;
@@ -252,15 +262,23 @@
     if (how === 'replace' && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Really replace?'; out.textContent = row.dataset.kind === 'movie' ? 'The file you have now will move to the trash.' : 'The episodes you have now will move to the trash.'; return; }
     const all = row.querySelectorAll('button, select, input');
     all.forEach((x) => { x.disabled = true; });
-    out.className = 'small sub'; out.textContent = 'Working…';
+    out.className = 'small sub'; out.textContent = 'Waiting for its turn…';
+    const before = adopting; let next; adopting = new Promise((r) => { next = r; });
+    await before;
     try {
+      // An earlier row may have just added the same title.
+      if (how === 'new' && owned.get(id) && (row.dataset.kind !== 'movie' || owned.get(id).has_file)) { all.forEach((x) => { x.disabled = false; }); rowState(row); foundLeft(); return; }
+      out.textContent = 'Working…';
       const done = await send('POST', 'adopt', { kind: row.dataset.kind, root: row.dataset.root, name: row.dataset.name, tmdb_id: id, ...(how !== 'new' && { how }) });
       row.dataset.sure = 'false'; row.querySelector('.rowacts').innerHTML = '';
       out.className = 'small yes'; out.textContent = done.note || (how === 'version' ? 'Added as another version' : how === 'replace' ? 'Replaced' : 'Added');
+      await loadOwned(row.dataset.kind).catch(() => {});
+      if (done.note) foundLeft(); else leave(row);
+      $('winbody').querySelectorAll('.found:not(.gone)').forEach((x) => { const s = x.querySelector('select'); if (x !== row && !s.disabled && +s.value === id) rowState(x); });
       show(true);
-    } catch (err) { all.forEach((x) => { x.disabled = false; }); rowState(row); out.className = 'small no'; out.textContent = err.message; }
+    } catch (err) { all.forEach((x) => { x.disabled = false; }); rowState(row); out.className = 'small no'; out.textContent = err.message; } finally { next(); }
   };
-  const adoptAll = async (b) => { b.disabled = true; for (const row of $('winbody').querySelectorAll('.found[data-sure=true]')) await adoptRow(row); };
+  const adoptAll = async (b) => { b.disabled = true; await Promise.all([...$('winbody').querySelectorAll('.found[data-sure=true]')].map((row) => adoptRow(row))); b.disabled = false; foundLeft(); };
   const lookup = async (row) => {
     const text = row.querySelector('input').value.trim(), out = row.querySelector('[role=status]');
     if (text.length < 2) return;

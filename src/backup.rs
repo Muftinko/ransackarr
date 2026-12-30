@@ -23,7 +23,7 @@ const LIMIT: u64 = 8 << 30;
 /// How many backups from before an update and before a restore are kept.
 const KEEP_SPECIAL: usize = 5;
 
-static NAME: LazyLock<regex::Regex> = LazyLock::new(|| regex::Regex::new(r"^ransackarr-(\d{8}T\d{6}Z)-([0-9]+\.[0-9]+\.[0-9]+)-(daily|manual|update|restore)\.zip$").expect("valid regex"));
+static NAME: LazyLock<regex::Regex> = LazyLock::new(|| regex::Regex::new(r"^ransackarr-(\d{8}T\d{6}Z)-([0-9]+\.[0-9]+\.[0-9]+(?:-dev\.g[0-9a-f]+)?)-(daily|manual|update|restore)\.zip$").expect("valid regex"));
 
 #[derive(Debug, Clone, Serialize)]
 pub struct Backup {
@@ -331,6 +331,7 @@ mod tests {
 
     #[test]
     fn backup_names() {
+        assert!(read_name("ransackarr-20261230T113126Z-1.2.0-dev.gdf3fb1d-daily.zip").is_some());
         assert_eq!(read_name("ransackarr-20261228T175100Z-0.8.0-daily.zip"), Some(("2026-12-28T17:51:00Z".into(), "0.8.0".into(), "daily".into())));
         for bad in ["../ransackarr-20261228T175100Z-0.8.0-daily.zip", "ransackarr-20261228T175100Z-0.8.0-ina.zip", "ransackarr.db", "ransackarr-20261228T175100Z-0.8.0-daily.zip/x"] {
             assert!(read_name(bad).is_none(), "{bad}");

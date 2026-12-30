@@ -860,6 +860,8 @@ Working ⇒ Trabajando
 Working, it may take a minute… ⇒ Trabajando, puede tardar un minuto…
 Working, this can take a few minutes… ⇒ Trabajando, puede tardar unos minutos…
 Working… ⇒ Trabajando…
+Waiting for its turn… ⇒ Esperando su turno…
+The year does not match the folder, check that the title is right ⇒ El año no coincide con la carpeta, comprueba que el título sea correcto
 Year ⇒ Año
 Yes ⇒ Sí
 You already have this movie: ⇒ Ya tienes esta película:
@@ -966,7 +968,7 @@ with a password ⇒ con contraseña
 with a passkey ⇒ con passkey
 A backup can run every 0 to 30 days and 1 to 100 can be kept ⇒ La copia puede hacerse cada 0 a 30 días y se pueden conservar de 1 a 100
 A bracket is missing in the name pattern ⇒ Falta un paréntesis en el patrón del nombre
-A downloaded file is being saved right now, try again in a moment ⇒ Se está guardando un archivo descargado, inténtalo en un momento
+Another change in the library is still running, try again in a moment ⇒ Todavía hay otro cambio en curso en la biblioteca, inténtalo de nuevo en un momento
 A new version of Ransackarr is out: {} ⇒ Ha salido una nueva versión de Ransackarr: {}
 A passkey only works on a domain with HTTPS, not on an IP address ⇒ Una passkey solo funciona en un dominio con HTTPS, no en una dirección IP
 A season can only be deleted with its files ⇒ Una temporada solo se puede eliminar junto con sus archivos

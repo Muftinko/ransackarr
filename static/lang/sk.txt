@@ -860,6 +860,8 @@ Working ⇒ Pracujem
 Working, it may take a minute… ⇒ Pracujem, môže to trvať aj minútu…
 Working, this can take a few minutes… ⇒ Pracujem, môže to trvať aj niekoľko minút…
 Working… ⇒ Pracujem…
+Waiting for its turn… ⇒ Čaká na poradie…
+The year does not match the folder, check that the title is right ⇒ Rok nesedí s priečinkom, skontroluj, či je to správny titul
 Year ⇒ Rok
 Yes ⇒ Áno
 You already have this movie: ⇒ Tento film už máš:
@@ -966,7 +968,7 @@ with a password ⇒ heslom
 with a passkey ⇒ passkey
 A backup can run every 0 to 30 days and 1 to 100 can be kept ⇒ Záloha môže byť každých 0 až 30 dní a ostať ich môže 1 až 100
 A bracket is missing in the name pattern ⇒ Vo vzore mena chýba zátvorka
-A downloaded file is being saved right now, try again in a moment ⇒ Práve sa ukladá stiahnutý súbor, skús to o chvíľu
+Another change in the library is still running, try again in a moment ⇒ V knižnici ešte beží iná zmena, skús to o chvíľu
 A new version of Ransackarr is out: {} ⇒ Vyšla nová verzia Ransackarru {}
 A passkey only works on a domain with HTTPS, not on an IP address ⇒ Passkey funguje len na doméne s HTTPS, nie na IP adrese
 A season can only be deleted with its files ⇒ Sériu sa dá zmazať len so súbormi
