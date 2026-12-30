@@ -2,7 +2,7 @@
 //!
 //! It connects with an API key, with a name and a password, or with a code (Quick Connect). The password is not stored, only the access Jellyfin gives for it.
 
-use crate::{plex::{Now, Play}, settings::Settings, sync::Ids, tmdb::Kind, tracker::time, web::App};
+use crate::{plex::{Now, Play}, settings::Settings, sync::Ids, tmdb::Kind, tracker::time, watched::{Side, Stream}, web::App};
 use anyhow::{Context, Result, bail, ensure};
 use reqwest::{Client, Method, redirect::Policy};
 use serde_json::{Value, json};
@@ -152,9 +152,32 @@ impl App {
                 let v = self.jellyfin_read(s, &format!("/Items?ids={own}&fields=ProviderIds"), 4).await?;
                 (Kind::Series, items(&v)?.first().map(numbers).unwrap_or_default())
             };
-            out.push((play, kind, ids, (at, length, state["IsPaused"] == true)));
+            out.push(Now { session: format!("jellyfin {} {}", x["Id"].as_str().unwrap_or_default(), play.id), play, kind, ids, at, length, paused: state["IsPaused"] == true, how: stream(x) });
         }
         Ok(out)
+    }
+}
+
+/// Jellyfin also says why it converts.
+fn stream(session: &Value) -> Stream {
+    let (item, t) = (&session["NowPlayingItem"], &session["TranscodingInfo"]);
+    let all = item["MediaStreams"].as_array().map(Vec::as_slice).unwrap_or_default();
+    let find = |kind: &str, index: &Value| all.iter().find(|x| x["Type"] == kind && x["Index"] == *index).or(all.iter().find(|x| x["Type"] == kind)).unwrap_or(&Value::Null);
+    let (v, a) = (find("Video", &Value::Null), find("Audio", &session["PlayState"]["AudioStreamIndex"]));
+    let rate: i64 = all.iter().filter(|x| x["Type"] == "Video" || x["Index"] == a["Index"]).filter_map(|x| x["BitRate"].as_i64()).sum();
+    let source = Side::new(v["Width"].as_i64(), v["Height"].as_i64(), v["Codec"].as_str(), a["Codec"].as_str(), a["Channels"].as_i64(), Some(rate / 1000));
+    if !t.is_object() || session["PlayState"]["PlayMethod"] != "Transcode" {
+        return Stream { source, ..Stream::default() };
+    }
+    let reasons: Vec<String> = match &t["TranscodeReasons"] {
+        Value::Array(l) => l.iter().filter_map(|r| r.as_str().map(String::from)).collect(),
+        Value::String(s) => s.split(',').map(|r| r.trim().to_string()).filter(|r| !r.is_empty()).collect(),
+        _ => vec![],
+    };
+    Stream {
+        source, target: Some(Side::new(t["Width"].as_i64(), t["Height"].as_i64(), t["VideoCodec"].as_str(), t["AudioCodec"].as_str(), t["AudioChannels"].as_i64(), t["Bitrate"].as_i64().map(|b| b / 1000))),
+        video: t["IsVideoDirect"] == false, audio: t["IsAudioDirect"] == false, subtitles: reasons.iter().any(|r| r == "SubtitleCodecNotSupported") && t["IsVideoDirect"] == false,
+        hardware: t["HardwareAccelerationType"].as_str().is_some_and(|x| !["", "none"].contains(&x)), reasons,
     }
 }
 

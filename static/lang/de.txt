@@ -948,6 +948,34 @@ Titles nobody has watched for a long time, the largest first. You decide what to
 2 years ⇒ 2 Jahre
 Playing now ⇒ Läuft gerade
 paused ⇒ pausiert
+Statistics ⇒ Statistik
+converted: ⇒ davon umgewandelt:
+Played directly ⇒ Direkt
+Direct play ⇒ Direkte Wiedergabe
+Converting ⇒ Wird umgewandelt
+Converting the sound only ⇒ Nur der Ton wird umgewandelt
+on the graphics card ⇒ auf der Grafikkarte
+Subtitles are being drawn into the picture ⇒ Untertitel werden ins Bild eingebrannt
+Reason given by the server ⇒ Grund laut Server
+Period ⇒ Zeitraum
+7 days ⇒ 7 Tage
+30 days ⇒ 30 Tage
+Plays ⇒ Wiedergaben
+Different titles ⇒ Verschiedene Titel
+Plays over time ⇒ Wiedergaben im Zeitverlauf
+By day of the week ⇒ Nach Wochentag
+By hour ⇒ Nach Uhrzeit
+Show as a table ⇒ Als Tabelle anzeigen
+Most played movies ⇒ Meistgespielte Filme
+Most played series ⇒ Meistgespielte Serien
+Nothing was played in this period. ⇒ In diesem Zeitraum wurde nichts abgespielt.
+How it was played ⇒ Wie es abgespielt wurde
+Only the sound converted ⇒ Nur Ton umgewandelt
+Converted ⇒ Umgewandelt
+Converted titles ⇒ Umgewandelte Titel
+because of subtitles ⇒ wegen Untertiteln
+Nothing recorded in this period yet. ⇒ In diesem Zeitraum wurde noch nichts aufgezeichnet.
+Servers do not keep these details, Ransackarr notes them down while something is playing. ⇒ Server speichern diese Details nicht, Ransackarr notiert sie während der Wiedergabe.
 [server]
 Someone is watching it right now, try again when they finish ⇒ Jemand sieht es gerade an, versuche es danach noch einmal
 Saving waits until someone finishes watching: {} ⇒ Das Speichern wartet, bis jemand fertig geschaut hat: {}

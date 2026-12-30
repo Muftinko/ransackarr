@@ -1,5 +1,10 @@
 # Changes
 
+## 1.2.5 (in progress)
+- Statistics: plays over time, by day of the week and by hour, the most played movies and series.
+- Playing now shows whether the file is sent directly or converted, from what to what, the bit rate, and whether the graphics card helps.
+- Statistics show which titles have to be converted most often. Neither the viewer nor the device is stored.
+
 ## 1.2.0 (2026-12-30)
 - Movies, series and episodes show when they were last watched and how many times, read from Plex and Jellyfin. Who watched is not stored.
 - The sign out button sits right above the version in every browser.

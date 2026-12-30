@@ -80,7 +80,7 @@ impl App {
             ("missing", "Search for missing titles", engine::MISSING_EVERY, s.auto_missing),
             ("lists", "Import lists", engine::LISTS_EVERY, self.store.lists().await?.iter().any(|l| l.enabled)),
             ("sync", "Plex and Trakt", crate::sync::EVERY, s.sync_on),
-            ("watched", "Watching", crate::watched::EVERY, s.watched && !s.plex_url.is_empty()),
+            ("watched", "Watching", crate::watched::EVERY, s.watched && !(s.plex_url.is_empty() && s.jellyfin_url.is_empty())),
             ("scan", "Disk check", engine::DAILY, true),
             ("refresh", "New episodes and dates", engine::DAILY, true),
             ("collections", "Collections", 3600, true),

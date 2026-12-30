@@ -87,7 +87,7 @@
   const loadVoices = () => api('settings').then((v) => { voices = v.audio; });
   const gb = (b) => b ? (b / 1e9).toLocaleString('en-GB', { maximumFractionDigits: 1 }) + ' GB' : '';
   const day = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'numeric', year: 'numeric' });
-  const watched = (p) => p && h`<div class="row"><span>Watched</span><div>${p.count ? join('last on ' + day(p.last * 1000), 'plays: ' + p.count) : 'Not yet'}</div></div>`;
+  const watched = (p) => p && h`<div class="row"><span>Watched</span><div>${p.count ? join('last on ' + day(p.last * 1000), 'plays: ' + p.count, p.converted && 'converted: ' + p.converted) : 'Not yet'}</div></div>`;
   const shortDay = (d) => new Date(d).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'numeric' });
   const ep = (s, n) => s == null ? '' : `Season ${s}` + (n == null ? '' : `, episode ${n}`);
   const join = (...a) => a.filter(Boolean).join(', ');
@@ -113,6 +113,7 @@
     ['series', 'Series', 'M3 5H21V17H3ZM8 21H16', 'series'],
     ['collections', 'Collections', 'M3 8H17V20H3ZM7 4H21V16'],
     ['calendar', 'Calendar', 'M4 6H20V20H4ZM4 10H20M8 3V7M16 3V7'],
+    ['stats', 'Statistics', 'M5 20V11M12 20V4M19 20V14M3 20H21'],
     ['downloads', 'Downloads', 'M12 4V15M7 10L12 15L17 10M4 20H20'],
     ['indexers', 'Indexers', 'M10 4A6 6 0 1 0 10 16A6 6 0 1 0 10 4M15 15L20 20'],
     ['status', 'Status', 'M12 21C7 17 3 13.5 3 9A4.5 4.5 0 0 1 12 7A4.5 4.5 0 0 1 21 9C21 13.5 17 17 12 21Z'],
@@ -183,12 +184,23 @@
     row.querySelector('.time').textContent = playTime(now, p.length);
     if (p.length > 0) row.querySelector('.bar i').style.width = now / p.length * 100 + '%';
   });
+  // How the server sends it: the file as it is, or converted for a slower device.
+  const lines = (n) => n === 2160 ? '4K' : n ? n + 'p' : '';
+  const rate = (k) => k ? (k / 1000).toLocaleString('en-GB', { maximumFractionDigits: 1 }) + ' Mb/s' : '';
+  const both = (a, b) => a && b && a !== b ? a + ' → ' + b : b || a;
+  const side = (s) => [lines(s.height), s.video].filter(Boolean).join(' ');
+  const sending = (s) => {
+    const t = s.target || s.source;
+    if (!s.source.height && !t.height) return '';
+    if (!s.video && !s.audio) return h`<div class="small sub"><span class="how direct"></span><span>Direct play</span>: ${join(side(s.source), s.source.sound, rate(s.source.kbps))}</div>`;
+    return h`<div class="small sub"><span class="how"></span><span>${s.video ? 'Converting' : 'Converting the sound only'}</span>: ${join(both(side(s.source), s.video && side(t)), both(s.source.sound, s.audio && t.sound), both(rate(s.source.kbps), rate(t.kbps)))}${s.hardware && h`, <span>on the graphics card</span>`}${s.subtitles && h`<div>Subtitles are being drawn into the picture</div>`}${s.reasons.length > 0 && h`<div><span>Reason given by the server</span>: ${s.reasons.join(', ')}</div>`}</div>`;
+  };
   // What is playing now. It is asked separately, so that a slow Plex does not hold the page.
   const loadPlaying = async () => {
     if (!$('playing')) return;
     let l = [];
     try { l = await fetch('/api/playing').then((r) => r.ok ? r.json() : []); } catch { /* the server is restarting */ }
-    if ($('playing')) $('playing').innerHTML = h`${l.length > 0 && h`<section class="card block"><h2>Playing now</h2>${l.map((p) => h`<div class="rel playing"><div class="grow"><a class="strong" href="#${p.kind === 'movie' ? T('movie') : 'show'}-${p.id}">${p.title}</a><div class="small sub">${p.part && ep(p.part[0], p.part[1]) + ', '}<span class="time">${playTime(p.at, p.length)}</span>${p.paused && h`, <span>paused</span>`}</div>${p.length > 0 && h`<div class="bar" style="margin:8px 0"><i style="width:${p.at / p.length * 100}%"></i></div>`}</div></div>`)}</section>`}`;
+    if ($('playing')) $('playing').innerHTML = h`${l.length > 0 && h`<section class="card block"><h2>Playing now</h2>${l.map((p) => h`<div class="rel playing"><div class="grow"><a class="strong" href="#${p.kind === 'movie' ? T('movie') : 'show'}-${p.id}">${p.title}</a><div class="small sub">${p.part && ep(p.part[0], p.part[1]) + ', '}<span class="time">${playTime(p.at, p.length)}</span>${p.paused && h`, <span>paused</span>`}</div>${sending(p.how)}${p.length > 0 && h`<div class="bar" style="margin:8px 0"><i style="width:${p.at / p.length * 100}%"></i></div>`}</div></div>`)}</section>`}`;
     playingNow = l; playingFrom = Date.now();
   };
   const loadHealth = async () => { cache.delete('health'); try { health = await api('health'); } catch (e) { health = { error: e.message }; } if ($('health')) $('health').innerHTML = healthView(); };
@@ -711,6 +723,46 @@
       const seeds = d.problem ? [] : d.seeding.filter((x) => live[x.hash]);
       return h`<div class="pad page"><h1>Downloads</h1>${d.problem && h`<section class="card"><p class="strong">${d.problem}</p></section>`}${!d.configured && h`<section class="card block"><p class="strong">The torrent client is not connected yet</p><p class="sub">Fill in the address and sign-in in settings.</p><a class="pill blue" href="#settings-downloading">Open settings</a></section>`}${d.downloads.length > 0 && h`<section class="card">${d.downloads.map(item)}</section>`}${d.configured && !d.problem && !d.downloads.length && h`<p class="sub">Nothing is downloading.</p>`}${d.waiting.length > 0 && h`<section class="card"><h2>Waiting for a better version</h2>${d.waiting.map((w) => h`<div class="rel"><div class="grow"><a class="strong" href="#${w.kind === 'movie' ? T('movie') : 'show'}-${w.id}">${join(w.title, w.season >= 0 && ep(w.season, null))}</a><div class="small sub">Found so far: ${w.name}</div><div class="small sub">Will be downloaded ${when(w.until)}</div></div><div class="acts"><button class="pill soft" data-nowait="${w.kind}/${w.id}/${w.season}">Download now</button><button class="pill soft" data-stopwait="${w.kind}/${w.id}/${w.season}">Cancel</button></div></div>`)}</section>`}${seeds.length > 0 && h`<section class="card"><h2>Seeding</h2><p class="sub">These files are already in the library. Stopping deletes the torrent and its downloaded files, the library stays.</p>${seeds.map((x) => { const t = live[x.hash]; return h`<div class="rel"><div class="grow"><a class="strong" href="#${x.movie_id ? 'movie' : 'show'}-${x.movie_id || x.series_id}">${join(x.title, ep(x.season, null))}</a><div class="small sub">${x.name}</div><div class="small sub">${join('ratio ' + t.ratio.toLocaleString('en-GB', { maximumFractionDigits: 2 }), 'uploaded ' + (gb(t.uploaded) || '0 GB'), Math.floor(t.seeding_time / 3600) + ' h', gb(t.size))}</div>${goal(x, t)}</div><button class="pill soft" data-stop="${x.hash}">Stop and delete</button></div>`; })}</section>`}${foreign.length > 0 && h`<section class="card"><details data-keep="foreign"><summary><span>Other torrents in the category</span><span class="sub small">${foreign.length}</span></summary><p class="sub">Someone added them directly in the torrent client. Once assigned to a title, they are saved to the library.</p>${foreign.map((t) => h`<div class="rel"><div class="grow"><div class="strong">${t.name}</div>${t.progress < 1 ? speed(t) : h`<div class="small sub">${gb(t.size)}</div>`}</div><button class="pill soft" data-claim="${t.hash}" data-name="${t.name}">Assign to a title</button></div>`)}</details></section>`}</div>`;
     },
+    async stats() {
+      cache.delete('stats');
+      const d = await api('stats'), DAY = 86400000, now = new Date(), midnight = (t) => { const x = new Date(t); x.setHours(0, 0, 0, 0); return x; };
+      if (!d) return h`<div class="pad page"><h1>Statistics</h1><section class="card block"><p class="strong">The watching history is not loaded yet</p><p class="sub">It is read from Plex and Jellyfin. Connect one of them in settings and leave “Show what was watched” on.</p><a class="pill blue" href="#settings-players">Open settings</a></section></div>`;
+      const span = filter['#stats'] || '30', since = midnight((d.since || now / 1000) * 1000), start = span === 'all' ? since : new Date(Math.max(since, midnight(now - (span - 1) * DAY)));
+      const inside = (at) => at * 1000 >= start, plays = d.plays.filter((p) => inside(p[0])), streams = d.streams.filter((s) => inside(s.at));
+      const names = new Map(d.titles.map(([m, id, t]) => [m + '/' + id, t])), films = plays.filter((p) => p[1]).length;
+      // Days, weeks or months, so that the columns stay readable.
+      const total = Math.round((midnight(now) - start) / DAY) + 1, unit = total <= 31 ? 'day' : total <= 217 ? 'week' : 'month';
+      const head = (t) => { const x = midnight(t); if (unit === 'week') x.setDate(x.getDate() - (x.getDay() + 6) % 7); if (unit === 'month') x.setDate(1); return x; };
+      const next = (x) => { const y = new Date(x); if (unit === 'month') y.setMonth(y.getMonth() + 1); else y.setDate(y.getDate() + (unit === 'week' ? 7 : 1)); return y; };
+      const cols = []; for (let x = head(start); x <= now; x = next(x)) cols.push({ x, a: 0, b: 0 });
+      const at = new Map(cols.map((c) => [+c.x, c]));
+      for (const p of plays) { const c = at.get(+head(p[0] * 1000)); if (c) c[p[1] ? 'a' : 'b']++; }
+      const short = (x) => x.toLocaleDateString('en-GB', unit === 'month' ? { month: 'short', year: '2-digit' } : { day: 'numeric', month: 'numeric' });
+      const label = (x) => unit === 'week' ? short(x) + ' – ' + short(new Date(next(x) - DAY)) : short(x);
+      const every = Math.ceil(cols.length / 6), week = Array.from({ length: 7 }, (_, i) => ({ name: new Date(2024, 0, 1 + i).toLocaleDateString('en-GB', { weekday: 'short' }), a: 0 })), hours = Array.from({ length: 24 }, (_, i) => ({ name: i + ':00', tick: i % 6 ? '' : i + ':00', a: 0 }));
+      for (const p of plays) { const t = new Date(p[0] * 1000); week[(t.getDay() + 6) % 7].a++; hours[t.getHours()].a++; }
+      // Columns with one scale. Every value is in the table below the chart too.
+      const chart = (list, title, first, second) => {
+        const most = Math.max(...list.map((c) => c.a + (c.b || 0)), 1), step = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000].find((s) => s * 4 >= most) || most, top = Math.ceil(most / step) * step, grid = Array.from({ length: top / step + 1 }, (_, i) => i * step);
+        return h`<div class="chart" role="img" aria-label="${title}"><div class="grid">${grid.map((g) => h`<i style="bottom:${g / top * 100}%"><b>${g}</b></i>`)}</div><div class="cols">${list.map((c) => h`<div class="col" data-tip="${c.name}" data-a="${c.a}"${second && new Html(` data-b="${+c.b}"`)} data-first="${first}" data-second="${second || ''}">${c.b > 0 && h`<i class="two" style="height:${c.b / top * 100}%"></i>`}${c.a > 0 && h`<i class="one" style="height:${c.a / top * 100}%"></i>`}<span>${c.tick ?? c.name}</span></div>`)}</div></div>
+        <details class="other" data-keep="${title}"><summary><span>Show as a table</span></summary><table><tr><th></th><th>${first}</th>${second && h`<th>${second}</th>`}</tr>${list.filter((c) => c.a + (c.b || 0) > 0).map((c) => h`<tr><td>${c.name}</td><td>${c.a}</td>${second && h`<td>${c.b}</td>`}</tr>`)}</table></details>`;
+      };
+      const best = (movie, list = plays.filter((p) => p[1] === movie).map((p) => p[2])) => { const n = new Map(); for (const id of list) n.set(id, (n.get(id) || 0) + 1); return [...n].sort((a, b) => b[1] - a[1]); };
+      const top = (movie) => { const l = best(movie).slice(0, 10); return l.length ? l.map(([id, n]) => h`<a class="rank" href="#${movie ? T('movie') : 'show'}-${id}"><span>${names.get(movie + '/' + id)}</span><b>${n}</b><i class="${movie ? 'one' : 'two'}" style="width:${n / l[0][1] * 100}%"></i></a>`) : h`<p class="sub">Nothing was played in this period.</p>`; };
+      const converted = streams.filter((s) => s.how.video), audio = streams.filter((s) => !s.how.video && s.how.audio).length, plain = streams.length - converted.length - audio, share = (n) => Math.round(n / streams.length * 100) + '%';
+      const groups = new Map(); for (const s of converted) { const k = [s.movie + '/' + s.id, both(side(s.how.source), side(s.how.target || {}))].join('|'); groups.set(k, { s, n: (groups.get(k)?.n || 0) + 1, subs: (groups.get(k)?.subs || 0) + s.how.subtitles }); }
+      const tile = (name, n) => h`<div><b>${n}</b><span class="small sub">${name}</span></div>`;
+      return h`<div class="pad page"><h1>Statistics</h1><div class="legend" role="group" aria-label="Period">${Object.entries({ 7: '7 days', 30: '30 days', 365: '1 year', all: 'Everything' }).map(([k, t]) => h`<button data-period="${k}" aria-pressed="${k === span}">${t}</button>`)}</div>
+      <section class="card tiles">${tile('Plays', plays.length)}${tile('Movies', films)}${tile('Episodes', plays.length - films)}${tile('Different titles', new Set(plays.map((p) => p[1] + '/' + p[2])).size)}</section>
+      <section class="card"><h2>Plays over time</h2><p class="small keys"><span><i class="one"></i><span>Movies</span></span><span><i class="two"></i><span>Episodes</span></span></p>${chart(cols.map((c, i) => ({ ...c, name: label(c.x), tick: i % every ? '' : short(c.x) })), T('Plays over time'), 'Movies', 'Episodes')}</section>
+      <div class="cards"><section class="card"><h2>By day of the week</h2>${chart(week, T('By day of the week'), 'Plays')}</section><section class="card"><h2>By hour</h2>${chart(hours, T('By hour'), 'Plays')}</section></div>
+      <div class="cards"><section class="card"><h2>Most played movies</h2>${top(true)}</section><section class="card"><h2>Most played series</h2>${top(false)}</section></div>
+      <section class="card"><h2>How it was played</h2>${streams.length ? h`<div class="split">${plain > 0 && h`<i class="three" style="flex:${plain}"></i>`}${audio > 0 && h`<i class="five" style="flex:${audio}"></i>`}${converted.length > 0 && h`<i class="four" style="flex:${converted.length}"></i>`}</div>
+        <p class="small keys"><span><i class="three"></i><span>Played directly</span>: ${plain} (${share(plain)})</span>${audio > 0 && h`<span><i class="five"></i><span>Only the sound converted</span>: ${audio} (${share(audio)})</span>`}<span><i class="four"></i><span>Converted</span>: ${converted.length} (${share(converted.length)})</span></p>
+        ${groups.size > 0 && h`<h3>Converted titles</h3>${[...groups.values()].sort((a, b) => b.n - a.n).slice(0, 15).map(({ s, n, subs }) => h`<div class="rel"><div class="grow"><a class="strong" href="#${s.movie ? T('movie') : 'show'}-${s.id}">${names.get(s.movie + '/' + s.id)}</a><div class="small sub">${both(side(s.how.source), side(s.how.target || {}))}${subs > 0 && h`, <span>because of subtitles</span>`}</div></div><b>${n}×</b></div>`)}`}` : h`<p>Nothing recorded in this period yet.</p>`}
+        <p class="small sub">Servers do not keep these details, Ransackarr notes them down while something is playing.</p></section>
+      ${d.since && h`<p class="small sub">The watching history begins on ${day(d.since * 1000)}.</p>`}</div>`;
+    },
     async cleanup() {
       cache.delete('cleanup');
       const c = await api('cleanup'), link = (x) => `#${x.kind === 'movie' ? T('movie') : 'show'}-${x.id}`;
@@ -1175,6 +1227,20 @@
     } catch (err) { win?.close(); plexFail(err); }
   };
   $('back').addEventListener('click', () => { if (step > 0) history.back(); else location.hash = location.hash.startsWith('#settings-') ? 'settings' : PARENT[/^#([a-z]+)/.exec(location.hash)?.[1]] || 'overview'; });
+  // Values of a chart column at the pointer, a tap on a phone does the same.
+  const tip = document.createElement('div'); tip.id = 'tip'; tip.hidden = true; document.body.append(tip);
+  document.addEventListener('pointerover', (e) => {
+    const c = e.target.closest?.('[data-tip]');
+    tip.hidden = !c;
+    if (!c) return;
+    const line = (n, name) => { const p = document.createElement('div'), b = document.createElement('b'); b.textContent = n; p.append(b, ' ' + name); return p; }, title = document.createElement('div');
+    title.textContent = c.dataset.tip; title.className = 'sub';
+    tip.replaceChildren(title, line(c.dataset.a, c.dataset.first), ...(c.dataset.second ? [line(c.dataset.b, c.dataset.second)] : []));
+    const r = c.getBoundingClientRect(), w = tip.offsetWidth;
+    tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px'; tip.style.top = Math.max(8, r.top - tip.offsetHeight - 6) + 'px';
+  });
+  addEventListener('scroll', () => { tip.hidden = true; }, { passive: true });
+  addEventListener('hashchange', () => { tip.hidden = true; });
   $('nav').addEventListener('click', (e) => {
     if (e.target.closest('[data-more]')) openMore();
     // Tapping the open page takes it back to the top.
@@ -1235,6 +1301,7 @@
     if (on('pickall')) { for (const a of main.querySelectorAll('a[href^="#movie-"], a[href^="#show-"]')) picked.add(+a.hash.split('-')[1]); drawPicked(); }
     if (on('bulk')) openBulk(b.dataset.bulk);
     if (on('delete')) openDelete(b.dataset.delete, b.dataset.title, b.dataset.part, b.dataset.episode);
+    if (on('period')) { filter['#stats'] = b.dataset.period; show(true); }
     if (on('events')) { filter['#events'] = b.dataset.events; show(true); }
     const work = (text, promise, done) => { const was = b.textContent; b.disabled = true; b.textContent = text; promise.then((r) => { toast(done(r)); }, (err) => { toast(err.message); }).then(() => { b.disabled = false; b.textContent = was; cache.clear(); show(true); }); };
     if (on('fresh')) work('Refreshing…', send('POST', `library/${b.dataset.fresh}/refresh`), (r) => r.news.join('. ') || 'Refreshed, nothing new');

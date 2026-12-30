@@ -948,6 +948,34 @@ Titles nobody has watched for a long time, the largest first. You decide what to
 2 years ⇒ 2 roky
 Playing now ⇒ Práve sa prehráva
 paused ⇒ pozastavené
+Statistics ⇒ Štatistiky
+converted: ⇒ z toho prekódované:
+Played directly ⇒ Priamo
+Direct play ⇒ Prehráva sa priamo
+Converting ⇒ Prekódováva sa
+Converting the sound only ⇒ Prekódováva sa len zvuk
+on the graphics card ⇒ na grafickej karte
+Subtitles are being drawn into the picture ⇒ Titulky sa vkladajú do obrazu
+Reason given by the server ⇒ Dôvod podľa servera
+Period ⇒ Obdobie
+7 days ⇒ 7 dní
+30 days ⇒ 30 dní
+Plays ⇒ Prehratia
+Different titles ⇒ Rôzne tituly
+Plays over time ⇒ Prehratia v čase
+By day of the week ⇒ Podľa dňa v týždni
+By hour ⇒ Podľa hodiny
+Show as a table ⇒ Ukázať ako tabuľku
+Most played movies ⇒ Najprehrávanejšie filmy
+Most played series ⇒ Najprehrávanejšie seriály
+Nothing was played in this period. ⇒ V tomto období sa nič neprehralo.
+How it was played ⇒ Ako sa prehrávalo
+Only the sound converted ⇒ Prekódovaný len zvuk
+Converted ⇒ Prekódované
+Converted titles ⇒ Prekódované tituly
+because of subtitles ⇒ kvôli titulkom
+Nothing recorded in this period yet. ⇒ V tomto období zatiaľ nie je nič zaznamenané.
+Servers do not keep these details, Ransackarr notes them down while something is playing. ⇒ Servery si tieto podrobnosti nepamätajú, Ransackarr ich zapisuje počas prehrávania.
 [server]
 Someone is watching it right now, try again when they finish ⇒ Niekto to práve pozerá, skús to znova, keď dopozerá
 Saving waits until someone finishes watching: {} ⇒ Uloženie čaká, kým niekto dopozerá: {}

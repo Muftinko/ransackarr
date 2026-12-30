@@ -4,7 +4,7 @@
 
 use crate::{engine::DAILY, plex::{Play, Plex}, settings::Settings, sync::Ids, tmdb::Kind, web::App};
 use anyhow::{Result, ensure};
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, HashSet};
 
 pub(crate) const EVERY: i64 = 600;
@@ -14,6 +14,13 @@ pub(crate) const EVERY: i64 = 600;
 pub struct Plays {
     pub count: i64,
     pub last: Option<i64>,
+    /// How many times it had to be converted.
+    #[serde(skip_serializing_if = "none")]
+    pub converted: i64,
+}
+
+fn none(n: &i64) -> bool {
+    *n == 0
 }
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -141,7 +148,7 @@ impl App {
         if !self.watched_loaded(&Settings::load(&self.store).await?).await? {
             return Ok(None);
         }
-        let sql = if kind == Kind::Movie { "SELECT count(*) count, max(at) last FROM play WHERE movie_id = ?" } else { "SELECT count(*) count, max(at) last FROM play WHERE series_id = ?" };
+        let sql = if kind == Kind::Movie { "SELECT count(*) count, max(at) last, (SELECT count(*) FROM stream WHERE movie_id = ?1 AND last - at >= 60 AND how ->> 'video') converted FROM play WHERE movie_id = ?1" } else { "SELECT count(*) count, max(at) last, (SELECT count(*) FROM stream WHERE series_id = ?1 AND last - at >= 60 AND how ->> 'video') converted FROM play WHERE series_id = ?1" };
         Ok(Some(sqlx::query_as(sql).bind(id).fetch_one(&self.store.db).await?))
     }
 
@@ -149,6 +156,7 @@ impl App {
     pub async fn forget_watched(&self, s: &Settings) -> Result<()> {
         for server in [Server::Plex, Server::Jellyfin] {
             if !s.watched || !servers(s).contains(&server) {
+                sqlx::query("DELETE FROM stream WHERE server = ?").bind(server.name()).execute(&self.store.db).await?;
                 sqlx::query("DELETE FROM play WHERE id LIKE ?").bind(format!("{}:%", server.name())).execute(&self.store.db).await?;
             }
         }
@@ -218,6 +226,49 @@ impl App {
     }
 }
 
+/// One side of a stream: the file, or what the server makes of it.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct Side {
+    /// 2160, 1080, 720, 576 or 480.
+    pub height: Option<i64>,
+    pub video: Option<String>,
+    pub sound: Option<String>,
+    pub kbps: Option<i64>,
+}
+
+impl Side {
+    pub(crate) fn new(width: Option<i64>, height: Option<i64>, video: Option<&str>, audio: Option<&str>, channels: Option<i64>, kbps: Option<i64>) -> Self {
+        // A wide movie has fewer lines, it is judged by the width too.
+        let lines = height.unwrap_or(0).max(width.unwrap_or(0) * 9 / 16);
+        let height = [(1500, 2160), (900, 1080), (620, 720), (520, 576), (1, 480)].into_iter().find(|x| lines >= x.0).map(|x| x.1);
+        Self { height, video: codec(video), sound: sound(audio, channels), kbps: kbps.filter(|k| *k > 0) }
+    }
+}
+
+pub(crate) fn codec(name: Option<&str>) -> Option<String> {
+    let name = name?.trim().to_lowercase();
+    Some(match name.as_str() { "" => return None, "h264" | "avc" => "H.264".into(), "h265" | "hevc" => "HEVC".into(), "mpeg2video" => "MPEG-2".into(), _ => name.to_uppercase() })
+}
+
+pub(crate) fn sound(name: Option<&str>, channels: Option<i64>) -> Option<String> {
+    let name = name.map(str::trim).filter(|n| !n.is_empty())?.to_uppercase().replace("DCA-MA", "DTS-HD MA").replace("DCA", "DTS");
+    Some(match channels { Some(8) => name + " 7.1", Some(6) => name + " 5.1", Some(2) => name + " 2.0", Some(1) => name + " 1.0", _ => name })
+}
+
+/// How a title is sent. Without a target the file goes out as it is.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct Stream {
+    pub source: Side,
+    pub target: Option<Side>,
+    /// What had to be converted. When nothing, only the container changes.
+    pub video: bool,
+    pub audio: bool,
+    /// Subtitles are drawn into the picture, which is a frequent reason of a conversion.
+    pub subtitles: bool,
+    pub hardware: bool,
+    pub reasons: Vec<String>,
+}
+
 /// What is being played right now.
 #[derive(Debug, Clone, Serialize)]
 pub struct Playing {
@@ -229,6 +280,9 @@ pub struct Playing {
     pub at: i64,
     pub length: i64,
     pub paused: bool,
+    pub how: Stream,
+    #[serde(skip)]
+    pub session: String,
 }
 
 impl App {
@@ -243,14 +297,14 @@ impl App {
         if list.is_empty() {
             return Ok(vec![]);
         }
-        let titles = self.local_titles(list.iter().map(|(p, kind, ids, _)| (p.title.clone(), *kind, ids.clone())).collect()).await?;
+        let titles = self.local_titles(list.iter().map(|n| (n.play.title.clone(), n.kind, n.ids.clone())).collect()).await?;
         let mut out: Vec<Playing> = vec![];
-        for (p, _, _, (at, length, paused)) in list {
-            let Some(&(kind, id)) = titles.get(&p.title) else { continue };
+        for n in list {
+            let Some(&(kind, id)) = titles.get(&n.play.title) else { continue };
             let sql = if kind == Kind::Movie { "SELECT coalesce(local_title, title) FROM movie m LEFT JOIN meta ON meta.kind = 'movie' AND meta.tmdb_id = m.tmdb_id WHERE id = ?" }
                 else { "SELECT coalesce(local_title, title) FROM series s LEFT JOIN meta ON meta.kind = 'series' AND meta.tmdb_id = s.tmdb_id WHERE id = ?" };
             let title = sqlx::query_scalar(sql).bind(id).fetch_one(&self.store.db).await?;
-            out.push(Playing { kind, id, part: p.part, title, at, length, paused });
+            out.push(Playing { kind, id, part: n.play.part, title, at: n.at, length: n.length, paused: n.paused, how: n.how, session: n.session });
         }
         Ok(out)
     }
@@ -265,4 +319,78 @@ impl App {
 /// No episodes mean the whole season.
 pub(crate) fn is_playing(now: &[Playing], kind: Kind, id: i64, season: Option<i64>, episodes: &[i64]) -> bool {
     now.iter().any(|p| p.kind == kind && p.id == id && p.part.is_none_or(|(s, e)| season.is_none_or(|x| x == s) && (episodes.is_empty() || episodes.contains(&e))))
+}
+
+/// Streams that are running: the session, its record and when it was last seen.
+pub type Open = HashMap<String, (i64, i64)>;
+
+#[derive(Debug, Serialize)]
+pub struct Stats {
+    /// Where the history begins.
+    pub since: Option<i64>,
+    /// When, whether it is a movie, and the number of the title. The page sums it up in the time zone of the viewer.
+    pub plays: Vec<(i64, bool, i64)>,
+    pub streams: Vec<Sent>,
+    pub titles: Vec<(bool, i64, String)>,
+}
+
+#[derive(Debug, Serialize)]
+pub struct Sent {
+    pub at: i64,
+    pub movie: bool,
+    pub id: i64,
+    pub how: Stream,
+}
+
+impl App {
+    pub async fn stats(&self) -> Result<Option<Stats>> {
+        if !self.watched_loaded(&Settings::load(&self.store).await?).await? {
+            return Ok(None);
+        }
+        let db = &self.store.db;
+        let plays: Vec<(i64, bool, i64)> = sqlx::query_as("SELECT at, movie_id IS NOT NULL, coalesce(movie_id, series_id) FROM play ORDER BY at").fetch_all(db).await?;
+        let rows: Vec<(i64, bool, i64, String)> = sqlx::query_as("SELECT at, movie_id IS NOT NULL, coalesce(movie_id, series_id), how FROM stream WHERE last - at >= 60 ORDER BY at").fetch_all(db).await?;
+        let streams = rows.into_iter().filter_map(|(at, movie, id, how)| Some(Sent { at, movie, id, how: serde_json::from_str(&how).ok()? })).collect();
+        let titles = sqlx::query_as(
+            "SELECT 1, t.id, coalesce(local_title, t.title) FROM movie t LEFT JOIN meta ON meta.kind = 'movie' AND meta.tmdb_id = t.tmdb_id WHERE t.id IN (SELECT movie_id FROM play UNION SELECT movie_id FROM stream)
+             UNION ALL SELECT 0, t.id, coalesce(local_title, t.title) FROM series t LEFT JOIN meta ON meta.kind = 'series' AND meta.tmdb_id = t.tmdb_id WHERE t.id IN (SELECT series_id FROM play UNION SELECT series_id FROM stream)").fetch_all(db).await?;
+        Ok(Some(Stats { since: plays.first().map(|p| p.0), plays, streams, titles }))
+    }
+
+    /// Servers forget how they sent a title, so it is noted down while it plays.
+    pub async fn watch_streams(self) {
+        let mut open = Open::new();
+        loop {
+            tokio::time::sleep(std::time::Duration::from_secs(30)).await;
+            if let Err(e) = self.note_streams(&mut open).await {
+                eprintln!("streams: {e:#}");
+            }
+        }
+    }
+
+    pub async fn note_streams(&self, open: &mut Open) -> Result<()> {
+        if !Settings::load(&self.store).await?.watched {
+            return Ok(());
+        }
+        let now = crate::tracker::time::now();
+        // A pause or an outage for a while does not begin a new record.
+        open.retain(|_, (_, last)| now - *last < 1800);
+        for p in self.playing().await? {
+            let server = p.session.split(' ').next().unwrap_or_default().to_string();
+            if let Some((id, last)) = open.get_mut(&p.session) {
+                *last = now;
+                // A conversion that came later or changed is the one worth remembering.
+                let how = (p.how.video || p.how.audio).then(|| serde_json::to_string(&p.how)).transpose()?;
+                let known = sqlx::query("UPDATE stream SET last = ?, how = CASE WHEN ? OR NOT (how ->> 'video') THEN coalesce(?, how) ELSE how END WHERE id = ?").bind(now).bind(p.how.video).bind(how).bind(*id).execute(&self.store.db).await?;
+                if known.rows_affected() > 0 {
+                    continue;
+                }
+            }
+            let (movie, series) = if p.kind == Kind::Movie { (Some(p.id), None) } else { (None, Some(p.id)) };
+            let id = sqlx::query("INSERT INTO stream (server, movie_id, series_id, season, episode, at, last, how) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
+                .bind(server).bind(movie).bind(series).bind(p.part.map(|x| x.0)).bind(p.part.map(|x| x.1)).bind(now).bind(now).bind(serde_json::to_string(&p.how)?).execute(&self.store.db).await?.last_insert_rowid();
+            open.insert(p.session, (id, now));
+        }
+        Ok(())
+    }
 }

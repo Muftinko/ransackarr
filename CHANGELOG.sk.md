@@ -1,5 +1,10 @@
 # Zmeny
 
+## 1.2.5 (rozpracovaná)
+- Štatistiky: prehratia v čase, podľa dňa v týždni a podľa hodiny, najprehrávanejšie filmy a seriály.
+- Práve sa prehráva ukazuje, či súbor ide priamo alebo sa prekódováva, z čoho na čo, dátový tok a či pomáha grafická karta.
+- Štatistiky ukazujú, ktoré tituly sa musia prekódovávať najčastejšie. Divák ani zariadenie sa neukladajú.
+
 ## 1.2.0 (2026-12-30)
 - Pri filmoch, seriáloch a epizódach je vidieť, kedy sa naposledy pozerali a koľkokrát. Číta sa to z Plexu a Jellyfinu a kto pozeral, sa neukladá.
 - Tlačidlo na odhlásenie je v každom prehliadači hneď nad verziou.

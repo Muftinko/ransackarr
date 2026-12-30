@@ -498,6 +498,7 @@ impl App {
 
     /// The background loop. With automation off it sends nothing.
     pub async fn automation(self) {
+        tokio::spawn(self.clone().watch_streams());
         loop {
             tokio::time::sleep(Duration::from_secs(60)).await;
             if let Err(e) = self.tick().await {

@@ -1783,7 +1783,7 @@ async fn watched_in_jellyfin() {
     // Playing now, with protection.
     w.lock().unwrap().sessions = json!([{"DeviceId": "x"}, {"UserName": "Somebody", "NowPlayingItem": {"Id": "aa5", "Type": "Movie", "ProviderIds": {"Tmdb": "5"}, "RunTimeTicks": 6_000_000_000i64}, "PlayState": {"PositionTicks": 2_000_000_000i64, "IsPaused": true}},
         {"NowPlayingItem": {"Id": "ee1", "Type": "Episode", "SeriesId": "bb8", "ParentIndexNumber": 1, "IndexNumber": 1, "ProviderIds": {"Tmdb": "999"}, "RunTimeTicks": 6_000_000_000i64}, "PlayState": {"PositionTicks": 1_250_000_000, "IsPaused": false}}, {"NowPlayingItem": {"Id": "zz", "Type": "Audio"}}]);
-    assert_eq!(go("GET", "/api/playing", Value::Null).await, json!([{"kind": "movie", "id": 50, "part": null, "title": "Five", "at": 200, "length": 600, "paused": true}, {"kind": "series", "id": 60, "part": [1, 1], "title": "Eight", "at": 125, "length": 600, "paused": false}]));
+    assert_eq!(without_how(go("GET", "/api/playing", Value::Null).await), json!([{"kind": "movie", "id": 50, "part": null, "title": "Five", "at": 200, "length": 600, "paused": true}, {"kind": "series", "id": 60, "part": [1, 1], "title": "Eight", "at": 125, "length": 600, "paused": false}]));
     assert!(go("DELETE", "/api/library/series/60", json!({"what": "files"})).await["error"].as_str().unwrap().contains("watching"));
 
     // An outage loses nothing, disconnecting deletes only what came from Jellyfin.
@@ -1832,6 +1832,56 @@ async fn cleanup_suggestions() {
     assert_eq!(names(&go("GET", "/api/cleanup", Value::Null).await.1), [("M1".into(), 15, false)]);
 }
 
+fn without_how(mut v: Value) -> Value {
+    v.as_array_mut().unwrap().iter_mut().for_each(|p| assert!(p.as_object_mut().unwrap().remove("how").is_some()));
+    v
+}
+
+#[tokio::test]
+async fn statistics() {
+    let play = |convert: bool| {
+        let mut m = json!({"type": "movie", "ratingKey": "105", "sessionKey": "7", "User": {"title": "Somebody"}, "Player": {"state": "playing", "machineIdentifier": "phone"}, "viewOffset": 1000, "duration": 9000,
+            "Media": [{"width": 3840, "height": 1600, "videoCodec": "hevc", "audioCodec": "eac3", "audioChannels": 6, "bitrate": 20000}]});
+        if convert {
+            m["Media"] = json!([{"width": 1280, "height": 534, "videoCodec": "h264", "audioCodec": "aac", "audioChannels": 2, "bitrate": 4000}]);
+            m["TranscodeSession"] = json!({"videoDecision": "transcode", "audioDecision": "transcode", "subtitleDecision": "burn", "videoCodec": "h264", "audioCodec": "aac", "transcodeHwEncoding": "vaapi"});
+        }
+        m
+    };
+    let w: Shared = Arc::new(std::sync::Mutex::new(World { film: "105", sessions: vec![play(false)], plays: vec![
+        json!({"historyKey": "/status/sessions/history/1", "type": "movie", "ratingKey": "105", "viewedAt": 5000}), json!({"historyKey": "/status/sessions/history/2", "type": "episode", "ratingKey": "1", "grandparentKey": "/library/metadata/200", "parentIndex": 1, "index": 1, "viewedAt": 6000})], ..Default::default() }));
+    let (a, _) = synced_app(&w).await;
+    sqlx::query("INSERT INTO movie (id, tmdb_id, title, monitored, path) VALUES (50, 5, 'Five', 1, 'Five')").execute(&a.store.db).await.unwrap();
+    sqlx::query("INSERT INTO series (id, tmdb_id, title, monitored, path) VALUES (60, 8, 'Eight', 1, 'Eight')").execute(&a.store.db).await.unwrap();
+    let get = async |p: &str| send(a.clone(), "10.0.0.2", ask("GET", p, Value::Null)).await.1;
+    assert_eq!(get("/api/stats").await, Value::Null);
+    a.load_watched(&ransackarr::settings::Settings::load(&a.store).await.unwrap(), true).await.unwrap();
+
+    // One session is one record, a conversion that begins later is remembered even when it ends again.
+    let mut open = ransackarr::watched::Open::new();
+    a.note_streams(&mut open).await.unwrap();
+    assert_eq!(get("/api/stats").await["streams"], json!([]), "too short");
+    w.lock().unwrap().sessions = vec![play(true)];
+    a.note_streams(&mut open).await.unwrap();
+    w.lock().unwrap().sessions = vec![play(false)];
+    a.note_streams(&mut open).await.unwrap();
+    sqlx::query("UPDATE stream SET at = at - 100").execute(&a.store.db).await.unwrap();
+    let s = get("/api/stats").await;
+    assert_eq!((&s["since"], &s["plays"]), (&json!(5000), &json!([[5000, true, 50], [6000, false, 60]])));
+    assert_eq!(s["titles"], json!([[true, 50, "Five"], [false, 60, "Eight"]]));
+    let how = &s["streams"][0]["how"];
+    assert_eq!((s["streams"].as_array().unwrap().len(), &how["video"], &how["subtitles"], &how["hardware"]), (1, &json!(true), &json!(true), &json!(true)));
+    assert_eq!(how["target"], json!({"height": 720, "video": "H.264", "sound": "AAC 2.0", "kbps": 4000}));
+    assert_eq!(get("/api/movies/50").await["plays"], json!({"count": 1, "last": 5000, "converted": 1}));
+
+    // The viewer and the device are nowhere, turning it off deletes everything.
+    let row: (String, String) = sqlx::query_as("SELECT server, how FROM stream").fetch_one(&a.store.db).await.unwrap();
+    assert!(row.0 == "plex" && !row.1.contains("phone") && !row.1.contains("Somebody"));
+    send(a.clone(), "10.0.0.2", ask("PUT", "/api/settings", json!({"watched": false}))).await;
+    a.note_streams(&mut open).await.unwrap();
+    assert_eq!(sqlx::query_scalar::<_, i64>("SELECT count(*) FROM stream").fetch_one(&a.store.db).await.unwrap(), 0);
+}
+
 #[tokio::test]
 async fn watched_files_are_protected() {
     let w: Shared = Arc::new(std::sync::Mutex::new(World { film: "105", sessions: vec![
@@ -1846,6 +1896,7 @@ async fn watched_files_are_protected() {
     }
     let go = async |m: &str, p: &str, b: Value| send(a.clone(), "10.0.0.2", ask(m, p, b)).await;
     let (_, now) = go("GET", "/api/playing", Value::Null).await;
+    let now = without_how(now);
     assert_eq!(now, json!([{"kind": "movie", "id": 50, "part": null, "title": "Five", "at": 300, "length": 1000, "paused": true}, {"kind": "series", "id": 60, "part": [1, 2], "title": "Eight", "at": 10, "length": 40, "paused": false}]));
 
     let refused = |r: (u16, Value)| r.1["error"].as_str().is_some_and(|e| e.contains("watching"));
@@ -2306,7 +2357,7 @@ async fn older_installation_keeps_its_languages() {
     let path = dir.join("old.db");
     let store = Store::open_file(&path).await.unwrap();
     sqlx::query("INSERT OR REPLACE INTO setting (key, value) VALUES ('settings', '{\"min_seeders\": 3}')").execute(&store.db).await.unwrap();
-    sqlx::query("DROP TABLE play; DROP TABLE kept; PRAGMA user_version = 19").execute(&store.db).await.unwrap();
+    sqlx::query("DROP TABLE play; DROP TABLE kept; DROP TABLE stream; PRAGMA user_version = 19").execute(&store.db).await.unwrap();
     store.db.close().await;
     let store = Store::open_file(&path).await.unwrap();
     let s = ransackarr::settings::Settings::load(&store).await.unwrap();

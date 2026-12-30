@@ -617,8 +617,20 @@ PRAGMA user_version = 21;
 COMMIT;
 ";
 
+/// How the server sent a title: directly, or converted for a slower device. The device and the viewer are not stored.
+const V22: &str = "
+BEGIN;
+CREATE TABLE stream (
+  id INTEGER PRIMARY KEY, server TEXT NOT NULL, movie_id INTEGER REFERENCES movie(id) ON DELETE CASCADE, series_id INTEGER REFERENCES series(id) ON DELETE CASCADE,
+  season INTEGER, episode INTEGER, at INTEGER NOT NULL, last INTEGER NOT NULL, how TEXT NOT NULL);
+CREATE INDEX stream_movie ON stream(movie_id);
+CREATE INDEX stream_series ON stream(series_id);
+PRAGMA user_version = 22;
+COMMIT;
+";
+
 /// The steps that create the current database. The order is the version number, a finished step never changes.
-const STEPS: [&str; 21] = [SCHEMA, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20, V21];
+const STEPS: [&str; 22] = [SCHEMA, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20, V21, V22];
 /// The number of the latest schema.
 pub const SCHEMA_VERSION: i64 = STEPS.len() as i64;
 

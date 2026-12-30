@@ -246,3 +246,17 @@ form>div[data-for]{display:grid;gap:12px}
 /* Two buttons beside a text leave it no room on a phone, they go under it. */
 @media(max-width:600px){.row:has(>button){flex-wrap:wrap;gap:6px 16px}.row:has(>button)>:nth-child(2){flex:1 1 calc(100% - 100px)}.row>div+button{margin-left:100px}}
 .time{font-variant-numeric:tabular-nums}
+:root{--c1:light-dark(#257de0,#338ced);--c2:light-dark(#f47230,#e76624);--c3:light-dark(#00b894,#00a888);--c4:light-dark(#f2a600,#d28e05);--c5:light-dark(#ee7fac,#e24d8b)}
+.one{background:var(--c1)}.two{background:var(--c2)}.three{background:var(--c3)}.four{background:var(--c4)}.five{background:var(--c5)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.tiles div{display:flex;flex-direction:column}.tiles b{font-size:34px;line-height:1.15;letter-spacing:-.03em}@media(max-width:600px){.tiles{grid-template-columns:repeat(2,1fr)}}
+.chart{position:relative;height:220px;margin:16px 0 34px;padding-left:34px}.grid{position:absolute;inset:0}.grid i{position:absolute;left:34px;right:0;height:1px;background:var(--line)}.grid b{position:absolute;right:100%;margin-right:8px;top:-9px;font:12px/18px inherit;font-size:12px;font-weight:400;font-style:normal;color:var(--sub);font-variant-numeric:tabular-nums}
+.cols{position:relative;height:100%;display:flex}.col{position:relative;flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px}.col:hover{background:var(--fill)}.col i{width:min(24px,72%);min-height:3px}.col i:first-child{border-radius:4px 4px 0 0}
+.col span{position:absolute;top:100%;margin-top:8px;font-size:12px;color:var(--sub);white-space:nowrap;pointer-events:none}
+.keys{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:10px}.keys i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px}
+.split{display:flex;gap:2px;height:14px;margin-top:16px}.split i{min-width:4px}.split i:first-child{border-radius:4px 0 0 4px}.split i:last-child{border-radius:0 4px 4px 0}.split i:only-child{border-radius:4px}
+.rank{display:grid;grid-template-columns:1fr auto;gap:5px 14px;padding:10px 0}.rank span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rank i{height:8px;border-radius:0 4px 4px 0;grid-column:1/-1}
+.card table{border-collapse:collapse;font-size:14px;width:100%;max-width:420px}.card :is(th,td){text-align:right;padding:6px 0 6px 16px;font-variant-numeric:tabular-nums}.card :is(th,td):first-child{text-align:left;padding-left:0}
+.how{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:var(--c4)}.how.direct{background:var(--c3)}
+#tip{position:fixed;z-index:9;pointer-events:none;padding:8px 12px;border-radius:10px;font-size:13px;background:light-dark(#fff,#2c2c2e);color:var(--ink);box-shadow:0 4px 18px rgba(0,0,0,.3)}#tip[hidden]{display:none}
+.keys+h3{margin-top:22px;margin-bottom:10px}
+.rel:has(>b:last-child){flex-wrap:nowrap}

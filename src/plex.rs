@@ -4,6 +4,7 @@
 //! revoked in Plex at any time among the authorised devices.
 
 use crate::{settings::Settings, sync::{self, Ids, Item, Wanted}, tmdb::Kind, web::App};
+use crate::watched::{Side, Stream, codec, sound};
 use anyhow::{Context, Result, bail, ensure};
 use reqwest::{Client, Method, RequestBuilder, redirect::Policy};
 use serde::{Deserialize, Serialize};
@@ -242,8 +243,36 @@ impl Play {
     }
 }
 
-/// What is playing: the title and the part, the numbers of the title, the position and length in seconds and whether it is paused.
-pub(crate) type Now = (Play, Kind, Ids, (i64, i64, bool));
+/// What is playing. The position and the length are in seconds.
+pub(crate) struct Now {
+    pub play: Play,
+    pub kind: Kind,
+    pub ids: Ids,
+    pub at: i64,
+    pub length: i64,
+    pub paused: bool,
+    /// Tells apart two people playing the same title. It is never stored.
+    pub session: String,
+    pub how: Stream,
+}
+
+/// The source file and what a conversion makes of it. Without a TranscodeSession the file goes out as it is.
+fn stream(session: &Value, file: &Value) -> Stream {
+    let side = |m: &Value| Side::new(m["width"].as_i64(), m["height"].as_i64(), m["videoCodec"].as_str(), m["audioCodec"].as_str(), m["audioChannels"].as_i64(), m["bitrate"].as_i64());
+    let (t, sent) = (&session["TranscodeSession"], &session["Media"][0]);
+    if !t.is_object() {
+        return Stream { source: side(sent), ..Stream::default() };
+    }
+    let converted = |name: &str| t[name] == "transcode";
+    let on = |name: &str| t[name] == true || t[name].as_str().is_some_and(|x| !x.is_empty() && x != "0");
+    let mut target = side(sent);
+    target.video = codec(t["videoCodec"].as_str()).or(target.video);
+    target.sound = sound(t["audioCodec"].as_str(), t["audioChannels"].as_i64().or(sent["audioChannels"].as_i64())).or(target.sound);
+    Stream {
+        source: side(file), target: Some(target), video: converted("videoDecision"), audio: converted("audioDecision"), subtitles: t["subtitleDecision"] == "burn",
+        hardware: on("transcodeHwEncoding") || on("transcodeHwFullPipeline"), reasons: vec![],
+    }
+}
 
 /// A connection to a Plex server.
 pub(crate) struct Plex {
@@ -291,7 +320,19 @@ impl Plex {
             let kind = if p.part.is_some() { Kind::Series } else { Kind::Movie };
             let seconds = |name: &str| m[name].as_i64().unwrap_or(0).max(0) / 1000;
             let (at, length) = (seconds("viewOffset"), seconds("duration"));
-            out.push((p, kind, Ids::plex(&title["MediaContainer"]["Metadata"][0]), (if length > 0 { at.min(length) } else { at }, length, m["Player"]["state"] == "paused")));
+            // During a conversion the session describes the result, the original file is only in the library.
+            let own = text(&m["ratingKey"]);
+            let file = if m["TranscodeSession"].is_object() && !own.is_empty() && own.bytes().all(|b| b.is_ascii_digit()) {
+                let v = get(&format!("/library/metadata/{own}"), &[]).await.unwrap_or_default();
+                let files = v["MediaContainer"]["Metadata"][0]["Media"].as_array().cloned().unwrap_or_default();
+                files.iter().find(|f| text(&f["id"]) == text(&m["Media"][0]["id"])).or(files.first()).cloned().unwrap_or_default()
+            } else {
+                Value::Null
+            };
+            out.push(Now {
+                kind, ids: Ids::plex(&title["MediaContainer"]["Metadata"][0]), at: if length > 0 { at.min(length) } else { at }, length, paused: m["Player"]["state"] == "paused",
+                session: format!("plex {} {own}", text(&m["sessionKey"])), how: stream(&m, &file), play: p,
+            });
         }
         Ok(out)
     }
