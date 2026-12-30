@@ -1,6 +1,6 @@
 # Changes
 
-## 1.2.0 (in progress)
+## 1.2.0 (2026-12-30)
 - Movies, series and episodes show when they were last watched and how many times, read from Plex and Jellyfin. Who watched is not stored.
 - The sign out button sits right above the version in every browser.
 - Clean up: titles nobody has watched for a long time, the largest first. You decide what to delete, files go to the trash. Settings, Library.

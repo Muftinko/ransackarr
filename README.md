@@ -10,6 +10,7 @@ One app for movies and series in place of Prowlarr, Radarr and Sonarr. It search
 - **Movies and series together,** with your choice of audio languages, quality profiles, scoring rules, upgrades, import lists, a calendar and a trash for everything that gets replaced.
 - **Torrent clients:** qBittorrent, Transmission, Deluge, uTorrent.
 - **Plex and Jellyfin** libraries are refreshed after every change. Watched state, ratings and the Watchlist can be kept in step between Plex and Trakt.
+- **Watching:** when every title was last watched, what is playing now, and suggestions on what to clean up. A file somebody is watching is never replaced or deleted. Who watched is not stored.
 - **Works on a phone.** Add it to the home screen and it opens like an app.
 - **Private by default.** A password is required, access from the internet is closed until you turn it on, and passkeys are supported.
 - **Small.** A single program written in Rust with a SQLite database. The container runs read-only and without root.
