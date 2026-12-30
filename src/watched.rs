@@ -7,7 +7,7 @@ use anyhow::Result;
 use serde::Serialize;
 use std::collections::{HashMap, HashSet};
 
-const EVERY: i64 = 600;
+pub(crate) const EVERY: i64 = 600;
 
 /// The plays of one title, everyone together.
 #[derive(Debug, PartialEq, Serialize, sqlx::FromRow)]
@@ -86,6 +86,63 @@ impl App {
     pub async fn forget_watched(&self) -> Result<()> {
         sqlx::query("DELETE FROM play").execute(&self.store.db).await?;
         sqlx::query("DELETE FROM setting WHERE key IN ('watched_at', 'last_watched', 'last_watched_all', 'last_watched_trouble')").execute(&self.store.db).await?;
+        Ok(())
+    }
+}
+
+/// A title nobody has watched for a long time.
+#[derive(Debug, Serialize, sqlx::FromRow)]
+pub struct Idle {
+    kind: String,
+    id: i64,
+    title: String,
+    year: Option<i64>,
+    size: i64,
+    count: i64,
+    last: Option<i64>,
+    /// When it was added or a file was last downloaded for it.
+    fresh: i64,
+    kept: bool,
+}
+
+#[derive(Debug, Serialize)]
+pub struct Cleanup {
+    pub months: i64,
+    /// Where the history begins. Nothing is known about watching before it.
+    pub since: Option<i64>,
+    pub titles: Vec<Idle>,
+}
+
+const FRESH: &str = "('downloadFolderImported', 'versionAdded', 'fileRestored')";
+
+impl App {
+    /// Titles with files that were neither watched nor downloaded for the chosen number of months, the largest first.
+    /// Those the user wants to keep are marked. `None` when the history was not loaded yet.
+    pub async fn cleanup(&self) -> Result<Option<Cleanup>> {
+        if self.store.json::<i64>("watched_at").await?.is_none() {
+            return Ok(None);
+        }
+        let months = Settings::load(&self.store).await?.idle_months;
+        let part = |kind: &str, table: &str, size: &str| format!(
+            "SELECT '{kind}' kind, t.id, coalesce(meta.local_title, t.title) title, t.year, {size} size,
+               (SELECT count(*) FROM play WHERE {kind}_id = t.id) count, (SELECT max(at) FROM play WHERE {kind}_id = t.id) last,
+               max(coalesce(CAST(strftime('%s', t.added) AS INTEGER), 0), coalesce((SELECT max(CAST(strftime('%s', date) AS INTEGER)) FROM history WHERE {kind}_id = t.id AND event IN {FRESH}), 0)) fresh,
+               EXISTS (SELECT 1 FROM kept WHERE {kind}_id = t.id) kept
+             FROM {table} t LEFT JOIN meta ON meta.kind = '{kind}' AND meta.tmdb_id = t.tmdb_id
+             WHERE NOT EXISTS (SELECT 1 FROM download WHERE {kind}_id = t.id)");
+        let sql = format!("SELECT * FROM ({} UNION ALL {}) WHERE size > 0 AND max(fresh, coalesce(last, 0)) < CAST(strftime('%s', 'now', ?) AS INTEGER) ORDER BY size DESC, title",
+            part("movie", "movie", "coalesce(t.size, 0) + (SELECT coalesce(sum(size), 0) FROM movie_version WHERE movie_id = t.id)"),
+            part("series", "series", "(SELECT coalesce(sum(size), 0) FROM episode WHERE series_id = t.id)"));
+        let titles = sqlx::query_as(sqlx::AssertSqlSafe(sql)).bind(format!("-{months} months")).fetch_all(&self.store.db).await?;
+        let since = sqlx::query_scalar("SELECT min(at) FROM play").fetch_one(&self.store.db).await?;
+        Ok(Some(Cleanup { months, since, titles }))
+    }
+
+    /// A kept title is no longer suggested.
+    pub async fn keep(&self, kind: Kind, id: i64, on: bool) -> Result<()> {
+        let column = if kind == Kind::Movie { "movie_id" } else { "series_id" };
+        let sql = if on { format!("INSERT OR IGNORE INTO kept ({column}) VALUES (?)") } else { format!("DELETE FROM kept WHERE {column} = ?") };
+        sqlx::query(sqlx::AssertSqlSafe(sql)).bind(id).execute(&self.store.db).await?;
         Ok(())
     }
 }

@@ -920,7 +920,31 @@ Reads from Plex when a title was last played and how many times, everyone togeth
 last on ⇒ naposledy
 plays: ⇒ prehratí:
 watched ⇒ pozerané
+Clean up ⇒ Upratanie
+The watching history is not loaded yet ⇒ História pozerania ešte nie je načítaná
+It is read from Plex. Connect it in settings and leave “Show what was watched” on. ⇒ Číta sa z Plexu. Pripoj ho v nastaveniach a nechaj zapnuté „Ukazovať, čo sa pozeralo“.
+Keep ⇒ Ponechať
+Suggest again ⇒ Znova navrhovať
+last watched on ⇒ naposledy pozerané
+never watched ⇒ nikdy nepozerané
+downloaded on ⇒ stiahnuté
+Titles nobody has watched or downloaded for a long time, the largest first. Nothing is deleted by itself. ⇒ Tituly, ktoré dlho nikto nepozeral ani nestiahol, od najväčších. Samo sa nič nezmaže.
+Not watched for ⇒ Nepozerané aspoň
+months: ⇒ mesiace:
+The watching history begins on ⇒ História pozerania sa začína
+What was watched before is not known. ⇒ Čo sa pozeralo predtým, nie je známe.
+Titles: ⇒ Tituly:
+Nothing to clean up. You can choose a shorter time. ⇒ Niet čo upratať. Môžeš zvoliť kratší čas.
+Titles you keep ⇒ Tituly, ktoré si nechávaš
+Show suggestions ⇒ Ukázať návrhy
+Titles nobody has watched for a long time, the largest first. You decide what to delete. ⇒ Tituly, ktoré dlho nikto nepozeral, od najväčších. O mazaní rozhoduješ ty.
+1 month ⇒ 1 mesiac
+3 months ⇒ 3 mesiace
+6 months ⇒ 6 mesiacov
+1 year ⇒ 1 rok
+2 years ⇒ 2 roky
 [server]
+Watching ⇒ Pozeranie
 New version check ⇒ Kontrola novej verzie
 The repository was not found ⇒ Repozitár sa nenašiel
 Audio language not stated ⇒ Jazyk zvuku nie je uvedený

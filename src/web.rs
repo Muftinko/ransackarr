@@ -138,6 +138,8 @@ pub fn router(app: App) -> Router {
         .route("/api/scan/{kind}", post(scan))
         .route("/api/adopt", post(adopt))
         .route("/api/movies/{id}/version", delete(remove_version))
+        .route("/api/cleanup", get(cleanup))
+        .route("/api/cleanup/{kind}/{id}", axum::routing::put(keep).delete(unkeep))
         .route("/api/trash", get(trash).delete(empty_trash))
         .route("/api/trash/{kind}/{id}", post(restore).delete(erase))
         .route("/api/seeding/{hash}", delete(stop_seeding))
@@ -313,6 +315,18 @@ async fn movie(State(app): State<App>, Path(id): Path<i64>) -> Api {
         },
         None => not_found(),
     })
+}
+
+async fn cleanup(State(app): State<App>) -> Api {
+    Ok(Json(app.cleanup().await?).into_response())
+}
+
+async fn keep(State(app): State<App>, Path((kind, id)): Path<(Kind, i64)>) -> Api {
+    done(app.keep(kind, id, true).await)
+}
+
+async fn unkeep(State(app): State<App>, Path((kind, id)): Path<(Kind, i64)>) -> Api {
+    done(app.keep(kind, id, false).await)
 }
 
 async fn collections(State(app): State<App>) -> Api {

@@ -920,7 +920,31 @@ Reads from Plex when a title was last played and how many times, everyone togeth
 last on ⇒ ultima volta il
 plays: ⇒ riproduzioni:
 watched ⇒ visto il
+Clean up ⇒ Pulizia
+The watching history is not loaded yet ⇒ La cronologia di visione non è ancora caricata
+It is read from Plex. Connect it in settings and leave “Show what was watched” on. ⇒ Viene letta da Plex. Collegalo nelle impostazioni e lascia attivo “Mostra ciò che è stato visto”.
+Keep ⇒ Conserva
+Suggest again ⇒ Suggerisci di nuovo
+last watched on ⇒ visto l’ultima volta il
+never watched ⇒ mai visto
+downloaded on ⇒ scaricato il
+Titles nobody has watched or downloaded for a long time, the largest first. Nothing is deleted by itself. ⇒ Titoli che nessuno ha visto o scaricato da molto tempo, dai più grandi. Nulla viene eliminato da solo.
+Not watched for ⇒ Non visto da
+months: ⇒ mesi:
+The watching history begins on ⇒ La cronologia di visione inizia il
+What was watched before is not known. ⇒ Ciò che è stato visto prima non è noto.
+Titles: ⇒ Titoli:
+Nothing to clean up. You can choose a shorter time. ⇒ Niente da pulire. Puoi scegliere un periodo più breve.
+Titles you keep ⇒ Titoli che conservi
+Show suggestions ⇒ Mostra suggerimenti
+Titles nobody has watched for a long time, the largest first. You decide what to delete. ⇒ Titoli che nessuno ha visto da molto tempo, dai più grandi. Decidi tu cosa eliminare.
+1 month ⇒ 1 mese
+3 months ⇒ 3 mesi
+6 months ⇒ 6 mesi
+1 year ⇒ 1 anno
+2 years ⇒ 2 anni
 [server]
+Watching ⇒ Visione
 New version check ⇒ Controllo nuova versione
 The repository was not found ⇒ Il repository non è stato trovato
 Audio language not stated ⇒ Lingua audio non indicata

@@ -1698,6 +1698,42 @@ async fn watched_titles() {
 }
 
 #[tokio::test]
+async fn cleanup_suggestions() {
+    let store = Store::memory().await.unwrap();
+    let a = app(&store, None);
+    let go = async |m: &str, p: &str, b: Value| send(a.clone(), "10.0.0.2", ask(m, p, b)).await;
+    assert_eq!(go("GET", "/api/cleanup", Value::Null).await, (200, Value::Null));
+    let now: i64 = sqlx::query_scalar("SELECT unixepoch()").fetch_one(&store.db).await.unwrap();
+    store.set_json("watched_at", &now).await.unwrap();
+    let ago = |days: i64| now - days * 86400;
+    // 1 old and never watched, 2 old but watched lately, 3 new, 4 old without a file, 5 old with a new version, 6 being downloaded.
+    for (id, days, size) in [(1, 400, Some(10)), (2, 400, Some(20)), (3, 5, Some(30)), (4, 400, None), (5, 400, Some(50)), (6, 400, Some(60))] {
+        sqlx::query("INSERT INTO movie (id, tmdb_id, title, monitored, path, file, size, added) VALUES (?1, ?1, 'M' || ?1, 1, 'M' || ?1, 'f', ?2, strftime('%Y-%m-%dT%H:%M:%SZ', ?3, 'unixepoch'))")
+            .bind(id).bind(size).bind(ago(days)).execute(&store.db).await.unwrap();
+    }
+    sqlx::query("INSERT INTO series (id, tmdb_id, title, monitored, path, added) VALUES (7, 7, 'S7', 1, 'S7', '2020-01-01T00:00:00Z')").execute(&store.db).await.unwrap();
+    sqlx::query("INSERT INTO episode (series_id, season, number, monitored, file, size) VALUES (7, 1, 1, 1, 'a', 40), (7, 1, 2, 1, 'b', 45)").execute(&store.db).await.unwrap();
+    sqlx::query("INSERT INTO movie_version (movie_id, file, size) VALUES (1, 'g', 5)").execute(&store.db).await.unwrap();
+    sqlx::query("INSERT INTO play (id, movie_id, series_id, season, episode, at) VALUES ('a', 2, NULL, NULL, NULL, ?1), ('b', NULL, 7, 1, 1, ?2)").bind(ago(10)).bind(ago(300)).execute(&store.db).await.unwrap();
+    sqlx::query("INSERT INTO history (origin, movie_id, event, name, date) VALUES ('app', 5, 'downloadFolderImported', 'x', strftime('%Y-%m-%dT%H:%M:%SZ', ?, 'unixepoch')), ('app', 1, 'fileFound', 'x', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))").bind(ago(3)).execute(&store.db).await.unwrap();
+    sqlx::query("INSERT INTO download (hash, name, movie_id) VALUES ('h', 'n', 6)").execute(&store.db).await.unwrap();
+
+    let names = |c: &Value| c["titles"].as_array().unwrap().iter().map(|t| (t["title"].as_str().unwrap().to_string(), t["size"].as_i64().unwrap(), t["kept"].as_bool().unwrap())).collect::<Vec<_>>();
+    let (_, c) = go("GET", "/api/cleanup", Value::Null).await;
+    assert_eq!(names(&c), [("S7".into(), 85, false), ("M1".into(), 15, false)]);
+    assert_eq!((&c["months"], &c["since"], &c["titles"][0]["count"], &c["titles"][1]["last"]), (&json!(6), &json!(ago(300)), &json!(1), &Value::Null));
+
+    assert_eq!(go("PUT", "/api/cleanup/movie/1", Value::Null).await.0, 204);
+    assert_eq!(names(&go("GET", "/api/cleanup", Value::Null).await.1)[1], ("M1".into(), 15, true));
+    assert_eq!(go("DELETE", "/api/cleanup/movie/1", Value::Null).await.0, 204);
+    assert_eq!(names(&go("GET", "/api/cleanup", Value::Null).await.1)[1], ("M1".into(), 15, false));
+
+    assert_eq!(go("PUT", "/api/settings", json!({"idle_months": 0})).await.0, 400);
+    assert_eq!(go("PUT", "/api/settings", json!({"idle_months": 12})).await.0, 200);
+    assert_eq!(names(&go("GET", "/api/cleanup", Value::Null).await.1), [("M1".into(), 15, false)]);
+}
+
+#[tokio::test]
 async fn plex_and_trakt() {
     let w: Shared = Arc::new(std::sync::Mutex::new(World {
         film: "105", watched: set(["m6".into(), "s8:1:2".into()]), ratings: [("6".into(), 9)].into(), wanted: set([7, 9]),
@@ -2137,7 +2173,7 @@ async fn older_installation_keeps_its_languages() {
     let path = dir.join("old.db");
     let store = Store::open_file(&path).await.unwrap();
     sqlx::query("INSERT OR REPLACE INTO setting (key, value) VALUES ('settings', '{\"min_seeders\": 3}')").execute(&store.db).await.unwrap();
-    sqlx::query("DROP TABLE play; PRAGMA user_version = 19").execute(&store.db).await.unwrap();
+    sqlx::query("DROP TABLE play; DROP TABLE kept; PRAGMA user_version = 19").execute(&store.db).await.unwrap();
     store.db.close().await;
     let store = Store::open_file(&path).await.unwrap();
     let s = ransackarr::settings::Settings::load(&store).await.unwrap();

@@ -611,6 +611,8 @@ CREATE TABLE play (
   season INTEGER, episode INTEGER, at INTEGER NOT NULL);
 CREATE INDEX play_movie ON play(movie_id, at);
 CREATE INDEX play_series ON play(series_id, season, episode, at);
+CREATE TABLE kept (
+  movie_id INTEGER UNIQUE REFERENCES movie(id) ON DELETE CASCADE, series_id INTEGER UNIQUE REFERENCES series(id) ON DELETE CASCADE);
 PRAGMA user_version = 21;
 COMMIT;
 ";

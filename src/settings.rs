@@ -85,6 +85,8 @@ pub struct Settings {
     /// Brings Plex and Trakt into line every hour.
     /// Reads from Plex when titles were watched.
     pub watched: bool,
+    /// After how many months without watching a title is suggested for cleaning up.
+    pub idle_months: i64,
     pub sync_on: bool,
     pub sync_watched: bool,
     pub sync_ratings: bool,
@@ -154,6 +156,7 @@ impl Default for Settings {
             jellyfin_url: String::new(),
             jellyfin_key: String::new(),
             watched: true,
+            idle_months: 6,
             sync_on: false,
             sync_watched: true,
             sync_ratings: true,
@@ -237,7 +240,7 @@ impl Settings {
         if new.audio.is_empty() || !new.audio.iter().all(|a| crate::parser::LANGUAGES.iter().any(|l| l.0 == a)) {
             bail!("Choose at least one known audio language");
         }
-        if new.min_seeders < 0 || !(0..=3650).contains(&new.trash_days) || new.max_movie_gb < 0.0 || new.max_episode_gb < 0.0 || !(0.0..=100_000.0).contains(&new.min_free_gb) {
+        if new.min_seeders < 0 || !(1..=120).contains(&new.idle_months) || !(0..=3650).contains(&new.trash_days) || new.max_movie_gb < 0.0 || new.max_episode_gb < 0.0 || !(0.0..=100_000.0).contains(&new.min_free_gb) {
             bail!("The value must not be negative or too large");
         }
         if !(0.0..=720.0).contains(&new.delay_hours) {
