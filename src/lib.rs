@@ -18,6 +18,7 @@ pub mod login;
 pub mod manage;
 pub mod matcher;
 pub mod names;
+pub mod notify;
 pub mod parser;
 pub mod plex;
 pub mod profile;

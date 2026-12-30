@@ -16,6 +16,7 @@ dom_query = "0.30"
 encoding_rs = "0.8"
 fancy-regex = "0.22"
 ipnet = "2.12.3"
+lettre = { version = "0.11.27", default-features = false, features = ["smtp-transport", "builder", "tokio1-rustls", "aws-lc-rs", "rustls-platform-verifier"] }
 regex = "1.13.2"
 reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "json", "query", "multipart", "form", "cookies", "gzip", "brotli", "socks"] }
 rustix = { version = "1", features = ["fs"] }

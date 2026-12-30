@@ -842,7 +842,6 @@ Welcome ⇒ Vitaj
 What is new ⇒ Čo je nové
 What is new since version ⇒ Čo pribudlo od verzie
 What is scored ⇒ Čo sa boduje
-What is sent to Discord ⇒ Čo sa posiela na Discord
 What to monitor ⇒ Čo sledovať
 What to search for ⇒ Čo sa má hľadať
 What to send ⇒ Čo posielať
@@ -976,6 +975,25 @@ Converted titles ⇒ Prekódované tituly
 because of subtitles ⇒ kvôli titulkom
 Nothing recorded in this period yet. ⇒ V tomto období zatiaľ nie je nič zaznamenané.
 Servers do not keep these details, Ransackarr notes them down while something is playing. ⇒ Servery si tieto podrobnosti nepamätajú, Ransackarr ich zapisuje počas prehrávania.
+Turn off ⇒ Vypnúť
+Turned off ⇒ Vypnuté
+Telegram, ntfy, e-mail and Discord ⇒ Telegram, ntfy, e-mail a Discord
+Create a bot with @BotFather in Telegram, copy its token here and write the bot any message. The chat is then found by itself. ⇒ V Telegrame si cez @BotFather vytvor bota, skopíruj sem jeho token a botovi napíš ľubovoľnú správu. Chat sa potom nájde sám.
+Bot token ⇒ Token bota
+Chat number ⇒ Číslo chatu
+Found by itself after a message to the bot ⇒ Nájde sa samo po správe botovi
+Notifications on a phone without an account, from ntfy.sh or your own server. Choose a topic nobody can guess, whoever knows it can read it. ⇒ Oznámenia do telefónu bez účtu, cez ntfy.sh alebo vlastný server. Zvoľ si tému, ktorú nikto neuhádne, kto ju pozná, môže ju čítať.
+Address with the topic ⇒ Adresa aj s témou
+Sent through your mail server. Gmail and similar services need an app password, not the usual one. ⇒ Posiela sa cez tvoj poštový server. Gmail a podobné služby potrebujú heslo aplikácie, nie bežné heslo.
+Mail server ⇒ Poštový server
+Encryption ⇒ Šifrovanie
+None, only without a password ⇒ Žiadne, len bez hesla
+Username ⇒ Meno
+From ⇒ Od
+To ⇒ Komu
+Create a webhook in the channel settings under Integrations. ⇒ Webhook vytvoríš v nastaveniach kanála v časti Integrácie.
+E-mail ⇒ E-mail
+Port ⇒ Port
 [server]
 Someone is watching it right now, try again when they finish ⇒ Niekto to práve pozerá, skús to znova, keď dopozerá
 Saving waits until someone finishes watching: {} ⇒ Uloženie čaká, kým niekto dopozerá: {}
@@ -1574,3 +1592,25 @@ You have {} in folder {}. Ransackarr does not move files between library folders
 {}: title {} could not be added: {} ⇒ {}: titul {} sa nepodarilo pridať: {}
 {}: too little disk space, not downloading {} ⇒ {}: na disku je málo miesta, nesťahuje sa {}
 {}: waiting for a better version than {} ⇒ {}: čaká sa na lepšiu verziu než {}
+Message sent, the chat is {} ⇒ Správa odoslaná, chat je {}
+Discord does not answer ⇒ Discord neodpovedá
+The Telegram bot token is missing ⇒ Chýba token Telegram bota
+Telegram does not answer ⇒ Telegram neodpovedá
+Telegram does not know this bot token ⇒ Telegram tento token bota nepozná
+Telegram refused the message: {} ⇒ Telegram správu odmietol: {}
+The Telegram chat is not chosen ⇒ Chat v Telegrame nie je vybraný
+Write any message to your bot in Telegram first, then try again ⇒ Najprv napíš svojmu botovi v Telegrame ľubovoľnú správu a skús to znova
+The ntfy address is not set up ⇒ Adresa ntfy nie je nastavená
+ntfy does not answer ⇒ ntfy neodpovedá
+ntfy refused access, check the token ⇒ ntfy odmietlo prístup, skontroluj token
+ntfy returned status {} ⇒ ntfy vrátilo stav {}
+The e-mail address is not valid ⇒ E-mailová adresa nie je platná
+The mail server is not set up ⇒ Poštový server nie je nastavený
+The mail server refused the message: {} ⇒ Poštový server správu odmietol: {}
+An encrypted connection to the mail server failed, check the port and encryption ⇒ Šifrované spojenie s poštovým serverom zlyhalo, skontroluj port a šifrovanie
+The mail server does not answer, check the address, port and encryption ⇒ Poštový server neodpovedá, skontroluj adresu, port a šifrovanie
+The Telegram bot token is not valid, it looks like 123456:ABC… ⇒ Token Telegram bota nie je platný, vyzerá ako 123456:ABC…
+The ntfy address must contain the topic too, for example https://ntfy.sh/my-topic ⇒ Adresa ntfy musí obsahovať aj tému, napríklad https://ntfy.sh/my-topic
+Unknown encryption of e-mail ⇒ Neznáme šifrovanie e-mailu
+The mail server address is not valid, enter only its name without http:// ⇒ Adresa poštového servera nie je platná, zadaj len jeho názov bez http://
+A password is never sent without encryption, choose STARTTLS or TLS ⇒ Heslo sa nikdy neposiela bez šifrovania, vyber STARTTLS alebo TLS

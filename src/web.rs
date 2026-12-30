@@ -6,7 +6,7 @@ use crate::{
     engine::Cache,
     events::Level,
     manage::Assign,
-    matcher, parser,
+    matcher, notify, parser,
     settings::Settings,
     store::{Scope, Change, Store, Wish},
     tmdb::{Details, Kind},
@@ -918,6 +918,8 @@ async fn save_settings(State(app): State<App>, Json(patch): Json<serde_json::Val
     })
 }
 
+const HELLO: &str = "Test message from Ransackarr";
+
 async fn test(State(app): State<App>, Path(what): Path<String>) -> Api {
     let s = Settings::load(&app.store).await?;
     let result = async {
@@ -938,7 +940,27 @@ async fn test(State(app): State<App>, Path(what): Path<String>) -> Api {
                 json!({"text": "TMDB is connected"})
             }
             "discord" => {
-                app.discord(&s, "Test message from Ransackarr").await?;
+                notify::discord(&s, HELLO).await?;
+                json!({"text": "Message sent"})
+            }
+            "telegram" => {
+                let mut s = s;
+                let name = if s.telegram_chat.is_empty() {
+                    let (id, name) = notify::telegram_chat(notify::TELEGRAM, &s).await?;
+                    s = Settings::update(&app.store, json!({"telegram_chat": id})).await?;
+                    name
+                } else {
+                    String::new()
+                };
+                notify::telegram(notify::TELEGRAM, &s, HELLO).await?;
+                json!({"text": if name.is_empty() { "Message sent".into() } else { format!("Message sent, the chat is {name}") }})
+            }
+            "ntfy" => {
+                notify::ntfy(&s, HELLO, false).await?;
+                json!({"text": "Message sent"})
+            }
+            "mail" => {
+                notify::mail(&s, HELLO).await?;
                 json!({"text": "Message sent"})
             }
             _ => anyhow::bail!("Unknown test"),

@@ -61,7 +61,22 @@ pub struct Settings {
     pub qbit_password: String,
     pub qbit_category: String,
     pub discord_webhook: String,
-    /// What is sent to Discord.
+    pub telegram_token: String,
+    /// The number of the chat the bot writes to.
+    pub telegram_chat: String,
+    /// The address with the topic. Whoever knows it can read it, so it counts as a secret.
+    pub ntfy_url: String,
+    pub ntfy_token: String,
+    pub mail_host: String,
+    pub mail_port: u16,
+    /// `starttls`, `tls` or `none`.
+    pub mail_security: String,
+    pub mail_user: String,
+    pub mail_password: String,
+    pub mail_from: String,
+    /// One or more addresses separated by commas.
+    pub mail_to: String,
+    /// What is sent.
     pub tell_grab: bool,
     pub tell_done: bool,
     pub tell_trouble: bool,
@@ -139,6 +154,17 @@ impl Default for Settings {
             qbit_password: String::new(),
             qbit_category: "ransackarr".into(),
             discord_webhook: String::new(),
+            telegram_token: String::new(),
+            telegram_chat: String::new(),
+            ntfy_url: String::new(),
+            ntfy_token: String::new(),
+            mail_host: String::new(),
+            mail_port: 587,
+            mail_security: "starttls".into(),
+            mail_user: String::new(),
+            mail_password: String::new(),
+            mail_from: String::new(),
+            mail_to: String::new(),
             tell_grab: true,
             tell_done: true,
             tell_trouble: true,
@@ -172,12 +198,12 @@ impl Default for Settings {
     }
 }
 
-const SECRETS: [&str; 9] = ["tmdb_token", "jellyfin_key", "trakt_id", "proxy_url", "prowlarr_api_key", "plex_token", "qbit_api_key", "qbit_password", "discord_webhook"];
+const SECRETS: [&str; 13] = ["tmdb_token", "jellyfin_key", "trakt_id", "proxy_url", "prowlarr_api_key", "plex_token", "qbit_api_key", "qbit_password", "discord_webhook", "telegram_token", "ntfy_url", "ntfy_token", "mail_password"];
 
 impl Settings {
-    /// Whether the notification should go to Discord.
+    /// Whether this kind of notification is turned on.
     pub fn tells(&self, note: Note) -> bool {
-        !self.discord_webhook.is_empty() && match note {
+        match note {
             Note::Grab => self.tell_grab,
             Note::Done => self.tell_done,
             Note::Trouble => self.tell_trouble,
@@ -325,6 +351,40 @@ impl Settings {
         }
         if !new.discord_webhook.is_empty() && !new.discord_webhook.starts_with("https://discord.com/api/webhooks/") {
             bail!("The Discord webhook address must start with https://discord.com/api/webhooks/");
+        }
+        for x in [&mut new.telegram_token, &mut new.telegram_chat, &mut new.ntfy_url, &mut new.ntfy_token, &mut new.mail_host, &mut new.mail_user, &mut new.mail_from, &mut new.mail_to] {
+            *x = x.trim().into();
+        }
+        if new.telegram_token != old.telegram_token && new.telegram_chat == old.telegram_chat {
+            // Another bot does not know the old chat.
+            new.telegram_chat.clear();
+        }
+        if !new.telegram_token.is_empty() && !new.telegram_token.split_once(':').is_some_and(|(id, key)| !id.is_empty() && id.bytes().all(|b| b.is_ascii_digit()) && key.len() >= 20 && key.bytes().all(|b| b.is_ascii_alphanumeric() || b"-_".contains(&b))) {
+            bail!("The Telegram bot token is not valid, it looks like 123456:ABC…");
+        }
+        if new.ntfy_url != old.ntfy_url && !patch.contains_key("ntfy_token") {
+            new.ntfy_token.clear();
+        }
+        if !new.ntfy_url.is_empty() && !reqwest::Url::parse(&new.ntfy_url).is_ok_and(|u| ["http", "https"].contains(&u.scheme()) && u.path().len() > 1) {
+            bail!("The ntfy address must contain the topic too, for example https://ntfy.sh/my-topic");
+        }
+        if new.mail_host != old.mail_host && !patch.contains_key("mail_password") {
+            new.mail_password.clear();
+        }
+        if !["starttls", "tls", "none"].contains(&new.mail_security.as_str()) {
+            bail!("Unknown encryption of e-mail");
+        }
+        if !new.mail_host.is_empty() {
+            if new.mail_port == 0 || !new.mail_host.bytes().all(|b| b.is_ascii_alphanumeric() || b".-:".contains(&b)) {
+                bail!("The mail server address is not valid, enter only its name without http://");
+            }
+            crate::notify::mailboxes(&new.mail_to)?;
+            if crate::notify::mailboxes(&new.mail_from)?.iter().count() != 1 {
+                bail!("The e-mail address is not valid");
+            }
+            if new.mail_security == "none" && !new.mail_password.is_empty() {
+                bail!("A password is never sent without encryption, choose STARTTLS or TLS");
+            }
         }
         sqlx::query("INSERT OR REPLACE INTO setting (key, value) VALUES ('settings', ?)").bind(serde_json::to_string(&new)?).execute(&store.db).await?;
         Ok(new)

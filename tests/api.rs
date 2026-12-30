@@ -1324,6 +1324,108 @@ async fn choosing_notifications() {
     std::fs::remove_dir_all(dir).unwrap();
 }
 
+/// A mail server that speaks just enough SMTP. Returns everything it was sent.
+async fn fake_mail() -> (u16, Arc<std::sync::Mutex<String>>) {
+    use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader};
+    let l = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let (port, got) = (l.local_addr().unwrap().port(), Arc::new(std::sync::Mutex::new(String::new())));
+    let g = got.clone();
+    tokio::spawn(async move {
+        while let Ok((s, _)) = l.accept().await {
+            let mut s = BufReader::new(s);
+            s.write_all(b"220 test\r\n").await.unwrap();
+            let (mut line, mut data) = (String::new(), false);
+            while s.read_line(&mut line).await.unwrap_or(0) > 0 {
+                g.lock().unwrap().push_str(&line);
+                let answer = match line.trim_end() {
+                    "." => { data = false; "250 ok" }
+                    _ if data => "",
+                    "DATA" => { data = true; "354 go" }
+                    x if x.starts_with("RCPT TO:<nobody@") => "550 no such user",
+                    "QUIT" => "221 bye",
+                    _ => "250 ok",
+                };
+                if !answer.is_empty() { s.write_all(format!("{answer}\r\n").as_bytes()).await.unwrap(); }
+                line.clear();
+            }
+        }
+    });
+    (port, got)
+}
+
+#[tokio::test]
+async fn notification_services() {
+    use axum::{Router, extract::Path, http::HeaderMap, routing::post};
+    use ransackarr::{notify, settings::Settings};
+    let got: Arc<std::sync::Mutex<Vec<String>>> = Default::default();
+    let (g, g2) = (got.clone(), got.clone());
+    let url = serve(Router::new()
+        .route("/{bot}/{method}", post(move |Path((bot, method)): Path<(String, String)>, body: String| async move {
+            if bot != "bot123:good" { return (axum::http::StatusCode::UNAUTHORIZED, axum::Json(json!({"ok": false}))); }
+            g.lock().unwrap().push(format!("{method} {body}"));
+            (axum::http::StatusCode::OK, axum::Json(json!({"ok": true, "result": if method == "getUpdates" { json!([{"message": {"chat": {"id": 5, "first_name": "Old"}}}, {"message": {"chat": {"id": -42, "title": "Home"}}}, {"other": 1}]) } else { json!({}) }})))
+        }))
+        .route("/topic", post(move |h: HeaderMap, body: String| async move {
+            let head = |n: &str| h.get(n).map(|v| v.to_str().unwrap().to_string()).unwrap_or_default();
+            if head("authorization") != "Bearer tk" { return axum::http::StatusCode::FORBIDDEN; }
+            g2.lock().unwrap().push(format!("{} {} {body}", head("title"), head("priority")));
+            axum::http::StatusCode::OK
+        }))).await;
+    let base = url.trim_end_matches('/');
+    let mut s = Settings { language: "sk".into(), telegram_token: "123:good".into(), ntfy_url: format!("{base}/topic"), ntfy_token: "tk".into(), ..Settings::default() };
+
+    // Telegram: the chat is found by itself and the token never gets into an error.
+    assert_eq!(notify::telegram_chat(base, &s).await.unwrap(), ("-42".into(), "Home".into()));
+    s.telegram_chat = "-42".into();
+    notify::telegram(base, &s, "Test message from Ransackarr").await.unwrap();
+    assert!(got.lock().unwrap().last().unwrap().starts_with(r#"sendMessage {"chat_id":"-42","text":"Skúšobná správa"#), "{:?}", got.lock().unwrap());
+    s.telegram_token = "123:secret".into();
+    for at in [base, "http://127.0.0.1:1"] {
+        assert!(!format!("{:#}", notify::telegram(at, &s, "x").await.unwrap_err()).contains("secret"));
+    }
+
+    notify::ntfy(&s, "In the library: Žltá", true).await.unwrap();
+    assert_eq!(got.lock().unwrap().last().unwrap(), "Ransackarr high V knižnici: Žltá");
+    s.ntfy_token = String::new();
+    assert!(notify::ntfy(&s, "x", false).await.unwrap_err().to_string().contains("refused access"));
+    s.ntfy_url = "http://127.0.0.1:1/hidden-topic".into();
+    assert!(!format!("{:#}", notify::ntfy(&s, "x", false).await.unwrap_err()).contains("hidden"));
+
+    let (port, mail) = fake_mail().await;
+    let mut s = Settings { mail_host: "127.0.0.1".into(), mail_port: port, mail_security: "none".into(), mail_from: "app@example.com".into(), mail_to: "a@example.com, b@example.com".into(), ..Settings::default() };
+    notify::mail(&s, "In the library: Movie\r\nBcc: x@example.com").await.unwrap();
+    let text = std::mem::take(&mut *mail.lock().unwrap());
+    assert!(text.contains("RCPT TO:<a@example.com>") && text.contains("RCPT TO:<b@example.com>") && text.contains("Subject: In the library: Movie\r\n"), "{text}");
+    assert!(!text.split("\r\n\r\n").next().unwrap().contains("Bcc"), "{text}");
+    s.mail_to = "nobody@example.com".into();
+    assert!(notify::mail(&s, "x").await.unwrap_err().to_string().contains("refused the message"));
+    // A server without encryption gets nothing when encryption is asked for.
+    mail.lock().unwrap().clear();
+    s.mail_security = "starttls".into();
+    assert!(notify::mail(&s, "x").await.is_err());
+    assert!(!mail.lock().unwrap().contains("DATA"));
+}
+
+#[tokio::test]
+async fn notification_settings() {
+    let store = Store::memory().await.unwrap();
+    let a = app(&store, None);
+    let put = async |v: Value| send(a.clone(), "10.0.0.2", ask("PUT", "/api/settings", v)).await;
+    let token = "123:abcdefghijklmnopqrstuvwxyz";
+    let (code, v) = put(json!({"telegram_token": token, "telegram_chat": "5", "ntfy_url": "https://ntfy.example/t", "ntfy_token": "tk", "mail_host": "smtp.example", "mail_user": "u", "mail_password": "p", "mail_from": "a@example.com", "mail_to": "b@example.com"})).await;
+    assert_eq!(code, 200, "{v}");
+    // Secrets do not leave the server.
+    for k in ["telegram_token", "ntfy_url", "ntfy_token", "mail_password"] { assert_eq!(v[k], true, "{k}"); }
+    // A secret stays with the server it was entered for.
+    assert_eq!(put(json!({"ntfy_url": "https://other.example/t"})).await.1["ntfy_token"], false);
+    assert_eq!(put(json!({"mail_security": "none"})).await.0, 400);
+    assert_eq!(put(json!({"mail_host": "other.example"})).await.1["mail_password"], false);
+    assert_eq!(put(json!({"telegram_token": format!("{token}x")})).await.1["telegram_chat"], "");
+    for bad in [json!({"telegram_token": "https://x"}), json!({"telegram_token": "1:aaaaaaaaaaaaaaaaaaaaaaaa/../x"}), json!({"ntfy_url": "https://ntfy.sh"}), json!({"mail_host": "http://x"}), json!({"mail_to": "nic"}), json!({"mail_from": "a@x.eu, b@x.eu"}), json!({"mail_port": 0}), json!({"mail_security": "x"})] {
+        assert_eq!(put(bad.clone()).await.0, 400, "{bad}");
+    }
+}
+
 #[tokio::test]
 async fn interface_language() {
     let store = Store::memory().await.unwrap();

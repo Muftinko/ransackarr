@@ -1,6 +1,6 @@
 //! Talking to a tracker: signing in, searching and downloading a torrent.
 
-use super::{Net, Options, filters, list, pairs, parse, template::Vars, text};
+use super::{Net, Options, guard::{Forbidden, Guard}, filters, list, pairs, parse, template::Vars, text};
 use crate::{
     prowlarr::{Found, Torrent},
     tmdb::Kind,
@@ -109,6 +109,7 @@ impl Tracker {
             .connect_timeout(Duration::from_secs(15))
             .redirect(reqwest::redirect::Policy::none())
             .cookie_provider(jar.clone())
+            .dns_resolver(Arc::new(Guard { entered: [base.as_str(), if options.proxy { &net.proxy } else { "" }].iter().filter_map(|u| Some(Url::parse(u).ok()?.host_str()?.to_string())).collect() }))
             .user_agent(crate::AGENT);
         if options.proxy {
             ensure!(!net.proxy.is_empty(), "No proxy is entered in settings");
@@ -131,8 +132,9 @@ impl Tracker {
         ensure!(["http", "https"].contains(&url.scheme()), "Invalid address in the tracker definition");
         // Neither the definition nor the tracker may send the server into the home network.
         if url.host_str() != self.base.host_str() {
-            let host = url.host_str().unwrap_or_default().trim_matches(['[', ']']);
-            ensure!(host.parse::<std::net::IpAddr>().is_err() && host.contains('.') && !host.ends_with(".local") && !host.ends_with(".lan"), "The tracker points to a forbidden address");
+            let host = url.host_str().unwrap_or_default().trim_matches(['[', ']']).trim_end_matches('.');
+            // Other names are judged while connecting, by `Guard`.
+            ensure!(host.parse::<std::net::IpAddr>().is_err() && host.contains('.') && !host.ends_with(".local") && !host.ends_with(".lan"), Forbidden);
         } else if self.base.scheme() == "https" && url.scheme() == "http" && url.port().is_none() {
             // The sign-in must not leave encryption on the way to the same tracker.
             let _ = url.set_scheme("https");
@@ -208,7 +210,17 @@ impl Tracker {
             r = r.header(header::CONTENT_TYPE, "application/x-www-form-urlencoded").body(b.clone());
         }
         // The address can contain a key, it must not get into an error.
-        let mut res = r.send().await.map_err(|e| e.without_url()).with_context(|| format!("{} does not answer", self.name))?;
+        let mut res = match r.send().await.map_err(|e| e.without_url()) {
+            Ok(res) => res,
+            Err(e) => {
+                let mut why: Option<&(dyn std::error::Error + 'static)> = Some(&e);
+                while let Some(w) = why {
+                    ensure!(!w.is::<Forbidden>(), Forbidden);
+                    why = w.source();
+                }
+                return Err(e).with_context(|| format!("{} does not answer", self.name));
+            }
+        };
         let head = |n: &str| res.headers().get(n).and_then(|l| l.to_str().ok()).map(String::from);
         let mut page = Page { url: req.url.clone(), status: res.status().as_u16(), location: head("location").filter(|_| res.status().is_redirection()), challenge: head("cf-mitigated").is_some(), body: vec![] };
         while let Some(chunk) = res.chunk().await.map_err(|e| e.without_url()).with_context(|| format!("{} cut off the answer", self.name))? {

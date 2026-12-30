@@ -286,35 +286,6 @@ impl App {
         Ok(None)
     }
 
-    /// A notification is an extra, its failure stops nothing.
-    pub(crate) async fn notify(&self, s: &Settings, note: Note, text: &str) {
-        let level = if ["failed", "does not work", "stuck"].iter().any(|w| text.contains(w)) { Level::Error } else { Level::Info };
-        self.store.say(level, "Downloads", text).await;
-        self.tell(s, note, text).await;
-    }
-
-    /// Sends a notification to Discord if this kind is turned on.
-    pub(crate) async fn tell(&self, s: &Settings, note: Note, text: &str) {
-        if s.tells(note) && let Err(e) = self.discord(s, text).await {
-            self.store.trouble("Discord", &e).await;
-        }
-    }
-
-    pub async fn discord(&self, s: &Settings, text: &str) -> Result<()> {
-        if s.discord_webhook.is_empty() {
-            bail!("The Discord webhook is not set up");
-        }
-        let text = crate::lang::tr(s.lang(), text);
-        let body = serde_json::json!({"username": "Ransackarr", "content": text, "allowed_mentions": {"parse": []}});
-        let client = reqwest::Client::builder().timeout(Duration::from_secs(15)).build()?;
-        // The webhook address is secret and must not get into an error.
-        let res = client.post(&s.discord_webhook).json(&body).send().await.map_err(|e| e.without_url())?;
-        if !res.status().is_success() {
-            bail!("Discord returned status {}", res.status().as_u16());
-        }
-        Ok(())
-    }
-
     /// Goes through the latest releases and picks what the library is missing.
     pub async fn rss(&self) -> Result<usize> {
         let _doing = doing("Checking the latest releases");

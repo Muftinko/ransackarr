@@ -4,6 +4,8 @@
 - Statistics: plays over time, by day of the week and by hour, the most played movies and series.
 - Playing now shows whether the file is sent directly or converted, from what to what, the bit rate, and whether the graphics card helps.
 - Statistics show which titles have to be converted most often. Neither the viewer nor the device is stored.
+- Notifications can also go to Telegram, ntfy and e-mail, not only to Discord.
+- A tracker can no longer lead the server into the home network through a domain name. An address you entered yourself works as before.
 
 ## 1.2.0 (2026-12-30)
 - Movies, series and episodes show when they were last watched and how many times, read from Plex and Jellyfin. Who watched is not stored.

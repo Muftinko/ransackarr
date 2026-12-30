@@ -4,6 +4,7 @@
 pub mod catalog;
 pub mod client;
 mod filters;
+mod guard;
 pub mod parse;
 mod template;
 pub mod time;

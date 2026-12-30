@@ -157,7 +157,7 @@ async fn cloudflare_and_torznab() {
 #[test]
 fn foreign_addresses() {
     let t = Tracker::new(1, "X", def(), "https://x.eu/torrent", &json!({}), Options::default(), Net::default()).unwrap();
-    for bad in ["http://10.0.0.10/x", "http://localhost/x", "http://[::1]/", "file:///etc/passwd", "http://nas.local/"] {
+    for bad in ["http://10.0.0.10/x", "http://localhost/x", "http://[::1]/", "file:///etc/passwd", "http://nas.local/", "http://nas.local./", "http://localhost./", "http://10.0.0.10./"] {
         assert!(t.join(&t.base, bad).is_err(), "{bad}");
     }
     assert_eq!(t.join(&t.base, "a?b=1").unwrap().as_str(), "https://x.eu/torrent/a?b=1");
@@ -216,4 +216,29 @@ fn sign_in_stays_encrypted() {
     assert_eq!(join(&safe, "http://t.example/a?b=1"), "https://t.example/a?b=1");
     assert_eq!(join(&safe, "http://other.example/a"), "http://other.example/a");
     assert_eq!(join(&plain, "http://t.example/a"), "http://t.example/a");
+}
+
+#[test]
+fn home_addresses() {
+    use super::super::guard::inside;
+    for bad in ["127.0.0.1", "10.0.0.1", "192.168.0.1", "172.20.0.1", "169.254.169.254", "100.64.0.1", "0.0.0.0", "::1", "::", "fd00::1", "fe80::1", "::ffff:10.0.0.1", "64:ff9b::a00:1", "2002:a00:1::1"] {
+        assert!(inside(bad.parse().unwrap()), "{bad}");
+    }
+    for good in ["1.1.1.1", "100.128.0.1", "172.32.0.1", "2606:4700::1111", "::ffff:1.1.1.1", "64:ff9b::101:101"] {
+        assert!(!inside(good.parse().unwrap()), "{good}");
+    }
+}
+
+/// `localhost` stands for a public looking name that leads home.
+#[tokio::test]
+async fn names_leading_home() {
+    use reqwest::dns::Resolve;
+    let guard = super::super::guard::Guard { entered: vec!["127.0.0.1".into()] };
+    assert!(guard.resolve("localhost".parse().unwrap()).await.is_err());
+    let port = Url::parse(&serve(Router::new().route("/torrent/", get(|| async { "ok" }))).await).unwrap().port().unwrap();
+    let make = |url: &str| Tracker::new(1, "X", def(), url, &json!({}), Options::default(), Net::default()).unwrap();
+    let go = async |t: &Tracker| t.raw(&mut State::default(), &t.request(&Value::Null, Url::parse(&format!("http://localhost:{port}/torrent/")).unwrap(), vec![], vec![], "&")).await.map(|p| p.status);
+    // The address the user entered works even at home, the same name from somebody else does not.
+    assert_eq!(go(&make(&format!("http://localhost:{port}/torrent"))).await.unwrap(), 200);
+    assert_eq!(go(&make("https://x.eu/")).await.unwrap_err().to_string(), "The tracker points to a forbidden address");
 }

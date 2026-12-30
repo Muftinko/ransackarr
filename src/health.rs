@@ -251,7 +251,7 @@ impl App {
         for i in out.iter().filter(|i| i.state == State::Bad && !old.contains_key(&i.key)) {
             let text = format!("{}: {}", i.name, i.text);
             self.store.say(Level::Error, "Status", &text).await;
-            // A full disk and a bad backup are serious and go to Discord too. Services tend to be unavailable only for a while.
+            // A full disk and a bad backup are serious and are sent as notifications too. Services tend to be unavailable only for a while.
             if i.key == "downloads" || i.key.starts_with("disk ") {
                 self.tell(&s, Note::Space, &text).await;
             } else if i.key.starts_with("backup") {

@@ -842,7 +842,6 @@ Welcome ⇒ Benvenuto
 What is new ⇒ Novità
 What is new since version ⇒ Novità dalla versione
 What is scored ⇒ Cosa dà punti
-What is sent to Discord ⇒ Cosa viene inviato a Discord
 What to monitor ⇒ Cosa seguire
 What to search for ⇒ Cosa cercare
 What to send ⇒ Cosa inviare
@@ -976,6 +975,25 @@ Converted titles ⇒ Titoli convertiti
 because of subtitles ⇒ a causa dei sottotitoli
 Nothing recorded in this period yet. ⇒ In questo periodo non è ancora stato registrato nulla.
 Servers do not keep these details, Ransackarr notes them down while something is playing. ⇒ I server non conservano questi dettagli, Ransackarr li annota durante la riproduzione.
+Turn off ⇒ Disattiva
+Turned off ⇒ Disattivato
+Telegram, ntfy, e-mail and Discord ⇒ Telegram, ntfy, e-mail e Discord
+Create a bot with @BotFather in Telegram, copy its token here and write the bot any message. The chat is then found by itself. ⇒ Crea un bot con @BotFather in Telegram, copia qui il suo token e scrivi al bot un messaggio qualsiasi. La chat viene poi trovata da sola.
+Bot token ⇒ Token del bot
+Chat number ⇒ Numero della chat
+Found by itself after a message to the bot ⇒ Si trova da solo dopo un messaggio al bot
+Notifications on a phone without an account, from ntfy.sh or your own server. Choose a topic nobody can guess, whoever knows it can read it. ⇒ Notifiche sul telefono senza account, da ntfy.sh o dal tuo server. Scegli un argomento che nessuno possa indovinare, chi lo conosce può leggerlo.
+Address with the topic ⇒ Indirizzo con l’argomento
+Sent through your mail server. Gmail and similar services need an app password, not the usual one. ⇒ Inviata tramite il tuo server di posta. Gmail e servizi simili richiedono una password per le app, non quella abituale.
+Mail server ⇒ Server di posta
+Port ⇒ Porta
+Encryption ⇒ Crittografia
+None, only without a password ⇒ Nessuna, solo senza password
+Username ⇒ Nome utente
+From ⇒ Da
+To ⇒ A
+Create a webhook in the channel settings under Integrations. ⇒ Crea un webhook nelle impostazioni del canale, in Integrazioni.
+E-mail ⇒ E-mail
 [server]
 Someone is watching it right now, try again when they finish ⇒ Qualcuno lo sta guardando, riprova quando ha finito
 Saving waits until someone finishes watching: {} ⇒ Il salvataggio attende la fine della visione: {}
@@ -1574,3 +1592,25 @@ You have {} in folder {}. Ransackarr does not move files between library folders
 {}: title {} could not be added: {} ⇒ {}: impossibile aggiungere il titolo {}: {}
 {}: too little disk space, not downloading {} ⇒ {}: poco spazio sul disco, {} non viene scaricato
 {}: waiting for a better version than {} ⇒ {}: si attende una versione migliore di {}
+Message sent, the chat is {} ⇒ Messaggio inviato, la chat è {}
+Discord does not answer ⇒ Discord non risponde
+The Telegram bot token is missing ⇒ Manca il token del bot Telegram
+Telegram does not answer ⇒ Telegram non risponde
+Telegram does not know this bot token ⇒ Telegram non conosce questo token del bot
+Telegram refused the message: {} ⇒ Telegram ha rifiutato il messaggio: {}
+The Telegram chat is not chosen ⇒ La chat di Telegram non è scelta
+Write any message to your bot in Telegram first, then try again ⇒ Scrivi prima un messaggio qualsiasi al tuo bot in Telegram, poi riprova
+The ntfy address is not set up ⇒ L’indirizzo ntfy non è impostato
+ntfy does not answer ⇒ ntfy non risponde
+ntfy refused access, check the token ⇒ ntfy ha rifiutato l’accesso, controlla il token
+ntfy returned status {} ⇒ ntfy ha restituito lo stato {}
+The e-mail address is not valid ⇒ L’indirizzo e-mail non è valido
+The mail server is not set up ⇒ Il server di posta non è impostato
+The mail server refused the message: {} ⇒ Il server di posta ha rifiutato il messaggio: {}
+An encrypted connection to the mail server failed, check the port and encryption ⇒ La connessione crittografata al server di posta è fallita, controlla porta e crittografia
+The mail server does not answer, check the address, port and encryption ⇒ Il server di posta non risponde, controlla indirizzo, porta e crittografia
+The Telegram bot token is not valid, it looks like 123456:ABC… ⇒ Il token del bot Telegram non è valido, ha l’aspetto di 123456:ABC…
+The ntfy address must contain the topic too, for example https://ntfy.sh/my-topic ⇒ L’indirizzo ntfy deve contenere anche l’argomento, per esempio https://ntfy.sh/my-topic
+Unknown encryption of e-mail ⇒ Crittografia dell’e-mail sconosciuta
+The mail server address is not valid, enter only its name without http:// ⇒ L’indirizzo del server di posta non è valido, inserisci solo il nome senza http://
+A password is never sent without encryption, choose STARTTLS or TLS ⇒ Una password non viene mai inviata senza crittografia, scegli STARTTLS o TLS

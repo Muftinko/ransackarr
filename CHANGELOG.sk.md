@@ -4,6 +4,8 @@
 - Štatistiky: prehratia v čase, podľa dňa v týždni a podľa hodiny, najprehrávanejšie filmy a seriály.
 - Práve sa prehráva ukazuje, či súbor ide priamo alebo sa prekódováva, z čoho na čo, dátový tok a či pomáha grafická karta.
 - Štatistiky ukazujú, ktoré tituly sa musia prekódovávať najčastejšie. Divák ani zariadenie sa neukladajú.
+- Oznámenia môžu chodiť aj na Telegram, ntfy a e-mail, nielen na Discord.
+- Tracker už nemôže zaviesť server do domácej siete ani cez doménové meno. Adresa, ktorú si zadáš ty, funguje ako doteraz.
 
 ## 1.2.0 (2026-12-30)
 - Pri filmoch, seriáloch a epizódach je vidieť, kedy sa naposledy pozerali a koľkokrát. Číta sa to z Plexu a Jellyfinu a kto pozeral, sa neukladá.
