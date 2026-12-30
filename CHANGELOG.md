@@ -6,7 +6,7 @@
 - Clean up: titles nobody has watched for a long time, the largest first. You decide what to delete, files go to the trash. Settings, Library.
 - Episode rows have more room on a phone.
 - A file somebody is watching right now is not replaced, moved, renamed or deleted. A finished download waits for them.
-- Overview shows what is playing now.
+- Overview shows what is playing now, with the current time and the length.
 - Disk check: added titles leave the list one by one, fast clicks wait for their turn instead of failing, and suggestions are there for every folder, not only the first 40.
 - Disk check warns when the year of the chosen title does not match the folder.
 - Cast and crew photos are larger and no longer cut off.

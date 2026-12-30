@@ -172,12 +172,24 @@
     const disk = (i) => i.key.startsWith('disk') || i.key === 'downloads', tracker = (i) => i.key.startsWith('tracker') || i.key === 'prowlarr', own = (i) => ['queue', 'backup', 'version'].includes(i.key);
     return h`<p class="strong" role="status">${bad ? `Not working: ${bad}` : warn ? 'Everything is running' : 'Everything is fine'}${warn > 0 && `, to look at: ${warn}`}</p><div class="cards">${group('Disks', health.items.filter(disk))}${group('Services', health.items.filter((i) => !disk(i) && !tracker(i) && !own(i)))}${group('Searching', health.items.filter(tracker))}${group('Ransackarr', health.items.filter(own))}</div>`;
   };
+  const clock = (s, long) => { const two = (n) => String(n).padStart(2, '0'), hours = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return (long ? hours + ':' + two(m) : m) + ':' + two(Math.floor(s) % 60); };
+  const playTime = (at, length) => length > 0 ? clock(at, length >= 3600) + ' / ' + clock(length, length >= 3600) : clock(at, at >= 3600);
+  // Between two questions to Plex the time runs here.
+  let playingNow = [], playingFrom = 0;
+  const tickPlaying = () => $('playing')?.querySelectorAll('.playing').forEach((row, i) => {
+    const p = playingNow[i];
+    if (!p || p.paused) return;
+    const at = p.at + (Date.now() - playingFrom) / 1000, now = p.length > 0 ? Math.min(at, p.length) : at;
+    row.querySelector('.time').textContent = playTime(now, p.length);
+    if (p.length > 0) row.querySelector('.bar i').style.width = now / p.length * 100 + '%';
+  });
   // What is playing now. It is asked separately, so that a slow Plex does not hold the page.
   const loadPlaying = async () => {
     if (!$('playing')) return;
     let l = [];
     try { l = await fetch('/api/playing').then((r) => r.ok ? r.json() : []); } catch { /* the server is restarting */ }
-    if ($('playing')) $('playing').innerHTML = h`${l.length > 0 && h`<section class="card block"><h2>Playing now</h2>${l.map((p) => h`<div class="rel"><div class="grow"><a class="strong" href="#${p.kind === 'movie' ? T('movie') : 'show'}-${p.id}">${p.title}</a><div class="small sub">${join(p.part && ep(p.part[0], p.part[1]), `${p.percent}%`, p.paused && 'paused')}</div><div class="bar" style="margin:8px 0"><i style="width:${p.percent}%"></i></div></div></div>`)}</section>`}`;
+    if ($('playing')) $('playing').innerHTML = h`${l.length > 0 && h`<section class="card block"><h2>Playing now</h2>${l.map((p) => h`<div class="rel playing"><div class="grow"><a class="strong" href="#${p.kind === 'movie' ? T('movie') : 'show'}-${p.id}">${p.title}</a><div class="small sub">${p.part && ep(p.part[0], p.part[1]) + ', '}<span class="time">${playTime(p.at, p.length)}</span>${p.paused && h`, <span>paused</span>`}</div>${p.length > 0 && h`<div class="bar" style="margin:8px 0"><i style="width:${p.at / p.length * 100}%"></i></div>`}</div></div>`)}</section>`}`;
+    playingNow = l; playingFrom = Date.now();
   };
   const loadHealth = async () => { cache.delete('health'); try { health = await api('health'); } catch (e) { health = { error: e.message }; } if ($('health')) $('health').innerHTML = healthView(); };
   const REASON = { daily: 'automatic', manual: T('manual'), update: 'before an update', restore: 'before a restore' };
@@ -1079,7 +1091,8 @@
       else if (beat === null) beat = p.at;
     } catch { /* the server is restarting, it is tried again */ } finally { busy = false; }
   };
-  setInterval(pulse, 3000); setInterval(() => { if (!document.hidden) loadPlaying(); }, 20000); setTimeout(pulse, 300);
+  setInterval(pulse, 3000); setInterval(() => { if (!document.hidden) loadPlaying(); }, 20000);
+  setInterval(() => { if (!document.hidden) tickPlaying(); }, 1000); setTimeout(pulse, 300);
   // Every step of the history has a number. On return it restores the position on the page.
   const PARENT = { cleanup: 'settings', movie: 'movies', collection: 'collections', show: 'series', addmovie: 'search', addshow: 'search' };
   const spots = new Map();

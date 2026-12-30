@@ -6,7 +6,7 @@
 - Upratanie: tituly, ktoré dlho nikto nepozeral, od najväčších. O mazaní rozhoduješ ty a súbory idú do koša. Nastavenia, Knižnica.
 - Riadky epizód majú na telefóne viac miesta.
 - Súbor, ktorý niekto práve pozerá, sa nenahradí, nepresunie, nepremenuje ani nezmaže. Stiahnutá verzia počká, kým dopozerá.
-- Prehľad ukazuje, čo sa práve prehráva.
+- Prehľad ukazuje, čo sa práve prehráva, aj s časom a dĺžkou.
 - Kontrola disku: pridané tituly postupne miznú zo zoznamu, rýchle klikanie čaká v poradí a neskončí chybou. Návrhy má každý priečinok, nielen prvých 40.
 - Kontrola disku upozorní, keď rok vybraného titulu nesedí s priečinkom.
 - Fotky hercov a tvorcov sú väčšie a neorezané.

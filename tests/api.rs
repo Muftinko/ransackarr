@@ -1756,8 +1756,8 @@ async fn cleanup_suggestions() {
 #[tokio::test]
 async fn watched_files_are_protected() {
     let w: Shared = Arc::new(std::sync::Mutex::new(World { film: "105", sessions: vec![
-        json!({"type": "movie", "ratingKey": "105", "viewOffset": 300, "duration": 1000, "User": {"title": "Somebody"}, "Player": {"state": "paused"}}),
-        json!({"type": "episode", "ratingKey": "1", "grandparentRatingKey": "200", "parentIndex": 1, "index": 2, "viewOffset": 10, "duration": 40, "Player": {"state": "playing"}}),
+        json!({"type": "movie", "ratingKey": "105", "viewOffset": 300_000, "duration": 1_000_000, "User": {"title": "Somebody"}, "Player": {"state": "paused"}}),
+        json!({"type": "episode", "ratingKey": "1", "grandparentRatingKey": "200", "parentIndex": 1, "index": 2, "viewOffset": 10_000, "duration": 40_000, "Player": {"state": "playing"}}),
         json!({"type": "track", "ratingKey": "9"}),
     ], ..Default::default() }));
     let (a, _) = synced_app(&w).await;
@@ -1767,7 +1767,7 @@ async fn watched_files_are_protected() {
     }
     let go = async |m: &str, p: &str, b: Value| send(a.clone(), "10.0.0.2", ask(m, p, b)).await;
     let (_, now) = go("GET", "/api/playing", Value::Null).await;
-    assert_eq!(now, json!([{"kind": "movie", "id": 50, "part": null, "title": "Five", "percent": 30, "paused": true}, {"kind": "series", "id": 60, "part": [1, 2], "title": "Eight", "percent": 25, "paused": false}]));
+    assert_eq!(now, json!([{"kind": "movie", "id": 50, "part": null, "title": "Five", "at": 300, "length": 1000, "paused": true}, {"kind": "series", "id": 60, "part": [1, 2], "title": "Eight", "at": 10, "length": 40, "paused": false}]));
 
     let refused = |r: (u16, Value)| r.1["error"].as_str().is_some_and(|e| e.contains("watching"));
     let files = json!({"what": "files"});

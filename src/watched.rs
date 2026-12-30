@@ -154,7 +154,9 @@ pub struct Playing {
     pub id: i64,
     pub part: Option<(i64, i64)>,
     pub title: String,
-    pub percent: i64,
+    /// The position and the length in seconds, the length is 0 when it is not known.
+    pub at: i64,
+    pub length: i64,
     pub paused: bool,
 }
 
@@ -171,12 +173,12 @@ impl App {
         }
         let titles = self.local_titles(list.iter().map(|(p, kind, ids, _)| (p.title.clone(), *kind, ids.clone())).collect()).await?;
         let mut out: Vec<Playing> = vec![];
-        for (p, _, _, (percent, paused)) in list {
+        for (p, _, _, (at, length, paused)) in list {
             let Some(&(kind, id)) = titles.get(&p.title) else { continue };
             let sql = if kind == Kind::Movie { "SELECT coalesce(local_title, title) FROM movie m LEFT JOIN meta ON meta.kind = 'movie' AND meta.tmdb_id = m.tmdb_id WHERE id = ?" }
                 else { "SELECT coalesce(local_title, title) FROM series s LEFT JOIN meta ON meta.kind = 'series' AND meta.tmdb_id = s.tmdb_id WHERE id = ?" };
             let title = sqlx::query_scalar(sql).bind(id).fetch_one(&self.store.db).await?;
-            out.push(Playing { kind, id, part: p.part, title, percent, paused });
+            out.push(Playing { kind, id, part: p.part, title, at, length, paused });
         }
         Ok(out)
     }

@@ -245,3 +245,4 @@ form>div[data-for]{display:grid;gap:12px}
 @media(max-width:960px){#foot{display:none}}
 /* Two buttons beside a text leave it no room on a phone, they go under it. */
 @media(max-width:600px){.row:has(>button){flex-wrap:wrap;gap:6px 16px}.row:has(>button)>:nth-child(2){flex:1 1 calc(100% - 100px)}.row>div+button{margin-left:100px}}
+.time{font-variant-numeric:tabular-nums}
