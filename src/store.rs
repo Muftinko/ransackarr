@@ -263,6 +263,8 @@ pub struct MovieCard {
     release_date: Option<String>,
     released: bool,
     queued: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    seen: Option<i64>,
 }
 
 #[derive(Serialize, sqlx::FromRow)]
@@ -313,6 +315,8 @@ pub struct Series {
     want_dub: Option<bool>,
     follow: Option<String>,
     added: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    seen: Option<i64>,
 }
 
 #[derive(Serialize, sqlx::FromRow)]

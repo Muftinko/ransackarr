@@ -8,7 +8,8 @@ impl Store {
             "SELECT id, m.tmdb_id, title, local_title, year, poster, fanart, monitored, file IS NOT NULL AS has_file, quality, added,
                size + (SELECT coalesce(sum(v.size), 0) FROM movie_version v WHERE v.movie_id = m.id) AS size, release_date,
                release_date IS NULL OR release_date <= strftime('%Y-%m-%dT%H:%M:%SZ','now') AS released,
-               EXISTS (SELECT 1 FROM download d WHERE d.movie_id = m.id) AS queued
+               EXISTS (SELECT 1 FROM download d WHERE d.movie_id = m.id) AS queued,
+               (SELECT max(at) FROM play p WHERE p.movie_id = m.id) AS seen
              FROM movie m LEFT JOIN meta ON meta.kind = 'movie' AND meta.tmdb_id = m.tmdb_id ORDER BY title COLLATE NOCASE",
         )
         .fetch_all(&self.db)
@@ -21,12 +22,12 @@ impl Store {
     }
 
     pub async fn series(&self) -> Result<Vec<Series>> {
-        Ok(sqlx::query_as("SELECT s.*, local_title, json_extract(meta.body, '$.fanart') art FROM series s LEFT JOIN meta ON meta.kind = 'series' AND meta.tmdb_id = s.tmdb_id
+        Ok(sqlx::query_as("SELECT s.*, local_title, json_extract(meta.body, '$.fanart') art, (SELECT max(at) FROM play p WHERE p.series_id = s.id) AS seen FROM series s LEFT JOIN meta ON meta.kind = 'series' AND meta.tmdb_id = s.tmdb_id
              ORDER BY title COLLATE NOCASE").fetch_all(&self.db).await?)
     }
 
     pub async fn series_one(&self, id: i64) -> Result<Option<Series>> {
-        Ok(sqlx::query_as("SELECT s.*, local_title, json_extract(meta.body, '$.fanart') art FROM series s LEFT JOIN meta ON meta.kind = 'series' AND meta.tmdb_id = s.tmdb_id
+        Ok(sqlx::query_as("SELECT s.*, local_title, json_extract(meta.body, '$.fanart') art, (SELECT max(at) FROM play p WHERE p.series_id = s.id) AS seen FROM series s LEFT JOIN meta ON meta.kind = 'series' AND meta.tmdb_id = s.tmdb_id
              WHERE s.id = ?").bind(id).fetch_optional(&self.db).await?)
     }
 

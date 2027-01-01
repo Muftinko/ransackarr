@@ -24,6 +24,9 @@ pub struct Media {
     pub hdr: Vec<String>,
     pub audio: Vec<Track>,
     pub subtitles: Vec<String>,
+    /// True when the file contains bitmap subtitles (PGS, VOBSUB, DVB) that often require transcoding.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub image_subtitles: bool,
 }
 
 #[derive(Debug, Default, Clone, PartialEq, Serialize, Deserialize)]
@@ -78,6 +81,9 @@ fn media_from(v: &Value) -> Option<Media> {
                 m.audio.push(Track { language: tag(s), codec: short(name) + atmos, channels });
             }
             "subtitle" if m.subtitles.len() < 80 => {
+                if ["hdmv_pgs_subtitle", "dvd_subtitle", "dvb_subtitle", "xsub"].contains(&codec) {
+                    m.image_subtitles = true;
+                }
                 let l = tag(s);
                 if !m.subtitles.contains(&l) {
                     m.subtitles.push(l);
@@ -373,9 +379,9 @@ mod tests {
             {"codec_type": "audio", "codec_name": "truehd", "profile": "Dolby TrueHD + Dolby Atmos", "channels": 8, "tags": {"language": "eng"}},
             {"codec_type": "audio", "codec_name": "dts", "profile": "DTS-HD MA", "channels": 6, "tags": {"language": "cze"}},
             {"codec_type": "audio", "codec_name": "ac3", "channels": 2, "tags": {"language": "und"}},
-            {"codec_type": "subtitle", "tags": {"language": "slo"}}, {"codec_type": "subtitle", "tags": {"language": "slo"}}, {"codec_type": "subtitle", "tags": {"language": "jpn"}}]});
+            {"codec_type": "subtitle", "codec_name": "subrip", "tags": {"language": "slo"}}, {"codec_type": "subtitle", "codec_name": "hdmv_pgs_subtitle", "tags": {"language": "slo"}}, {"codec_type": "subtitle", "tags": {"language": "jpn"}}]});
         let m = media_from(&v).unwrap();
-        assert_eq!((m.resolution(), m.seconds, m.video.as_deref(), m.bits), (Some(2160), 7265, Some("HEVC"), Some(10)));
+        assert_eq!((m.resolution(), m.seconds, m.video.as_deref(), m.bits, m.image_subtitles), (Some(2160), 7265, Some("HEVC"), Some(10), true));
         assert_eq!((m.hdr, m.subtitles), (vec!["Dolby Vision".to_string(), "HDR10".into()], vec!["sk".to_string(), "jpn".into()]));
         let audio: Vec<_> = m.audio.iter().map(|t| format!("{}|{}|{}", t.language, t.codec, t.channels)).collect();
         assert_eq!(audio, ["en|TrueHD Atmos|7.1", "cs|DTS-HD MA|5.1", "|Dolby Digital|2.0"]);

@@ -1013,6 +1013,9 @@ episode without a size limit ⇒ Episode ohne Größenlimit
 Titles and old seasons nobody has watched or downloaded for a long time, the largest first. Nothing is deleted by itself. ⇒ Titel und alte Staffeln, die lange niemand gesehen oder geladen hat, die größten zuerst. Nichts wird von selbst gelöscht.
 Never watched ⇒ Nie gesehen
 
+Last watched ⇒ Zuletzt gesehen
+Includes image subtitles, may cause conversion ⇒ Enthält Bilduntertitel, kann eine Umwandlung auslösen
+
 [server]
 Someone is watching it right now, try again when they finish ⇒ Jemand sieht es gerade an, versuche es danach noch einmal
 Saving waits until someone finishes watching: {} ⇒ Das Speichern wartet, bis jemand fertig geschaut hat: {}

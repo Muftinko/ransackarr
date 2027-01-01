@@ -113,7 +113,7 @@
   // The real contents of the file by ffprobe.
   const track = (l) => l ? LANG[l] || l : 'language not stated';
   const videoText = (v) => join(v.width > 0 && `${v.width} × ${v.height}`, v.video, v.bits > 8 && v.bits + ' bit', v.hdr.join(' + '));
-  const fileInfo = (v) => v && h`${fact('Video', videoText(v))}${fact('Audio', v.audio.length > 0 && v.audio.map((t) => h`<div>${join(track(t.language), [t.codec, t.channels].filter(Boolean).join(' '))}</div>`))}${fact('Subtitles in the file', v.subtitles.map(track).join(', '))}${fact('Length', v.seconds > 59 && Math.round(v.seconds / 60) + ' min')}`;
+  const fileInfo = (v) => v && h`${fact('Video', videoText(v))}${fact('Audio', v.audio.length > 0 && v.audio.map((t) => h`<div>${join(track(t.language), [t.codec, t.channels].filter(Boolean).join(' '))}</div>`))}${fact('Subtitles in the file', v.subtitles.length > 0 && h`${v.subtitles.map(track).join(', ')}${v.image_subtitles && h`<div class="small sub">Includes image subtitles, may cause conversion</div>`}`)}${fact('Length', v.seconds > 59 && Math.round(v.seconds / 60) + ' min')}`;
   const change = (kind, m) => h`<form class="opts" data-change="${kind}/${m.id}"><label>Quality<select name="quality">${choices(QUALITY, m.want_quality || 'any')}</select></label><label class="check"><input type="checkbox" name="dub"${m.want_dub && new Html(' checked')}>Require audio: ${heard()}</label>${kind === 'series' && h`<label>Monitor <select name="follow"><option value="">${m.follow ? 'Selected episodes' : 'Custom selection'}</option>${choices(FOLLOW, m.follow)}</select></label>`}<span class="small sub" role="status"></span></form>`;
   // The bar of a detail, modelled on Radarr and Sonarr.
   const tools = (kind, m) => [h`<button class="pill" data-fresh="${kind}/${m.id}">Refresh and scan</button>`, !m.file && h`<button class="pill" data-seek="${kind}/${m.id}">${kind === 'movie' ? 'Search for the movie' : 'Search missing'}</button>`, kind === 'movie' && finder(m), watch(kind, m), h`<button class="pill" data-names="${kind}/${m.id}" data-title="${m.title}">Rename preview</button>`, h`<button class="pill" data-files="${kind}/${m.id}" data-title="${m.title}">Manage files</button>`, h`<button class="pill" data-delete="${kind}/${m.id}" data-title="${m.title}">Delete</button>`];
@@ -308,7 +308,7 @@
   };
 
   // The order in the library, separate for movies and series. Without a choice the alphabet from the server stays.
-  const SORT = { title: 'By name', year: 'Newest release', added: 'Recently added', size: 'Largest' };
+  const SORT = { title: 'By name', year: 'Newest release', added: 'Recently added', seen: 'Last watched', size: 'Largest' };
   const sortOf = (kind) => { const s = store.get('sort-' + kind); return SORT[s] ? s : 'title'; };
   const sorter = (kind) => h`<select data-sortby="${kind}" aria-label="Sort">${choices(SORT, sortOf(kind))}</select>`;
   const sorted = (list, kind) => {
@@ -394,7 +394,7 @@
     if (!$('win').open) $('win').showModal();
   };
   const fill = async (form) => {
-    const out = form.querySelector('[role=status]'), b = form.querySelector('button'), data = new FormData(form), ids = data.getAll('movie').map(Number), bad = [];
+    const out = form.querySelector('[role=status]'), b = form.querySelector('button'), data = new FormData(form), ids = data.getAll('film').map(Number), bad = [];
     if (!ids.length) { out.className = 'small no'; out.textContent = 'Pick at least one movie'; return; }
     b.disabled = true; out.className = 'small sub';
     for (const [i, id] of ids.entries()) {
