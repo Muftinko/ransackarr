@@ -1003,6 +1003,14 @@ Applies to trackers without their own seeding goal. Meeting either ratio or hour
 Really stop finished? ⇒ Fertige wirklich stoppen?
 Finished torrents deleted ⇒ Fertige Torrents gelöscht
 
+Max movie size in GB ⇒ Max. Filmgröße in GB
+Max episode size in GB ⇒ Max. Episodengröße in GB
+Leave empty to use the general size limit. Enter 0 for no limit. ⇒ Leer lassen für das allgemeine Limit. 0 eingeben für kein Limit.
+max movie ⇒ max. Film
+movie without a size limit ⇒ Film ohne Größenlimit
+max episode ⇒ max. Episode
+episode without a size limit ⇒ Episode ohne Größenlimit
+
 [server]
 Someone is watching it right now, try again when they finish ⇒ Jemand sieht es gerade an, versuche es danach noch einmal
 Saving waits until someone finishes watching: {} ⇒ Das Speichern wartet, bis jemand fertig geschaut hat: {}

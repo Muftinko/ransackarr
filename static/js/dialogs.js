@@ -424,7 +424,7 @@
     const order = [...p.allowed, ...d.tiers.map((t) => t[0]).filter((t) => !p.allowed.includes(t))];
     opened++;
     $('wintitle').textContent = id ? 'Edit profile' : 'New profile'; $('winsub').textContent = '';
-    $('winbody').innerHTML = h`<form id="profile" data-id="${id}"><div class="fields"><label class="field">Name<input name="name" value="${p.name}" maxlength="40" autocomplete="off" required></label><label class="field">Cutoff, no upgrades beyond it<select name="cutoff">${choices(name, p.cutoff)}</select></label><label class="field">Minimum points from scoring<input name="min_score" type="number" step="1" value="${p.min_score}"></label></div>
+    $('winbody').innerHTML = h`<form id="profile" data-id="${id}"><div class="fields"><label class="field">Name<input name="name" value="${p.name}" maxlength="40" autocomplete="off" required></label><label class="field">Cutoff, no upgrades beyond it<select name="cutoff">${choices(name, p.cutoff)}</select></label><label class="field">Minimum points from scoring<input name="min_score" type="number" step="1" value="${p.min_score}"></label><label class="field">Max movie size in GB<input name="max_movie_gb" type="number" min="0" step="any" value="${p.max_movie_gb ?? ''}" placeholder="from settings"></label><label class="field">Max episode size in GB<input name="max_episode_gb" type="number" min="0" step="any" value="${p.max_episode_gb ?? ''}" placeholder="from settings"></label><p class="small sub wide">Leave empty to use the general size limit. Enter 0 for no limit.</p></div>
       <h3 class="dayline">Allowed qualities, best on top</h3><div id="tiers">${order.map((t) => h`<div class="tier" data-tier="${t}"><label class="check grow"><input type="checkbox"${p.allowed.includes(t) && new Html(' checked')}>${name[t]}</label><button type="button" class="link" data-move="-1" aria-label="Shift ${name[t]} up">↑</button><button type="button" class="link" data-move="1" aria-label="Shift ${name[t]} down">↓</button></div>`)}</div>
       <div class="acts tools"><button class="pill blue">Save</button></div><p class="small" role="status"></p></form>`;
     if (!$('win').open) $('win').showModal();
@@ -432,7 +432,8 @@
   const putProfiles = async (list) => { await send('PUT', 'profiles', list); await loadProfiles(); };
   const saveProfile = async (f) => {
     const out = f.querySelector('[role=status]'), all = (await api('profiles')).profiles, allowed = [...f.querySelectorAll('.tier')].filter((x) => x.querySelector('input').checked).map((x) => x.dataset.tier);
-    const p = { id: f.dataset.id || 'p' + Date.now().toString(36), name: f.elements.namedItem('name').value.trim(), allowed, cutoff: f.elements.namedItem('cutoff').value, min_score: Math.round(Number(f.elements.namedItem('min_score').value)) };
+    const optNum = (k) => { const v = f.elements.namedItem(k).value.trim(); return v === '' ? undefined : Number(v); };
+    const p = { id: f.dataset.id || 'p' + Date.now().toString(36), name: f.elements.namedItem('name').value.trim(), allowed, cutoff: f.elements.namedItem('cutoff').value, min_score: Math.round(Number(f.elements.namedItem('min_score').value)), max_movie_gb: optNum('max_movie_gb'), max_episode_gb: optNum('max_episode_gb') };
     try { await putProfiles(f.dataset.id ? all.map((x) => x.id === p.id ? p : x) : [...all, p]); $('win').close(); toast('Profile saved'); show(true); } catch (e) { out.className = 'small no'; out.textContent = e.message; }
   };
   const openList = async (id) => {

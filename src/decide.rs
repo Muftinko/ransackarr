@@ -156,7 +156,11 @@ pub fn decide(found: &Found, r: &Release, hit: Option<(i64, Confidence)>, t: &Ta
     if found.seeders < found.min_seeders.unwrap_or(s.min_seeders) {
         no.push(if found.seeders == 0 { "No seeders".into() } else { format!("Only {} seeders", found.seeders) });
     }
-    let limit = if series { s.max_episode_gb } else { s.max_movie_gb };
+    let limit = if series {
+        t.profile.as_ref().and_then(|p| p.max_episode_gb).unwrap_or(s.max_episode_gb)
+    } else {
+        t.profile.as_ref().and_then(|p| p.max_movie_gb).unwrap_or(s.max_movie_gb)
+    };
     if limit > 0.0 && size_gb > limit * parts as f64 {
         no.push(format!("Larger than {} GB", limit * parts as f64));
     }
@@ -213,6 +217,18 @@ mod tests {
     }
     fn run(f: &Found, t: &Target, s: &Settings) -> Decision {
         decide(f, &parse(f), Some((t.id, Confidence::Certain)), t, s, false)
+    }
+
+    #[test]
+    fn profile_size_limits() {
+        let s = Settings { max_movie_gb: 60.0, max_episode_gb: 15.0, ..ours() };
+        let mut t = movie();
+        t.profile.as_mut().unwrap().max_movie_gb = Some(10.0);
+        assert!(run(&found("Inside Out (2015)(CZ)[1080p]", 9.5, 10), &t, &s).accepted);
+        assert_eq!(run(&found("Inside Out (2015)(CZ)[1080p]", 12.0, 10), &t, &s).rejections, ["Larger than 10 GB"]);
+        // Zero on a profile lifts the global limit for that profile.
+        t.profile.as_mut().unwrap().max_movie_gb = Some(0.0);
+        assert!(run(&found("Inside Out (2015)(CZ)[1080p]", 75.0, 10), &t, &s).accepted);
     }
 
     #[test]

@@ -856,7 +856,13 @@ async fn deleting_profiles_and_lists() {
     list.push(json!({"id": "moj", "name": "Môj", "allowed": ["1080-web"], "cutoff": "2160-web"}));
     assert_eq!(go("PUT", "/api/profiles".into(), json!(list)).await.0, 502);
     list[3]["cutoff"] = json!("1080-web");
+    list[3]["max_movie_gb"] = json!(-5);
+    assert_eq!(go("PUT", "/api/profiles".into(), json!(list)).await.0, 502);
+    list[3]["max_movie_gb"] = json!(15);
+    list[3]["max_episode_gb"] = json!(4.5);
     assert_eq!(go("PUT", "/api/profiles".into(), json!(list)).await.0, 204);
+    let saved = &go("GET", "/api/profiles".into(), json!({})).await.1["profiles"][3];
+    assert_eq!((&saved["max_movie_gb"], &saved["max_episode_gb"]), (&json!(15.0), &json!(4.5)));
     assert_ne!(go("POST", "/api/add".into(), json!({"kind": "movie", "tmdb_id": 5, "quality": "neznamy", "dub": true})).await.0, 201);
 
     // A list adds a new title once, a broken title does not stop it.

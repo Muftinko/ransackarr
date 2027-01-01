@@ -1003,6 +1003,14 @@ Applies to trackers without their own seeding goal. Meeting either ratio or hour
 Really stop finished? ⇒ ¿Seguro que quieres detener los completados?
 Finished torrents deleted ⇒ Torrents completados eliminados
 
+Max movie size in GB ⇒ Tamaño máx. de película en GB
+Max episode size in GB ⇒ Tamaño máx. de episodio en GB
+Leave empty to use the general size limit. Enter 0 for no limit. ⇒ Déjalo vacío para usar el límite general. Escribe 0 para sin límite.
+max movie ⇒ película máx.
+movie without a size limit ⇒ película sin límite de tamaño
+max episode ⇒ episodio máx.
+episode without a size limit ⇒ episodio sin límite de tamaño
+
 [server]
 Someone is watching it right now, try again when they finish ⇒ Alguien lo está viendo ahora, inténtalo cuando termine
 Saving waits until someone finishes watching: {} ⇒ El guardado espera a que alguien termine de ver: {}

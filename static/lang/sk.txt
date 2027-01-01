@@ -1003,6 +1003,14 @@ Applies to trackers without their own seeding goal. Meeting either ratio or hour
 Really stop finished? ⇒ Naozaj zastaviť splnené?
 Finished torrents deleted ⇒ Splnené torrenty zmazané
 
+Max movie size in GB ⇒ Max. veľkosť filmu v GB
+Max episode size in GB ⇒ Max. veľkosť epizódy v GB
+Leave empty to use the general size limit. Enter 0 for no limit. ⇒ Prázdne pole použije všeobecný limit. Zadaj 0 pre bez limitu.
+max movie ⇒ max. film
+movie without a size limit ⇒ film bez limitu veľkosti
+max episode ⇒ max. epizóda
+episode without a size limit ⇒ epizóda bez limitu veľkosti
+
 [server]
 Someone is watching it right now, try again when they finish ⇒ Niekto to práve pozerá, skús to znova, keď dopozerá
 Saving waits until someone finishes watching: {} ⇒ Uloženie čaká, kým niekto dopozerá: {}

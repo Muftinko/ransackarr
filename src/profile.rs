@@ -51,6 +51,12 @@ pub struct Profile {
     /// The least points from the rules.
     #[serde(default)]
     pub min_score: i64,
+    /// Largest movie in GB for this profile. `None` uses the global setting, `Some(0.0)` removes the limit.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub max_movie_gb: Option<f64>,
+    /// Largest episode in GB for this profile. `None` uses the global setting, `Some(0.0)` removes the limit.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub max_episode_gb: Option<f64>,
 }
 
 impl Profile {
@@ -85,7 +91,7 @@ impl Profile {
 
 pub fn builtin() -> Vec<Profile> {
     let make = |id: &str, name: &str, cutoff: &str| Profile {
-        id: id.into(), name: name.into(), cutoff: cutoff.into(), min_score: 0,
+        id: id.into(), name: name.into(), cutoff: cutoff.into(), min_score: 0, max_movie_gb: None, max_episode_gb: None,
         allowed: TIERS.iter().map(|t| t.0.to_string()).filter(|t| id == "any" || t.starts_with(&id[..4])).collect(),
     };
     vec![make("any", "Any", "2160-web"), make("1080p", "1080p", "1080-web"), make("2160p", "4K", "2160-web")]
@@ -153,6 +159,9 @@ impl Store {
             ensure!(!p.allowed.is_empty(), "{}: pick at least one quality", p.name);
             let known = p.allowed.iter().all(|a| TIERS.iter().any(|t| t.0 == a)) && p.allowed.iter().collect::<HashSet<_>>().len() == p.allowed.len();
             ensure!(known && p.allowed.contains(&p.cutoff), "{}: the cutoff must be one of the allowed qualities", p.name);
+            for limit in [p.max_movie_gb, p.max_episode_gb].into_iter().flatten() {
+                ensure!(limit.is_finite() && (0.0..=100_000.0).contains(&limit), "The value must not be negative or too large");
+            }
         }
         let used: Vec<String> = sqlx::query_scalar("SELECT DISTINCT want_quality FROM (SELECT want_quality FROM movie UNION ALL SELECT want_quality FROM series) WHERE want_quality IS NOT NULL").fetch_all(&self.db).await?;
         let lists = self.lists().await?;
