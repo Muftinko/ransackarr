@@ -4,7 +4,13 @@
 use serde_json::Value;
 use std::{collections::HashMap, sync::{LazyLock, OnceLock}};
 
-const APP: &str = include_str!("../static/app.js");
+const APP: &str = concat!(
+    include_str!("../static/js/core.js"),
+    include_str!("../static/js/dialogs.js"),
+    include_str!("../static/js/views.js"),
+    include_str!("../static/js/settings.js"),
+    include_str!("../static/js/events.js"),
+);
 const INDEX: &str = include_str!("../static/index.html");
 
 type Pair = (&'static str, &'static str);
