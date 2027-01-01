@@ -929,7 +929,6 @@ Suggest again ⇒ Wieder vorschlagen
 last watched on ⇒ zuletzt angesehen am
 never watched ⇒ nie angesehen
 downloaded on ⇒ heruntergeladen am
-Titles nobody has watched or downloaded for a long time, the largest first. Nothing is deleted by itself. ⇒ Titel, die lange niemand angesehen oder heruntergeladen hat, die größten zuerst. Nichts wird von selbst gelöscht.
 Not watched for ⇒ Nicht angesehen seit
 months: ⇒ Monate:
 The watching history begins on ⇒ Der Wiedergabeverlauf beginnt am
@@ -1010,6 +1009,9 @@ max movie ⇒ max. Film
 movie without a size limit ⇒ Film ohne Größenlimit
 max episode ⇒ max. Episode
 episode without a size limit ⇒ Episode ohne Größenlimit
+
+Titles and old seasons nobody has watched or downloaded for a long time, the largest first. Nothing is deleted by itself. ⇒ Titel und alte Staffeln, die lange niemand gesehen oder geladen hat, die größten zuerst. Nichts wird von selbst gelöscht.
+Never watched ⇒ Nie gesehen
 
 [server]
 Someone is watching it right now, try again when they finish ⇒ Jemand sieht es gerade an, versuche es danach noch einmal

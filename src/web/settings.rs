@@ -32,6 +32,14 @@ pub(super) async fn unkeep(State(app): State<App>, Path((kind, id)): Path<(Kind,
     done(app.keep(kind, id, false).await)
 }
 
+pub(super) async fn keep_season(State(app): State<App>, Path((id, season)): Path<(i64, i64)>) -> Api {
+    done(app.keep_season(id, season, true).await)
+}
+
+pub(super) async fn unkeep_season(State(app): State<App>, Path((id, season)): Path<(i64, i64)>) -> Api {
+    done(app.keep_season(id, season, false).await)
+}
+
 pub(super) async fn pulse(State(app): State<App>) -> Api {
     Ok(Json(app.pulse().await?).into_response())
 }

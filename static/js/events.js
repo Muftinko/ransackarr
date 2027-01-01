@@ -177,6 +177,7 @@
     if (on('allow')) work('Allowing…', send('DELETE', 'excluded/' + b.dataset.allow), () => 'Allowed');
     if (on('fill')) openFill(b.dataset.fill);
     if (on('collections')) { filter['#collections'] = b.dataset.collections; show(true); }
+    if (on('cleanup')) { filter['#cleanup'] = b.dataset.cleanup; show(true); }
     if (on('sync')) syncDo(b.dataset.sync, b);
     if (on('mute')) act(send('PUT', 'settings', { discord: { discord_webhook: '' }, telegram: { telegram_token: '', telegram_chat: '' }, ntfy: { ntfy_url: '', ntfy_token: '' }, mail: { mail_host: '', mail_password: '' } }[b.dataset.mute]).then(() => show(true)), () => 'Turned off');
     if (on('noproxy')) act(send('PUT', 'settings', { proxy_url: '' }).then(() => show(true)), () => 'Cancelled');

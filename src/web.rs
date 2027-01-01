@@ -152,6 +152,7 @@ pub fn router(app: App) -> Router {
         .route("/api/stats", get(settings::stats))
         .route("/api/cleanup", get(settings::cleanup))
         .route("/api/cleanup/{kind}/{id}", put(settings::keep).delete(settings::unkeep))
+        .route("/api/cleanup/series/{id}/{season}", put(settings::keep_season).delete(settings::unkeep_season))
         .route("/api/trash", get(library::trash).delete(library::empty_trash))
         .route("/api/trash/{kind}/{id}", post(library::restore).delete(library::erase))
         .route("/api/seeding", delete(downloads::stop_done_seeding))

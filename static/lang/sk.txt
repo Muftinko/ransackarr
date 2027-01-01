@@ -929,7 +929,6 @@ Suggest again ⇒ Znova navrhovať
 last watched on ⇒ naposledy pozerané
 never watched ⇒ nikdy nepozerané
 downloaded on ⇒ stiahnuté
-Titles nobody has watched or downloaded for a long time, the largest first. Nothing is deleted by itself. ⇒ Tituly, ktoré dlho nikto nepozeral ani nestiahol, od najväčších. Samo sa nič nezmaže.
 Not watched for ⇒ Nepozerané aspoň
 months: ⇒ mesiace:
 The watching history begins on ⇒ História pozerania sa začína
@@ -1010,6 +1009,9 @@ max movie ⇒ max. film
 movie without a size limit ⇒ film bez limitu veľkosti
 max episode ⇒ max. epizóda
 episode without a size limit ⇒ epizóda bez limitu veľkosti
+
+Titles and old seasons nobody has watched or downloaded for a long time, the largest first. Nothing is deleted by itself. ⇒ Tituly a staré série, ktoré nikto dlho nepozeral ani nesťahoval, najväčšie navrchu. Nič sa nemaže samo.
+Never watched ⇒ Nikdy nepozreté
 
 [server]
 Someone is watching it right now, try again when they finish ⇒ Niekto to práve pozerá, skús to znova, keď dopozerá

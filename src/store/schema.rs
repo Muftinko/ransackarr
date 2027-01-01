@@ -262,8 +262,20 @@ PRAGMA user_version = 22;
 COMMIT;
 ";
 
+/// Seasons the user wants to keep out of cleanup suggestions.
+const V23: &str = "
+BEGIN;
+CREATE TABLE kept_season (
+  series_id INTEGER NOT NULL REFERENCES series(id) ON DELETE CASCADE,
+  season INTEGER NOT NULL,
+  PRIMARY KEY (series_id, season)
+) WITHOUT ROWID;
+PRAGMA user_version = 23;
+COMMIT;
+";
+
 /// The steps that create the current database. The order is the version number, a finished step never changes.
-pub(super) const STEPS: [&str; 22] = [SCHEMA, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20, V21, V22];
+pub(super) const STEPS: [&str; 23] = [SCHEMA, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20, V21, V22, V23];
 
 /// The number of the latest schema.
 pub const SCHEMA_VERSION: i64 = STEPS.len() as i64;

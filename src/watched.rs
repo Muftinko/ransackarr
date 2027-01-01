@@ -168,11 +168,13 @@ impl App {
     }
 }
 
-/// A title nobody has watched for a long time.
+/// A title or season nobody has watched for a long time.
 #[derive(Debug, Serialize, sqlx::FromRow)]
 pub struct Idle {
     kind: String,
     id: i64,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    season: Option<i64>,
     title: String,
     year: Option<i64>,
     size: i64,
@@ -194,7 +196,7 @@ pub struct Cleanup {
 const FRESH: &str = "('downloadFolderImported', 'versionAdded', 'fileRestored')";
 
 impl App {
-    /// Titles with files that were neither watched nor downloaded for the chosen number of months, the largest first.
+    /// Titles and old seasons with files that were neither watched nor downloaded for the chosen number of months, the largest first.
     /// Those the user wants to keep are marked. `None` when the history was not loaded yet.
     pub async fn cleanup(&self) -> Result<Option<Cleanup>> {
         let s = Settings::load(&self.store).await?;
@@ -202,17 +204,34 @@ impl App {
             return Ok(None);
         }
         let months = s.idle_months;
+        let span = format!("-{months} months");
         let part = |kind: &str, table: &str, size: &str| format!(
-            "SELECT '{kind}' kind, t.id, coalesce(meta.local_title, t.title) title, t.year, {size} size,
+            "SELECT '{kind}' kind, t.id, NULL season, coalesce(meta.local_title, t.title) title, t.year, {size} size,
                (SELECT count(*) FROM play WHERE {kind}_id = t.id) count, (SELECT max(at) FROM play WHERE {kind}_id = t.id) last,
                max(coalesce(CAST(strftime('%s', t.added) AS INTEGER), 0), coalesce((SELECT max(CAST(strftime('%s', date) AS INTEGER)) FROM history WHERE {kind}_id = t.id AND event IN {FRESH}), 0)) fresh,
                EXISTS (SELECT 1 FROM kept WHERE {kind}_id = t.id) kept
              FROM {table} t LEFT JOIN meta ON meta.kind = '{kind}' AND meta.tmdb_id = t.tmdb_id
              WHERE NOT EXISTS (SELECT 1 FROM download WHERE {kind}_id = t.id)");
-        let sql = format!("SELECT * FROM ({} UNION ALL {}) WHERE size > 0 AND max(fresh, coalesce(last, 0)) < CAST(strftime('%s', 'now', ?) AS INTEGER) ORDER BY size DESC, title",
+        let whole_sql = format!("SELECT * FROM ({} UNION ALL {}) WHERE size > 0 AND max(fresh, coalesce(last, 0)) < CAST(strftime('%s', 'now', ?) AS INTEGER)",
             part("movie", "movie", "coalesce(t.size, 0) + (SELECT coalesce(sum(size), 0) FROM movie_version WHERE movie_id = t.id)"),
             part("series", "series", "(SELECT coalesce(sum(size), 0) FROM episode WHERE series_id = t.id)"));
-        let titles = sqlx::query_as(sqlx::AssertSqlSafe(sql)).bind(format!("-{months} months")).fetch_all(&self.store.db).await?;
+        let mut titles: Vec<Idle> = sqlx::query_as(sqlx::AssertSqlSafe(whole_sql)).bind(&span).fetch_all(&self.store.db).await?;
+        let idle_series: HashSet<i64> = titles.iter().filter(|t| t.kind == "series").map(|t| t.id).collect();
+        // For active series, suggest individual seasons that have gone unwatched for long enough.
+        let season_sql = format!(
+            "SELECT * FROM (
+               SELECT 'series' kind, t.id, e.season season, coalesce(meta.local_title, t.title) title, t.year, coalesce(sum(e.size), 0) size,
+                 (SELECT count(*) FROM play WHERE series_id = t.id AND season = e.season) count,
+                 (SELECT max(at) FROM play WHERE series_id = t.id AND season = e.season) last,
+                 max(coalesce(CAST(strftime('%s', t.added) AS INTEGER), 0), coalesce((SELECT max(CAST(strftime('%s', date) AS INTEGER)) FROM history WHERE series_id = t.id AND season = e.season AND event IN {FRESH}), 0)) fresh,
+                 EXISTS (SELECT 1 FROM kept WHERE series_id = t.id) OR EXISTS (SELECT 1 FROM kept_season WHERE series_id = t.id AND season = e.season) kept
+               FROM episode e JOIN series t ON t.id = e.series_id LEFT JOIN meta ON meta.kind = 'series' AND meta.tmdb_id = t.tmdb_id
+               WHERE e.file IS NOT NULL AND NOT EXISTS (SELECT 1 FROM download d WHERE d.series_id = t.id AND (d.season IS NULL OR d.season = e.season))
+               GROUP BY t.id, e.season
+             ) WHERE size > 0 AND max(fresh, coalesce(last, 0)) < CAST(strftime('%s', 'now', ?) AS INTEGER)");
+        let seasons: Vec<Idle> = sqlx::query_as(sqlx::AssertSqlSafe(season_sql)).bind(&span).fetch_all(&self.store.db).await?;
+        titles.extend(seasons.into_iter().filter(|x| !idle_series.contains(&x.id)));
+        titles.sort_by(|a, b| b.size.cmp(&a.size).then_with(|| a.title.cmp(&b.title)).then_with(|| a.season.cmp(&b.season)));
         let since = sqlx::query_scalar("SELECT min(at) FROM play").fetch_one(&self.store.db).await?;
         Ok(Some(Cleanup { months, since, titles }))
     }
@@ -222,6 +241,13 @@ impl App {
         let column = if kind == Kind::Movie { "movie_id" } else { "series_id" };
         let sql = if on { format!("INSERT OR IGNORE INTO kept ({column}) VALUES (?)") } else { format!("DELETE FROM kept WHERE {column} = ?") };
         sqlx::query(sqlx::AssertSqlSafe(sql)).bind(id).execute(&self.store.db).await?;
+        Ok(())
+    }
+
+    /// A kept season is no longer suggested.
+    pub async fn keep_season(&self, id: i64, season: i64, on: bool) -> Result<()> {
+        let sql = if on { "INSERT OR IGNORE INTO kept_season (series_id, season) VALUES (?, ?)" } else { "DELETE FROM kept_season WHERE series_id = ? AND season = ?" };
+        sqlx::query(sql).bind(id).bind(season).execute(&self.store.db).await?;
         Ok(())
     }
 }

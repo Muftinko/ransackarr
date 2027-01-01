@@ -1918,26 +1918,33 @@ async fn cleanup_suggestions() {
         sqlx::query("INSERT INTO movie (id, tmdb_id, title, monitored, path, file, size, added) VALUES (?1, ?1, 'M' || ?1, 1, 'M' || ?1, 'f', ?2, strftime('%Y-%m-%dT%H:%M:%SZ', ?3, 'unixepoch'))")
             .bind(id).bind(size).bind(ago(days)).execute(&store.db).await.unwrap();
     }
-    sqlx::query("INSERT INTO series (id, tmdb_id, title, monitored, path, added) VALUES (7, 7, 'S7', 1, 'S7', '2020-01-01T00:00:00Z')").execute(&store.db).await.unwrap();
-    sqlx::query("INSERT INTO episode (series_id, season, number, monitored, file, size) VALUES (7, 1, 1, 1, 'a', 40), (7, 1, 2, 1, 'b', 45)").execute(&store.db).await.unwrap();
+    sqlx::query("INSERT INTO series (id, tmdb_id, title, monitored, path, added) VALUES (7, 7, 'S7', 1, 'S7', '2020-01-01T00:00:00Z'), (8, 8, 'S8', 1, 'S8', '2020-01-01T00:00:00Z')").execute(&store.db).await.unwrap();
+    sqlx::query("INSERT INTO episode (series_id, season, number, monitored, file, size) VALUES (7, 1, 1, 1, 'a', 40), (7, 1, 2, 1, 'b', 45), (8, 1, 1, 1, 'c', 50), (8, 2, 1, 1, 'd', 60)").execute(&store.db).await.unwrap();
     sqlx::query("INSERT INTO movie_version (movie_id, file, size) VALUES (1, 'g', 5)").execute(&store.db).await.unwrap();
-    sqlx::query("INSERT INTO play (id, movie_id, series_id, season, episode, at) VALUES ('a', 2, NULL, NULL, NULL, ?1), ('b', NULL, 7, 1, 1, ?2)").bind(ago(10)).bind(ago(300)).execute(&store.db).await.unwrap();
+    sqlx::query("INSERT INTO play (id, movie_id, series_id, season, episode, at) VALUES ('a', 2, NULL, NULL, NULL, ?1), ('b', NULL, 7, 1, 1, ?2), ('c', NULL, 8, 2, 1, ?1)").bind(ago(10)).bind(ago(300)).execute(&store.db).await.unwrap();
     sqlx::query("INSERT INTO history (origin, movie_id, event, name, date) VALUES ('app', 5, 'downloadFolderImported', 'x', strftime('%Y-%m-%dT%H:%M:%SZ', ?, 'unixepoch')), ('app', 1, 'fileFound', 'x', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))").bind(ago(3)).execute(&store.db).await.unwrap();
     sqlx::query("INSERT INTO download (hash, name, movie_id) VALUES ('h', 'n', 6)").execute(&store.db).await.unwrap();
 
-    let names = |c: &Value| c["titles"].as_array().unwrap().iter().map(|t| (t["title"].as_str().unwrap().to_string(), t["size"].as_i64().unwrap(), t["kept"].as_bool().unwrap())).collect::<Vec<_>>();
+    let names = |c: &Value| c["titles"].as_array().unwrap().iter().map(|t| (t["title"].as_str().unwrap().to_string(), t["season"].as_i64(), t["size"].as_i64().unwrap(), t["kept"].as_bool().unwrap())).collect::<Vec<_>>();
     let (_, c) = go("GET", "/api/cleanup", Value::Null).await;
-    assert_eq!(names(&c), [("S7".into(), 85, false), ("M1".into(), 15, false)]);
-    assert_eq!((&c["months"], &c["since"], &c["titles"][0]["count"], &c["titles"][1]["last"]), (&json!(6), &json!(ago(300)), &json!(1), &Value::Null));
+    // S7 is wholly idle (no separate seasons), S8 has active S2 so only idle S1 is suggested, M1 is an idle movie.
+    assert_eq!(names(&c), [("S7".into(), None, 85, false), ("S8".into(), Some(1), 50, false), ("M1".into(), None, 15, false)]);
+    assert_eq!((&c["months"], &c["since"], &c["titles"][0]["count"], &c["titles"][2]["last"]), (&json!(6), &json!(ago(300)), &json!(1), &Value::Null));
 
     assert_eq!(go("PUT", "/api/cleanup/movie/1", Value::Null).await.0, 204);
-    assert_eq!(names(&go("GET", "/api/cleanup", Value::Null).await.1)[1], ("M1".into(), 15, true));
+    assert_eq!(names(&go("GET", "/api/cleanup", Value::Null).await.1)[2], ("M1".into(), None, 15, true));
     assert_eq!(go("DELETE", "/api/cleanup/movie/1", Value::Null).await.0, 204);
-    assert_eq!(names(&go("GET", "/api/cleanup", Value::Null).await.1)[1], ("M1".into(), 15, false));
+    assert_eq!(names(&go("GET", "/api/cleanup", Value::Null).await.1)[2], ("M1".into(), None, 15, false));
+
+    // Keeping and unkeeping an individual season of an active series.
+    assert_eq!(go("PUT", "/api/cleanup/series/8/1", Value::Null).await.0, 204);
+    assert_eq!(names(&go("GET", "/api/cleanup", Value::Null).await.1)[1], ("S8".into(), Some(1), 50, true));
+    assert_eq!(go("DELETE", "/api/cleanup/series/8/1", Value::Null).await.0, 204);
+    assert_eq!(names(&go("GET", "/api/cleanup", Value::Null).await.1)[1], ("S8".into(), Some(1), 50, false));
 
     assert_eq!(go("PUT", "/api/settings", json!({"idle_months": 0})).await.0, 400);
     assert_eq!(go("PUT", "/api/settings", json!({"idle_months": 12})).await.0, 200);
-    assert_eq!(names(&go("GET", "/api/cleanup", Value::Null).await.1), [("M1".into(), 15, false)]);
+    assert_eq!(names(&go("GET", "/api/cleanup", Value::Null).await.1), [("S8".into(), Some(1), 50, false), ("M1".into(), None, 15, false)]);
 }
 
 fn without_how(mut v: Value) -> Value {
@@ -2465,7 +2472,7 @@ async fn older_installation_keeps_its_languages() {
     let path = dir.join("old.db");
     let store = Store::open_file(&path).await.unwrap();
     sqlx::query("INSERT OR REPLACE INTO setting (key, value) VALUES ('settings', '{\"min_seeders\": 3}')").execute(&store.db).await.unwrap();
-    sqlx::query("DROP TABLE play; DROP TABLE kept; DROP TABLE stream; PRAGMA user_version = 19").execute(&store.db).await.unwrap();
+    sqlx::query("DROP TABLE play; DROP TABLE kept; DROP TABLE kept_season; DROP TABLE stream; PRAGMA user_version = 19").execute(&store.db).await.unwrap();
     store.db.close().await;
     let store = Store::open_file(&path).await.unwrap();
     let s = ransackarr::settings::Settings::load(&store).await.unwrap();
