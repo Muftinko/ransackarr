@@ -137,7 +137,7 @@ impl Store {
                 return d.movie_id == Some(t.id);
             }
             let theirs: Vec<u16> = serde_json::from_str(&d.episodes).unwrap_or_default();
-            d.series_id == Some(t.id) && d.season == t.season
+            d.series_id == Some(t.id) && (d.season.is_none() || t.season.is_none() || d.season == t.season)
                 && (theirs.is_empty() || episodes.is_empty() || theirs.iter().any(|e| episodes.contains(e)))
         }))
     }

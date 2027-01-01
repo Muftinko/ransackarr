@@ -35,7 +35,7 @@ impl Store {
     pub async fn seasons(&self) -> Result<Vec<Season>> {
         Ok(sqlx::query_as(
             "SELECT series_id, season, count(*) total, count(file) have, sum(file IS NULL AND monitored) wanted, coalesce(sum(size), 0) size,
-               EXISTS (SELECT 1 FROM download d WHERE d.series_id = episode.series_id AND d.season = episode.season) AS queued FROM episode
+               EXISTS (SELECT 1 FROM download d WHERE d.series_id = episode.series_id AND (d.season IS NULL OR d.season = episode.season)) AS queued FROM episode
              WHERE season > 0 AND (file IS NOT NULL OR air_date <= strftime('%Y-%m-%dT%H:%M:%SZ','now'))
              GROUP BY series_id, season ORDER BY series_id, season",
         )
@@ -46,7 +46,7 @@ impl Store {
     pub async fn episodes(&self, series: i64) -> Result<Vec<Episode>> {
         Ok(sqlx::query_as(
             "SELECT season, number, title, air_date, monitored, file IS NOT NULL AS has_file, quality, languages, file, size,
-               EXISTS (SELECT 1 FROM download d WHERE d.series_id = e.series_id AND d.season = e.season
+               EXISTS (SELECT 1 FROM download d WHERE d.series_id = e.series_id AND (d.season IS NULL OR d.season = e.season)
                  AND (d.episodes = '[]' OR e.number IN (SELECT value FROM json_each(d.episodes)))) AS queued,
                (SELECT max(at) FROM play p WHERE p.series_id = e.series_id AND p.season = e.season AND p.episode = e.number) AS seen
              FROM episode e WHERE series_id = ? ORDER BY season DESC, number",

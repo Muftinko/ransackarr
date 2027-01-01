@@ -225,9 +225,13 @@ impl App {
 
     /// Sends a release to the torrent client.
     pub async fn grab(&self, id: u64, seed: Option<bool>) -> Result<()> {
-        let (found, target) = self.cached(id).await?;
+        let (found, mut target) = self.cached(id).await?;
         let s = Settings::load(&self.store).await?;
         let r = decide::parse(&found);
+        // A multi-season pack spans more than one season.
+        if r.seasons.len() > 1 {
+            target.season = None;
+        }
         // A single episode is recorded exactly, a pack only as a season.
         let episode = if r.episodes.len() == 1 { Some(i64::from(r.episodes[0])) } else { None };
         let client = self.qbit(&s).await?;
@@ -298,7 +302,7 @@ impl App {
                 seen += 1;
                 let r = decide::parse(&f);
                 let Some((id, _)) = matcher::find(&r, &library) else { continue };
-                let season = r.seasons.first().map(|s| i64::from(*s));
+                let season = if r.seasons.len() > 1 { None } else { r.seasons.first().map(|s| i64::from(*s)) };
                 let Some(t) = self.store.target(kind, id, season, None, Scope::Wanted).await? else { continue };
                 let c = self.judge(f, &t, &library, &settings, &blocked).await;
                 let slot = (id, season, r.episodes.clone());

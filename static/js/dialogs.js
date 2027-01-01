@@ -1,7 +1,7 @@
   const loadHealth = async () => { cache.delete('health'); try { health = await api('health'); } catch (e) { health = { error: e.message }; } if ($('health')) $('health').innerHTML = healthView(); };
   const REASON = { daily: 'automatic', manual: T('manual'), update: 'before an update', restore: 'before a restore' };
   const address = (name, value) => h`<label class="field wide">${name}<input class="address" readonly value="${value}"></label>`;
-  const finder = (m) => h`<button class="pill" data-find='${JSON.stringify({ kind: 'movie', id: m.id, all: !!m.file })}'>Interactive search</button>`;
+  const finder = (kind, m, all) => h`<button class="pill" data-find='${JSON.stringify({ kind, id: m.id, all: !!all })}'>Interactive search</button>`;
   const fact = (name, value) => value && h`<div class="row"><span>${name}</span><div>${value}</div></div>`;
   // What is in the library now: a movie, one episode or a summary of a season.
   const mine = (files) => {
@@ -23,7 +23,7 @@
       cache.delete(key);
       const d = await api(key);
       if (me !== opened) return;
-      const files = d.movie ? [d.movie].filter((m) => m.file) : d.episodes.filter((e) => e.file && e.season === what.season && (what.episode == null || e.number === what.episode));
+      const files = d.movie ? [d.movie].filter((m) => m.file) : d.episodes.filter((e) => e.file && (what.season == null || e.season === what.season) && (what.episode == null || e.number === what.episode));
       $('winsub').textContent = join((d.movie || d.series).title, ep(what.season, what.episode));
       now = mine(files);
       put(h`${now}<p class="sub" role="status">Searching the tracker…</p>`);
@@ -116,7 +116,7 @@
   const fileInfo = (v) => v && h`${fact('Video', videoText(v))}${fact('Audio', v.audio.length > 0 && v.audio.map((t) => h`<div>${join(track(t.language), [t.codec, t.channels].filter(Boolean).join(' '))}</div>`))}${fact('Subtitles in the file', v.subtitles.length > 0 && h`${v.subtitles.map(track).join(', ')}${v.image_subtitles && h`<div class="small sub">Includes image subtitles, may cause conversion</div>`}`)}${fact('Length', v.seconds > 59 && Math.round(v.seconds / 60) + ' min')}`;
   const change = (kind, m) => h`<form class="opts" data-change="${kind}/${m.id}"><label>Quality<select name="quality">${choices(QUALITY, m.want_quality || 'any')}</select></label><label class="check"><input type="checkbox" name="dub"${m.want_dub && new Html(' checked')}>Require audio: ${heard()}</label>${kind === 'series' && h`<label>Monitor <select name="follow"><option value="">${m.follow ? 'Selected episodes' : 'Custom selection'}</option>${choices(FOLLOW, m.follow)}</select></label>`}<span class="small sub" role="status"></span></form>`;
   // The bar of a detail, modelled on Radarr and Sonarr.
-  const tools = (kind, m) => [h`<button class="pill" data-fresh="${kind}/${m.id}">Refresh and scan</button>`, !m.file && h`<button class="pill" data-seek="${kind}/${m.id}">${kind === 'movie' ? 'Search for the movie' : 'Search missing'}</button>`, kind === 'movie' && finder(m), watch(kind, m), h`<button class="pill" data-names="${kind}/${m.id}" data-title="${m.title}">Rename preview</button>`, h`<button class="pill" data-files="${kind}/${m.id}" data-title="${m.title}">Manage files</button>`, h`<button class="pill" data-delete="${kind}/${m.id}" data-title="${m.title}">Delete</button>`];
+  const tools = (kind, m, all) => [h`<button class="pill" data-fresh="${kind}/${m.id}">Refresh and scan</button>`, !m.file && h`<button class="pill" data-seek="${kind}/${m.id}">${kind === 'movie' ? 'Search for the movie' : 'Search missing'}</button>`, finder(kind, m, all), watch(kind, m), h`<button class="pill" data-names="${kind}/${m.id}" data-title="${m.title}">Rename preview</button>`, h`<button class="pill" data-files="${kind}/${m.id}" data-title="${m.title}">Manage files</button>`, h`<button class="pill" data-delete="${kind}/${m.id}" data-title="${m.title}">Delete</button>`];
   const openWin = (title, sub, html) => { opened++; $('wintitle').textContent = title; $('winsub').textContent = sub; $('winbody').innerHTML = html; if (!$('win').open) $('win').showModal(); return opened; };
   const openNames = async (path, title) => {
     const me = openWin('Rename preview', title, h`<p class="sub" role="status">Loading…</p>`);

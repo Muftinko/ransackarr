@@ -45,26 +45,47 @@ impl Store {
             ..Target::default()
         };
         if kind == Kind::Series {
-            let Some(season) = season else { return Ok(None) };
-            let rows: Vec<(i64, bool, Option<String>, bool)> = sqlx::query_as(
-                "SELECT number, monitored, CASE WHEN file IS NULL THEN NULL ELSE coalesce(quality, '') END, coalesce(air_date <= strftime('%Y-%m-%dT%H:%M:%SZ','now'), 0)
-                 FROM episode WHERE series_id = ? AND season = ? ORDER BY number",
+            let all_rows: Vec<(i64, i64, bool, Option<String>, bool)> = sqlx::query_as(
+                "SELECT season, number, monitored, CASE WHEN file IS NULL THEN NULL ELSE coalesce(quality, '') END, coalesce(air_date <= strftime('%Y-%m-%dT%H:%M:%SZ','now'), 0)
+                 FROM episode WHERE series_id = ? ORDER BY season, number",
             )
             .bind(id)
-            .bind(season)
             .fetch_all(&self.db)
             .await?;
-            t.season = Some(season);
-            t.season_total = rows.len() as i64;
-            t.wanted = match episode {
-                Some(e) => vec![e],
-                None => rows.iter().filter(|(_, monitored, have, aired)| (browse && have.is_some()) || (poor(have) && *monitored) || (have.is_none() && *aired && (*monitored || !only_wanted))).map(|r| r.0).collect(),
+            let is_wanted = |monitored: bool, have: &Option<String>, aired: bool| {
+                (browse && have.is_some()) || (poor(have) && monitored) || (have.is_none() && aired && (monitored || !only_wanted))
             };
-            if t.wanted.is_empty() {
-                return Ok(None);
+            // Per-season totals for multi-season packs (aired regular seasons only).
+            let mut by_season: std::collections::BTreeMap<i64, (i64, i64)> = Default::default();
+            for &(s, _, monitored, ref have, aired) in &all_rows {
+                if s > 0 && (aired || have.is_some()) {
+                    let entry = by_season.entry(s).or_default();
+                    entry.1 += 1;
+                    if is_wanted(monitored, have, aired) {
+                        entry.0 += 1;
+                    }
+                }
             }
-            t.owned = rows.into_iter().filter_map(|r| Some((r.0, r.2?))).collect();
-            t.have = episode.and_then(|e| t.owned.iter().find(|o| o.0 == e)).map(|o| o.1.clone());
+            t.seasons = by_season.into_iter().map(|(s, (w, tot))| (s, w, tot)).collect();
+            if let Some(season) = season {
+                let rows: Vec<_> = all_rows.into_iter().filter(|r| r.0 == season).collect();
+                t.season = Some(season);
+                t.season_total = rows.len() as i64;
+                t.wanted = match episode {
+                    Some(e) => vec![e],
+                    None => rows.iter().filter(|r| is_wanted(r.2, &r.3, r.4)).map(|r| r.1).collect(),
+                };
+                if t.wanted.is_empty() {
+                    return Ok(None);
+                }
+                t.owned = rows.into_iter().filter_map(|r| Some((r.1, r.3?))).collect();
+                t.have = episode.and_then(|e| t.owned.iter().find(|o| o.0 == e)).map(|o| o.1.clone());
+            } else {
+                if t.seasons.is_empty() || (!browse && t.seasons.iter().all(|s| s.1 == 0)) {
+                    return Ok(None);
+                }
+                t.owned = all_rows.into_iter().filter_map(|r| Some((r.1, r.3?))).collect();
+            }
         }
         Ok(Some(t))
     }

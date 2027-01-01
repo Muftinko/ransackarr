@@ -25,6 +25,8 @@ pub struct Target {
     /// Missing episodes we are interested in.
     pub wanted: Vec<i64>,
     pub season_total: i64,
+    /// Per-season episode counts `(season, wanted, total)` for multi-season packs.
+    pub seasons: Vec<(i64, i64, i64)>,
     /// The quality of the file we already have.
     pub have: Option<String>,
     /// Browsing other versions: already having the title is no reason to reject.
@@ -103,20 +105,47 @@ pub fn decide(found: &Found, r: &Release, hit: Option<(i64, Confidence)>, t: &Ta
     // How many parts the release contains, the size is judged by that.
     let mut parts = 1;
     if series {
-        let season = t.season.unwrap_or(0);
-        if r.seasons.len() > 1 {
-            no.push("Several seasons at once".into());
-        } else if r.seasons.first().map(|n| i64::from(*n)) != Some(season) {
-            no.push("Another season".into());
-        } else if r.is_full_season() {
-            parts = t.season_total.max(1);
-            if (wanted.len() as i64) * 2 < t.season_total {
-                no.push("Whole season, you already have most of it".into());
+        let pack_counts = |seasons: &[u16]| {
+            seasons.iter().fold((0i64, 0i64), |(w, tot), &s| {
+                t.seasons.iter().find(|x| x.0 == i64::from(s)).map_or((w, tot), |x| (w + x.1, tot + x.2))
+            })
+        };
+        if let Some(season) = t.season {
+            if r.seasons.len() > 1 {
+                let (want, total) = pack_counts(&r.seasons);
+                if r.is_full_season() && total > 0 {
+                    parts = total;
+                }
+                if !r.is_full_season() || !r.seasons.iter().any(|s| i64::from(*s) == season) || total == 0 || (!t.browse && want * 2 < total) {
+                    no.push("Several seasons at once".into());
+                }
+            } else if r.seasons.first().map(|n| i64::from(*n)) != Some(season) {
+                no.push("Another season".into());
+            } else if r.is_full_season() {
+                parts = t.season_total.max(1);
+                if (wanted.len() as i64) * 2 < t.season_total {
+                    no.push("Whole season, you already have most of it".into());
+                }
+            } else {
+                parts = r.episodes.len().max(1) as i64;
+                if !r.episodes.iter().any(|e| wanted.contains(&i64::from(*e))) {
+                    no.push("Does not contain the wanted episode".into());
+                }
             }
         } else {
-            parts = r.episodes.len().max(1) as i64;
-            if !r.episodes.iter().any(|e| wanted.contains(&i64::from(*e))) {
-                no.push("Does not contain the wanted episode".into());
+            let (want, total) = pack_counts(&r.seasons);
+            if r.seasons.is_empty() || total == 0 {
+                no.push("Another season".into());
+            } else if r.is_full_season() {
+                parts = total.max(1);
+                if !t.browse && want * 2 < total {
+                    no.push("Whole season, you already have most of it".into());
+                }
+            } else {
+                parts = r.episodes.len().max(1) as i64;
+                if !t.browse && want == 0 {
+                    no.push("Does not contain the wanted episode".into());
+                }
             }
         }
     } else if r.is_series() {
@@ -180,7 +209,7 @@ pub fn decide(found: &Found, r: &Release, hit: Option<(i64, Confidence)>, t: &Ta
         - match r.source { Some("WEBRip") => 10, None if res > 0 => 30, _ => 0 };
     let audio: i64 = s.audio.iter().enumerate().filter(|(_, a)| r.audio.iter().any(|l| l == a) || (untagged && *a == "en")).map(|(i, _)| 30 - 5 * i as i64).sum();
     let preferred = s.preferred.iter().filter(|w| contains_word(&found.title, w)).count() as i64 * 50;
-    let pack = if series && r.is_full_season() && t.wanted.len() > 1 { 200 } else { 0 };
+    let pack = if series && r.is_full_season() && (t.wanted.len() > 1 || (t.season.is_none() && r.seasons.len() > 1)) { 200 } else { 0 };
     let score = base + bonus + audio + preferred + pack + found.seeders.min(50) / 2;
 
     let languages: Vec<_> = r.audio.iter().map(|l| parser::language_name(l)).collect();
@@ -265,6 +294,24 @@ mod tests {
         }
         assert_eq!(ok("Inside Out (2015)(CZ)[1080p]", 5.0, 0).rejections, ["No seeders"]);
         assert_eq!(ok("Inside Out (2015)(CZ)[1080p]", 0.05, 5).rejections, ["Suspiciously small file"]);
+    }
+
+    #[test]
+    fn multi_season_packs() {
+        let s = ours();
+        // Whole-series search: seasons 1-3 each have 10 missing episodes.
+        let mut t = Target { kind: Some(Kind::Series), id: 1, seasons: vec![(1, 10, 10), (2, 10, 10), (3, 10, 10)], runtime: Some(45), ..Default::default() };
+        assert!(run(&found("Show S01-S03 (CZ)[1080p]", 45.0, 10), &t, &s).accepted);
+        // Size limit scales by all 30 episodes (30 * 15 = 450 GB), so 45 GB is fine; 500 GB is too big.
+        assert_eq!(run(&found("Show S01-S03 (CZ)[1080p]", 500.0, 10), &t, &s).rejections, ["Larger than 450 GB"]);
+        // When searching season 1 while all 3 seasons are missing, S01-S03 is accepted too.
+        t.season = Some(1);
+        t.wanted = (1..=10).collect();
+        t.season_total = 10;
+        assert!(run(&found("Show S01-S03 (CZ)[1080p]", 45.0, 10), &t, &s).accepted);
+        // If most of S01-S03 is already owned (only S01 missing), S01-S03 is rejected.
+        t.seasons = vec![(1, 10, 10), (2, 0, 10), (3, 0, 10)];
+        assert_eq!(run(&found("Show S01-S03 (CZ)[1080p]", 45.0, 10), &t, &s).rejections, ["Several seasons at once"]);
     }
 
     #[test]

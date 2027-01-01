@@ -2531,3 +2531,33 @@ async fn auto_stop_seeding() {
     assert_eq!(left.len(), 1);
     assert_eq!(left[0].hash, "h3");
 }
+
+#[tokio::test]
+async fn multi_season_pack_search_and_queue() {
+    use axum::{Json, Router, routing::get as route};
+    let store = Store::memory().await.unwrap();
+    let prowlarr = serve(Router::new().route("/api/v1/search", route(|| async {
+        Json(json!([
+            {"protocol": "torrent", "guid": "g1", "title": "Dark.S01-S02.1080p.WEB-DL.H264-GRP", "indexer": "Test", "size": 12_000_000_000i64, "seeders": 25, "leechers": 2, "downloadUrl": "http://127.0.0.1/t.torrent"},
+            {"protocol": "torrent", "guid": "g2", "title": "Dark.S03.1080p.WEB-DL.H264-GRP", "indexer": "Test", "size": 6_000_000_000i64, "seeders": 25, "leechers": 2, "downloadUrl": "http://127.0.0.1/t2.torrent"},
+        ]))
+    }))).await;
+    let a = app(&store, None);
+    let go = async |m: &str, p: &str, b: Value| send(a.clone(), "10.0.0.2", ask(m, p, b)).await;
+    assert_eq!(go("PUT", "/api/settings", json!({"prowlarr_url": prowlarr, "prowlarr_api_key": "k"})).await.0, 200);
+    sqlx::query("INSERT INTO series (id, tmdb_id, title, monitored, path, want_quality, want_dub) VALUES (1, 10, 'Dark', 1, '/tv/Dark', '1080p', 0)").execute(&store.db).await.unwrap();
+    sqlx::query("INSERT INTO episode (series_id, season, number, air_date, monitored) VALUES (1, 1, 1, '2017-12-01', 1), (1, 1, 2, '2017-12-01', 1), (1, 2, 1, '2019-06-21', 1), (1, 2, 2, '2019-06-21', 1)").execute(&store.db).await.unwrap();
+
+    // Whole-series search accepts S01-S02 pack and rejects S03 (not in library).
+    let (status, list) = go("POST", "/api/releases", json!({"kind": "series", "id": 1})).await;
+    assert_eq!(status, 200);
+    let arr = list.as_array().unwrap();
+    assert_eq!(arr[0]["title"], "Dark.S01-S02.1080p.WEB-DL.H264-GRP");
+    assert_eq!(arr[0]["accepted"], true);
+    assert_eq!(arr[1]["accepted"], false);
+
+    // A multi-season download (season = NULL) marks both seasons as queued.
+    sqlx::query("INSERT INTO download (hash, name, series_id, season) VALUES ('pack1', 'Dark.S01-S02', 1, NULL)").execute(&store.db).await.unwrap();
+    let (_, show) = go("GET", "/api/series/1", Value::Null).await;
+    assert!(show["episodes"].as_array().unwrap().iter().all(|e| e["queued"] == true));
+}
