@@ -460,7 +460,6 @@ Newest release ⇒ Estrenos más recientes
 No ⇒ No
 No change ⇒ Sin cambios
 No collection is missing anything. ⇒ A ninguna colección le falta nada.
-no goal ⇒ sin objetivo
 no HDR ⇒ sin HDR
 no limit ⇒ sin límite
 No match ⇒ Sin coincidencias
@@ -994,6 +993,16 @@ From ⇒ De
 To ⇒ Para
 Create a webhook in the channel settings under Integrations. ⇒ Crea un webhook en los ajustes del canal, en Integraciones.
 E-mail ⇒ Correo
+Stop finished ( ⇒ Detener completados (
+These files are already in the library. Torrents that reach their seeding goal are stopped and deleted automatically. ⇒ Estos archivos ya están en la biblioteca. Los torrents que alcanzan su objetivo de compartido se detienen y eliminan automáticamente.
+Stop seeding after reaching the goal ⇒ Detener el compartido al alcanzar el objetivo
+Deletes the torrent and its downloaded files once the ratio or time is reached. The library stays. ⇒ Elimina el torrent y sus archivos descargados cuando se alcanza la proporción o el tiempo. La biblioteca se mantiene.
+Target seed ratio (0 = no goal) ⇒ Proporción objetivo de compartido (0 = sin objetivo)
+Or seed for hours (0 = no goal) ⇒ O compartir durante horas (0 = sin objetivo)
+Applies to trackers without their own seeding goal. Meeting either ratio or hours is enough. ⇒ Se aplica a trackers sin objetivo propio. Basta con cumplir la proporción o las horas.
+Really stop finished? ⇒ ¿Seguro que quieres detener los completados?
+Finished torrents deleted ⇒ Torrents completados eliminados
+
 [server]
 Someone is watching it right now, try again when they finish ⇒ Alguien lo está viendo ahora, inténtalo cuando termine
 Saving waits until someone finishes watching: {} ⇒ El guardado espera a que alguien termine de ver: {}
@@ -1614,3 +1623,4 @@ The ntfy address must contain the topic too, for example https://ntfy.sh/my-topi
 Unknown encryption of e-mail ⇒ Cifrado de correo desconocido
 The mail server address is not valid, enter only its name without http:// ⇒ La dirección del servidor de correo no es válida, introduce solo su nombre sin http://
 A password is never sent without encryption, choose STARTTLS or TLS ⇒ Una contraseña nunca se envía sin cifrado, elige STARTTLS o TLS
+Seeding goal reached, torrent deleted: {} ⇒ Objetivo de compartido alcanzado, torrent eliminado: {}

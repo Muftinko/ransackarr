@@ -2465,3 +2465,56 @@ async fn older_installation_keeps_its_languages() {
     let s = ransackarr::settings::Settings::load(&store).await.unwrap();
     assert_eq!((s.lang(), s.audio.clone(), s.min_seeders, s.welcomed), ("sk", vec!["sk".to_string(), "cs".into()], 3, true));
 }
+
+#[tokio::test]
+async fn auto_stop_seeding() {
+    use axum::{Json, Router, routing::{get as route, post as route_post}};
+    use std::sync::Mutex;
+    let store = Store::memory().await.unwrap();
+    let deleted: Arc<Mutex<Vec<String>>> = Default::default();
+    let log = deleted.clone();
+    let live: Arc<Mutex<Value>> = Arc::new(Mutex::new(json!([
+        {"hash": "h1", "name": "Film.One", "progress": 1.0, "state": "uploading", "size": 1000, "ratio": 1.25, "uploaded": 1250, "seeding_time": 3600, "save_path": "/downloads"},
+        {"hash": "h2", "name": "Film.Two", "progress": 1.0, "state": "uploading", "size": 1000, "ratio": 0.9, "uploaded": 900, "seeding_time": 3600, "save_path": "/downloads"},
+        {"hash": "h3", "name": "Film.Three", "progress": 1.0, "state": "uploading", "size": 1000, "ratio": 1.5, "uploaded": 1500, "seeding_time": 3600, "save_path": "/downloads"},
+    ])));
+    let list = live.clone();
+    let qbit = serve(Router::new()
+        .route("/api/v2/auth/login", route_post(|| async { ([("set-cookie", "SID=abc; HttpOnly")], "Ok.") }))
+        .route("/api/v2/torrents/info", route(move || { let l = list.clone(); async move { Json(l.lock().unwrap().clone()) } }))
+        .route("/api/v2/torrents/delete", route_post(move |b: String| async move { log.lock().unwrap().push(b); "" }))).await;
+    let a = app(&store, None);
+    let go = async |m: &str, p: &str, b: Value| send(a.clone(), "10.0.0.2", ask(m, p, b)).await;
+    assert_eq!(go("PUT", "/api/settings", json!({"seed_ratio": -1})).await.0, 400);
+    assert_eq!(go("PUT", "/api/settings", json!({"qbit_url": qbit, "qbit_auth": "password", "seed_ratio": 1.2, "seed_hours": 48})).await.0, 200);
+    sqlx::query("INSERT INTO movie (id, tmdb_id, title, monitored, path) VALUES (1, 1, 'One', 1, '/movies/One')").execute(&store.db).await.unwrap();
+    sqlx::query("INSERT INTO tracker (id, definition, name, url, settings, source, options) VALUES (9, 't', 'Priv', 'https://t.invalid', '{}', '', '{\"seed_hours\": 72}')").execute(&store.db).await.unwrap();
+    sqlx::query("INSERT INTO seeding (hash, name, movie_id, tracker) VALUES ('h1', 'Film.One', 1, NULL), ('h2', 'Film.Two', 1, NULL), ('h3', 'Film.Three', 1, 9)").execute(&store.db).await.unwrap();
+
+    // Queue reflects global ratio for h1/h2 and tracker-only hours (72h) for h3.
+    let (_, q) = go("GET", "/api/queue", Value::Null).await;
+    assert_eq!(q["seed_auto_stop"], false);
+    let by = |h: &str| q["seeding"].as_array().unwrap().iter().find(|x| x["hash"] == h).unwrap().clone();
+    assert_eq!((&by("h1")["goal_ratio"], &by("h1")["goal_hours"]), (&json!(1.2), &json!(48.0)));
+    assert_eq!((&by("h3")["goal_ratio"], &by("h3")["goal_hours"]), (&Value::Null, &json!(72.0)));
+
+    // With auto-stop off, import_done leaves h1 alone.
+    a.import_done().await.unwrap();
+    assert!(deleted.lock().unwrap().is_empty());
+
+    // Manual "stop finished" removes only h1 (h2 is at 0.9 < 1.2; h3 needs 72h on its tracker).
+    assert_eq!(go("DELETE", "/api/seeding", Value::Null).await, (200, json!({"removed": 1})));
+    assert_eq!(deleted.lock().unwrap().len(), 1);
+    assert!(deleted.lock().unwrap()[0].contains("h1"));
+    assert_eq!(store.seeding().await.unwrap().len(), 2);
+
+    // Turn auto-stop on and push h2 past 1.2 -> import_done removes h2 automatically, h3 stays.
+    assert_eq!(go("PUT", "/api/settings", json!({"seed_auto_stop": true})).await.0, 200);
+    live.lock().unwrap()[1]["ratio"] = json!(1.2);
+    a.import_done().await.unwrap();
+    assert_eq!(deleted.lock().unwrap().len(), 2);
+    assert!(deleted.lock().unwrap()[1].contains("h2"));
+    let left = store.seeding().await.unwrap();
+    assert_eq!(left.len(), 1);
+    assert_eq!(left[0].hash, "h3");
+}

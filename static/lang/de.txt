@@ -460,7 +460,6 @@ Newest release ⇒ Neueste Veröffentlichung
 No ⇒ Nein
 No change ⇒ Keine Änderung
 No collection is missing anything. ⇒ Keiner Sammlung fehlt etwas.
-no goal ⇒ kein Ziel
 no HDR ⇒ kein HDR
 no limit ⇒ kein Limit
 No match ⇒ Keine Übereinstimmung
@@ -994,6 +993,16 @@ To ⇒ An
 Create a webhook in the channel settings under Integrations. ⇒ Einen Webhook erstellst du in den Kanaleinstellungen unter Integrationen.
 E-mail ⇒ E-Mail
 Port ⇒ Port
+Stop finished ( ⇒ Fertige stoppen (
+These files are already in the library. Torrents that reach their seeding goal are stopped and deleted automatically. ⇒ Diese Dateien sind bereits in der Mediathek. Torrents, die ihr Seed-Ziel erreichen, werden automatisch gestoppt und gelöscht.
+Stop seeding after reaching the goal ⇒ Seeden nach Erreichen des Ziels stoppen
+Deletes the torrent and its downloaded files once the ratio or time is reached. The library stays. ⇒ Löscht den Torrent und seine geladenen Dateien, sobald Verhältnis oder Zeit erreicht sind. Die Mediathek bleibt.
+Target seed ratio (0 = no goal) ⇒ Ziel-Verhältnis beim Seeden (0 = kein Ziel)
+Or seed for hours (0 = no goal) ⇒ Oder Stunden seeden (0 = kein Ziel)
+Applies to trackers without their own seeding goal. Meeting either ratio or hours is enough. ⇒ Gilt für Tracker ohne eigenes Seed-Ziel. Verhältnis oder Stunden zu erreichen genügt.
+Really stop finished? ⇒ Fertige wirklich stoppen?
+Finished torrents deleted ⇒ Fertige Torrents gelöscht
+
 [server]
 Someone is watching it right now, try again when they finish ⇒ Jemand sieht es gerade an, versuche es danach noch einmal
 Saving waits until someone finishes watching: {} ⇒ Das Speichern wartet, bis jemand fertig geschaut hat: {}
@@ -1614,3 +1623,4 @@ The ntfy address must contain the topic too, for example https://ntfy.sh/my-topi
 Unknown encryption of e-mail ⇒ Unbekannte Verschlüsselung der E-Mail
 The mail server address is not valid, enter only its name without http:// ⇒ Die Adresse des Mailservers ist ungültig, gib nur seinen Namen ohne http:// ein
 A password is never sent without encryption, choose STARTTLS or TLS ⇒ Ein Passwort wird nie unverschlüsselt gesendet, wähle STARTTLS oder TLS
+Seeding goal reached, torrent deleted: {} ⇒ Seed-Ziel erreicht, Torrent gelöscht: {}

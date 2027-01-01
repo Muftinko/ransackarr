@@ -208,6 +208,7 @@
     }
     if (b?.dataset.block) act(send('POST', 'block/' + b.dataset.block), () => 'Release blocked');
     if (b?.dataset.retry) act(send('PUT', 'queue/' + b.dataset.retry), () => 'It will retry within a minute');
+    if (on('stopdone')) twice('Really stop finished?', 'DELETE', 'seeding', undefined, 'Finished torrents deleted');
     if (b?.dataset.stop) {
       // A second click confirms.
       if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Really delete?'; }

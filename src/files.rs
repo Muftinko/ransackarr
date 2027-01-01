@@ -228,6 +228,23 @@ struct Done {
     unknown: Vec<String>,
 }
 
+/// Effective seeding goal: tracker settings override the global default so private tracker rules stay intact.
+pub(crate) fn seed_goal(s: &Settings, x: &crate::store::Seeding) -> (Option<f64>, Option<f64>) {
+    if x.goal_ratio.is_some() || x.goal_hours.is_some() {
+        (x.goal_ratio.filter(|&r| r > 0.0), x.goal_hours.filter(|&h| h > 0.0))
+    } else {
+        ((s.seed_ratio > 0.0).then_some(s.seed_ratio), (s.seed_hours > 0.0).then_some(s.seed_hours))
+    }
+}
+
+/// Whether a finished, healthy seeding torrent has reached its ratio or time goal.
+pub(crate) fn seed_done(item: &Item, ratio: Option<f64>, hours: Option<f64>) -> bool {
+    if item.progress < 1.0 || ["error", "missingFiles", "checking", "moving"].iter().any(|w| item.state.starts_with(w)) {
+        return false;
+    }
+    ratio.is_some_and(|r| item.ratio >= r) || hours.is_some_and(|h| item.seeding_time as f64 >= h * 3600.0)
+}
+
 impl App {
     /// Goes through finished torrents and stores them in the library. Returns the number of moved videos.
     pub async fn import_done(&self) -> Result<usize> {
@@ -309,7 +326,7 @@ impl App {
         Ok(total)
     }
 
-    /// Forgets seeded torrents that somebody deleted right in qBittorrent. Files in the library do not change.
+    /// Forgets seeded torrents deleted right in the client, and optionally stops those that reached their goal.
     async fn forget_seeds(&self, s: &Settings) -> Result<()> {
         let seeds = self.store.seeding().await?;
         if seeds.is_empty() {
@@ -318,12 +335,54 @@ impl App {
         let client = self.qbit(s).await?;
         let live = client.list(&s.qbit_category).await?;
         for x in seeds {
-            let missing = !live.iter().any(|i| i.hash.eq_ignore_ascii_case(&x.hash));
-            if self.store.seed_absent(&x.hash, missing).await? && !client.exists(&x.hash).await? {
+            let item = live.iter().find(|i| i.hash.eq_ignore_ascii_case(&x.hash));
+            if self.store.seed_absent(&x.hash, item.is_none()).await? && !client.exists(&x.hash).await? {
                 self.store.drop_seeding(&x.hash).await?;
+                continue;
+            }
+            if s.seed_auto_stop && let Some(item) = item {
+                let (gr, gh) = seed_goal(s, &x);
+                if seed_done(item, gr, gh) {
+                    match client.delete(&x.hash).await {
+                        Ok(()) => {
+                            if let Some((kind, id)) = x.movie_id.map(|m| (Kind::Movie, m)).or(x.series_id.map(|i| (Kind::Series, i))) {
+                                self.removed(kind, id, x.season, &x.name).await?;
+                            }
+                            self.store.drop_seeding(&x.hash).await?;
+                            self.store.say(Level::Info, "Downloads", format!("Seeding goal reached, torrent deleted: {}", x.name)).await;
+                        }
+                        Err(e) => self.store.trouble("Downloads", &e).await,
+                    }
+                }
             }
         }
         Ok(())
+    }
+
+    /// Stops and deletes every seeded torrent whose goal has been reached. Returns how many were removed.
+    pub async fn stop_done_seeding(&self) -> Result<usize> {
+        let s = Settings::load(&self.store).await?;
+        let seeds = self.store.seeding().await?;
+        if seeds.is_empty() || s.qbit_url.is_empty() {
+            return Ok(0);
+        }
+        let client = self.qbit(&s).await?;
+        let live = client.list(&s.qbit_category).await?;
+        let mut count = 0;
+        for x in seeds {
+            let Some(item) = live.iter().find(|i| i.hash.eq_ignore_ascii_case(&x.hash)) else { continue };
+            let (gr, gh) = seed_goal(&s, &x);
+            if !seed_done(item, gr, gh) {
+                continue;
+            }
+            client.delete(&x.hash).await.context("The torrent could not be deleted")?;
+            if let Some((kind, id)) = x.movie_id.map(|m| (Kind::Movie, m)).or(x.series_id.map(|i| (Kind::Series, i))) {
+                self.removed(kind, id, x.season, &x.name).await?;
+            }
+            self.store.drop_seeding(&x.hash).await?;
+            count += 1;
+        }
+        Ok(count)
     }
 
     /// Deleting a torrent belongs to the history, so that it is clear who removed it.
@@ -492,6 +551,32 @@ mod tests {
             assert!(inside(root, bad).is_err(), "{bad}");
         }
         assert_eq!(inside(root, "a/b.mkv").unwrap(), Path::new("/x/a/b.mkv"));
+    }
+
+    #[test]
+    fn seeding_goals() {
+        let mut s = Settings::default();
+        let seed = |gr, gh| crate::store::Seeding { hash: "a".into(), name: "n".into(), movie_id: Some(1), series_id: None, title: None, season: None, goal_ratio: gr, goal_hours: gh };
+        assert_eq!(seed_goal(&s, &seed(None, None)), (None, None));
+        s.seed_ratio = 1.2;
+        s.seed_hours = 48.0;
+        assert_eq!(seed_goal(&s, &seed(None, None)), (Some(1.2), Some(48.0)));
+        // A tracker's own goal overrides the global one completely, so hit-and-run rules are not cut short.
+        assert_eq!(seed_goal(&s, &seed(None, Some(72.0))), (None, Some(72.0)));
+        assert_eq!(seed_goal(&s, &seed(Some(2.0), None)), (Some(2.0), None));
+
+        let mut item = Item { hash: "a".into(), name: "n".into(), progress: 1.0, state: "uploading".into(), eta: 0, dlspeed: 0, size: 100, ratio: 1.1, uploaded: 110, seeding_time: 10 * 3600, save_path: String::new() };
+        assert!(!seed_done(&item, Some(1.2), Some(24.0)));
+        item.ratio = 1.2;
+        assert!(seed_done(&item, Some(1.2), Some(24.0)));
+        item.ratio = 0.5;
+        item.seeding_time = 24 * 3600;
+        assert!(seed_done(&item, Some(1.2), Some(24.0)));
+        item.state = "checkingUP".into();
+        assert!(!seed_done(&item, Some(1.2), Some(24.0)));
+        item.state = "uploading".into();
+        item.progress = 0.99;
+        assert!(!seed_done(&item, Some(1.2), Some(24.0)));
     }
 
     #[test]

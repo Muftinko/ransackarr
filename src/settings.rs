@@ -91,6 +91,12 @@ pub struct Settings {
     pub trash_days: i64,
     /// The default choice: let the torrent seed, or delete it with its files after storing.
     pub seed: bool,
+    /// Automatically delete seeding torrents once they reach their ratio or time goal.
+    pub seed_auto_stop: bool,
+    /// Default target ratio for seeding (0 means no goal). Overridden by tracker settings.
+    pub seed_ratio: f64,
+    /// Default target seeding duration in hours (0 means no goal). Overridden by tracker settings.
+    pub seed_hours: f64,
     pub plex_url: String,
     pub plex_token: String,
     /// The server name from signing in with a Plex account.
@@ -176,6 +182,9 @@ impl Default for Settings {
             episode_pattern: names::EPISODE.into(),
             trash_days: 30,
             seed: true,
+            seed_auto_stop: false,
+            seed_ratio: 0.0,
+            seed_hours: 0.0,
             plex_url: String::new(),
             plex_token: String::new(),
             plex_name: String::new(),
@@ -266,7 +275,10 @@ impl Settings {
         if new.audio.is_empty() || !new.audio.iter().all(|a| crate::parser::LANGUAGES.iter().any(|l| l.0 == a)) {
             bail!("Choose at least one known audio language");
         }
-        if new.min_seeders < 0 || !(1..=120).contains(&new.idle_months) || !(0..=3650).contains(&new.trash_days) || new.max_movie_gb < 0.0 || new.max_episode_gb < 0.0 || !(0.0..=100_000.0).contains(&new.min_free_gb) {
+        if new.min_seeders < 0 || !(1..=120).contains(&new.idle_months) || !(0..=3650).contains(&new.trash_days) || new.max_movie_gb < 0.0 || new.max_episode_gb < 0.0 || !(0.0..=100_000.0).contains(&new.min_free_gb)
+            || !new.seed_ratio.is_finite() || !(0.0..=1000.0).contains(&new.seed_ratio)
+            || !new.seed_hours.is_finite() || !(0.0..=87_600.0).contains(&new.seed_hours)
+        {
             bail!("The value must not be negative or too large");
         }
         if !(0.0..=720.0).contains(&new.delay_hours) {

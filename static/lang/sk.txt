@@ -460,7 +460,6 @@ Newest release ⇒ Najnovšie vydané
 No ⇒ Nie
 No change ⇒ Bez zmeny
 No collection is missing anything. ⇒ Žiadnej kolekcii nič nechýba.
-no goal ⇒ bez cieľa
 no HDR ⇒ bez HDR
 no limit ⇒ bez limitu
 No match ⇒ Bez zhody
@@ -994,6 +993,16 @@ To ⇒ Komu
 Create a webhook in the channel settings under Integrations. ⇒ Webhook vytvoríš v nastaveniach kanála v časti Integrácie.
 E-mail ⇒ E-mail
 Port ⇒ Port
+Stop finished ( ⇒ Zastaviť splnené (
+These files are already in the library. Torrents that reach their seeding goal are stopped and deleted automatically. ⇒ Tieto súbory už sú v knižnici. Torrenty, ktoré splnia cieľ seedovania, sa automaticky zastavia a zmažú.
+Stop seeding after reaching the goal ⇒ Zastaviť seedovanie po splnení cieľa
+Deletes the torrent and its downloaded files once the ratio or time is reached. The library stays. ⇒ Po dosiahnutí pomeru alebo času zmaže torrent aj jeho stiahnuté súbory. Knižnica ostane.
+Target seed ratio (0 = no goal) ⇒ Cieľový pomer seedovania (0 = bez cieľa)
+Or seed for hours (0 = no goal) ⇒ Alebo seedovať hodín (0 = bez cieľa)
+Applies to trackers without their own seeding goal. Meeting either ratio or hours is enough. ⇒ Platí pre trackery bez vlastného cieľa seedovania. Stačí splniť pomer alebo hodiny.
+Really stop finished? ⇒ Naozaj zastaviť splnené?
+Finished torrents deleted ⇒ Splnené torrenty zmazané
+
 [server]
 Someone is watching it right now, try again when they finish ⇒ Niekto to práve pozerá, skús to znova, keď dopozerá
 Saving waits until someone finishes watching: {} ⇒ Uloženie čaká, kým niekto dopozerá: {}
@@ -1614,3 +1623,4 @@ The ntfy address must contain the topic too, for example https://ntfy.sh/my-topi
 Unknown encryption of e-mail ⇒ Neznáme šifrovanie e-mailu
 The mail server address is not valid, enter only its name without http:// ⇒ Adresa poštového servera nie je platná, zadaj len jeho názov bez http://
 A password is never sent without encryption, choose STARTTLS or TLS ⇒ Heslo sa nikdy neposiela bez šifrovania, vyber STARTTLS alebo TLS
+Seeding goal reached, torrent deleted: {} ⇒ Cieľ seedovania splnený, torrent zmazaný: {}

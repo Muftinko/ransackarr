@@ -133,7 +133,11 @@ pub(super) async fn queue(State(app): State<App>) -> Api {
         Ok(l) => (l, None),
         Err(e) => (vec![], Some(e.to_string())),
     };
-    Ok(Json(json!({"configured": !s.qbit_url.is_empty(), "problem": problem, "downloads": known, "waiting": app.store.waiting(false).await?, "seeding": app.store.seeding().await?, "live": live})).into_response())
+    let seeding: Vec<_> = app.store.seeding().await?.into_iter().map(|mut x| {
+        (x.goal_ratio, x.goal_hours) = crate::files::seed_goal(&s, &x);
+        x
+    }).collect();
+    Ok(Json(json!({"configured": !s.qbit_url.is_empty(), "problem": problem, "downloads": known, "waiting": app.store.waiting(false).await?, "seeding": seeding, "seed_auto_stop": s.seed_auto_stop, "live": live})).into_response())
 }
 
 /// Forgets a download. The torrent and the files stay where they are.
@@ -155,4 +159,8 @@ pub(super) async fn other(State(app): State<App>, Path(hash): Path<String>) -> A
 /// Stops seeding and deletes the torrent together with the downloaded files. The library stays.
 pub(super) async fn stop_seeding(State(app): State<App>, Path(hash): Path<String>) -> Api {
     Ok(app.stop_seeding(&hash).await.map_or_else(failed, |()| StatusCode::NO_CONTENT.into_response()))
+}
+
+pub(super) async fn stop_done_seeding(State(app): State<App>) -> Api {
+    Ok(app.stop_done_seeding().await.map_or_else(failed, |n| Json(json!({"removed": n})).into_response()))
 }

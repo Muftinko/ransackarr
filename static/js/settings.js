@@ -36,10 +36,11 @@
     drawAccount();
   };
 
-  // The seeding goal from the tracker settings. Meeting one is enough.
+  // The seeding goal from the tracker or global settings. Meeting one is enough.
+  const goalDone = (x, t) => (x.goal_ratio != null && t.ratio >= x.goal_ratio) || (x.goal_hours != null && t.seeding_time >= x.goal_hours * 3600);
   const goal = (x, t) => {
     if (x.goal_ratio == null && x.goal_hours == null) return '';
-    const done = (x.goal_ratio != null && t.ratio >= x.goal_ratio) || (x.goal_hours != null && t.seeding_time >= x.goal_hours * 3600);
+    const done = goalDone(x, t);
     const want = [x.goal_ratio != null && 'ratio ' + x.goal_ratio.toLocaleString('en-GB'), x.goal_hours != null && x.goal_hours.toLocaleString('en-GB') + ' h'].filter(Boolean).join(' or ');
     return h`<div class="small ${done ? 'yes' : 'sub'}">${done ? 'Goal reached, you can stop' : 'Goal: ' + want}</div>`;
   };
@@ -155,7 +156,7 @@
     const num = (k, text, hint, more = '') => h`<label class="field">${text}<input type="number" min="0" step="any" data-opt="${k}" value="${o[k]}" placeholder="${hint}"${new Html(more)}></label>`;
     return h`<details class="other wide"><summary><span>Advanced settings</span></summary><div class="fields">
       <fieldset class="wide"><legend>When to use the tracker</legend>${check('rss', 'Latest releases (RSS)')}${check('auto', 'Search for missing titles automatically')}${check('manual', 'Manual search')}</fieldset>
-      ${num('priority', 'Priority, 1 is the highest', '25', ' max="50"')}${num('min_seeders', 'Minimum seeders', 'from settings')}${num('searches_per_day', 'Searches per 24 hours', 'no limit')}${num('grabs_per_day', 'Downloads per 24 hours', 'no limit')}${num('timeout', 'Wait for an answer (seconds)', '45', ' max="180"')}${num('seed_ratio', 'Seed to ratio', 'no goal')}${num('seed_hours', 'Or seed for hours', 'no goal')}
+      ${num('priority', 'Priority, 1 is the highest', '25', ' max="50"')}${num('min_seeders', 'Minimum seeders', 'from settings')}${num('searches_per_day', 'Searches per 24 hours', 'no limit')}${num('grabs_per_day', 'Downloads per 24 hours', 'no limit')}${num('timeout', 'Wait for an answer (seconds)', '45', ' max="180"')}${num('seed_ratio', 'Seed to ratio', 'from settings')}${num('seed_hours', 'Or seed for hours', 'from settings')}
       <div class="wide">${check('magnet', 'Prefer a magnet over the torrent file')} ${check('proxy', 'Connect through the proxy from settings')}</div>
       ${f.categories.length > 1 && h`<fieldset class="wide"><legend>Categories, none selected means all</legend><div class="cats">${f.categories.map(([id, text]) => h`<label class="check"><input type="checkbox" data-cat="${id}"${chosen.includes(id) && new Html(' checked')}>${text}</label>`)}</div></fieldset>`}</div></details>`;
   };
