@@ -4,7 +4,7 @@ One app for movies and series in place of Prowlarr, Radarr and Sonarr. It search
 
 ![Overview](docs/screenshots/overview.jpg)
 
-> **This project is vibe coded.** The code, tests, translations and this text were written by an AI, Anthropic's Claude, in Claude Code. MJMProject decides what the app should do, gives the instructions and tries it out on a home server, but does not write the code or review it line by line. There are automated tests and the AI has gone through the code looking for security problems, but no independent person has audited it. Keep backups and think twice before opening it to the internet.
+> **This project is vibe coded.** The code, tests, translations and this text were written by AI — Anthropic's Claude (Claude Code) and Google's Antigravity. MJMProject decides what the app should do, gives the instructions and tries it out on a home server, but does not write the code or review it line by line. There are automated tests and the AI has gone through the code looking for security problems, but no independent person has audited it. Keep backups and think twice before opening it to the internet.
 
 - **Trackers built in.** Uses the same tracker definitions as Prowlarr, plus any Torznab address. Prowlarr itself can be connected too.
 - **Movies and series together,** with your choice of audio languages, quality profiles, scoring rules, upgrades, import lists, a calendar and a trash for everything that gets replaced.
