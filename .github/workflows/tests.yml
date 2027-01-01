@@ -31,3 +31,30 @@ jobs:
           persist-credentials: false
       - run: docker build -t ransackarr:check .
       - run: sh .github/check-image.sh ransackarr:check
+  # Every change of the dev branch that passes becomes mjmproject/ransackarr:dev. Releases and "latest" are not touched.
+  dev:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
+    needs: [tests, image]
+    runs-on: ubuntu-latest
+    concurrency:
+      group: dev-image
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Version with the commit
+        run: |
+          V=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
+          N="$V-dev.g$(echo "$GITHUB_SHA" | cut -c1-7)"
+          sed -i "0,/^version = \"$V\"/s//version = \"$N\"/" Cargo.toml
+          sed -i "/^name = \"ransackarr\"$/{n;s/\"$V\"/\"$N\"/}" Cargo.lock
+          test "$(git diff --numstat | cut -f1 | tr -d '\n')" = 11
+          echo "$N"
+      - run: docker build -t mjmproject/ransackarr:dev .
+      - run: sh .github/check-image.sh mjmproject/ransackarr:dev
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          username: mjmproject
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - run: docker push mjmproject/ransackarr:dev

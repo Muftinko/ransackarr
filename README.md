@@ -132,6 +132,8 @@ Once a day Ransackarr asks GitHub whether a new version is out and tells you. It
 
 Pull the new image and recreate the container. Before the first start of a new version the database is backed up to `config/backups`. Backups are also made daily and can be restored in Settings, Backups. They contain your tracker sign-ins, so keep them private.
 
+The image tag `dev` is a test build of the `dev` branch for x86-64. It can be broken at any time and its database does not work with an older release, so use `latest` for your library.
+
 ## Build from source
 
 ```
