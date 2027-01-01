@@ -117,7 +117,7 @@
       const idle = allIdle.filter((x) => tab === 'all' || (tab === 'never' ? !x.count : x.kind === tab));
       return h`<div class="pad page"><h1>Clean up</h1><p class="sub">Titles and old seasons nobody has watched or downloaded for a long time, the largest first. Nothing is deleted by itself.</p>
       <section class="card"><label class="field">Not watched for<select data-idle>${choices({ 1: '1 month', 3: '3 months', 6: '6 months', 12: '1 year', 24: '2 years', ...(![1, 3, 6, 12, 24].includes(c.months) && { [c.months]: `months: ${c.months}` }) }, String(c.months))}</select></label>${c.since && h`<p class="small sub">The watching history begins on ${day(c.since * 1000)}.</p><p class="small sub">What was watched before is not known.</p>`}</section>
-      ${allIdle.length > 0 && seg('cleanup', { all: 'All', movie: 'Movies', series: 'Series', never: 'Never watched' }, tab)}
+      ${allIdle.length > 0 && seg('cleanup', { all: 'All', movie: 'Movies', series: 'Series', never: 'Unwatched' }, tab)}
       <section class="card">${idle.length ? h`<h2>${`Titles: ${idle.length}, total ${gb(idle.reduce((a, x) => a + x.size, 0)) || 'less than 0.1 GB'}`}</h2>${idle.map(row)}` : h`<p class="sub">Nothing to clean up. You can choose a shorter time.</p>`}</section>
       ${kept.length > 0 && h`<section class="card"><details data-keep="kept"><summary><span>Titles you keep</span><span class="sub small">${kept.length}</span></summary>${kept.map(row)}</details></section>`}</div>`;
     },

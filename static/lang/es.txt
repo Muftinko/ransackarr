@@ -1011,7 +1011,7 @@ max episode ⇒ episodio máx.
 episode without a size limit ⇒ episodio sin límite de tamaño
 
 Titles and old seasons nobody has watched or downloaded for a long time, the largest first. Nothing is deleted by itself. ⇒ Títulos y temporadas antiguas que nadie ha visto ni descargado en mucho tiempo, los más grandes primero. Nada se borra solo.
-Never watched ⇒ Nunca vistos
+Unwatched ⇒ No vistos
 
 Last watched ⇒ Vistos recientemente
 Includes image subtitles, may cause conversion ⇒ Incluye subtítulos de imagen, puede causar conversión

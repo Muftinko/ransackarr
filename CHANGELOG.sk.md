@@ -1,5 +1,14 @@
 # Zmeny
 
+## 1.3.0 (2027-01-01)
+- Automatické ukončenie seedovania: v Nastaveniach, Knižnica si môžeš nastaviť predvolený cieľový pomer (napr. 1,2) alebo hodiny a voliteľne nechať Ransackarr hotové torrenty automaticky zastaviť a zmazať. Vlastné ciele na trackeroch majú naďalej prednosť. Na stránke Sťahovanie pribudlo aj tlačidlo Zastaviť splnené.
+- Profily kvality môžu mať vlastný limit veľkosti filmu a epizódy v GB namiesto všeobecného nastavenia (0 znamená bez limitu pre daný profil).
+- Upratanie teraz pri rozpozeraných seriáloch navrhuje aj jednotlivé staré nepozerané série s vlastným Ponechať a Vymazať, plus filtre Filmy, Seriály a Nepozerané.
+- Podpora viac-sériových balíkov (napr. S01-S03) a tlačidlo Interaktívne vyhľadávanie pri celom seriáli.
+- Filmy a seriály sa dajú zoradiť podľa posledného pozerania (Naposledy pozreté).
+- V Štatistikách pribudlo pri prekódovávaných filmoch tlačidlo Iné verzie a detail súboru upozorňuje na obrazové titulky (PGS, VOBSUB, DVB), ktoré môžu vyvolať konverziu.
+- Opravené pridávanie chýbajúcich filmov v kolekciách.
+
 ## 1.2.6 (2026-12-30)
 - Mriežka plagátov sa znova zobrazuje správne, pokazila ju verzia 1.2.5.
 

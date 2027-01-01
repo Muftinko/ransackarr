@@ -1,5 +1,14 @@
 # Changes
 
+## 1.3.0 (2027-01-01)
+- Automatic seeding stop: set a default target ratio or seeding hours in Settings, Library, and optionally let Ransackarr stop and delete finished torrents once their goal is reached. Tracker-specific goals still take precedence. You can also stop all finished torrents at once on Downloads.
+- Quality profiles can now set their own maximum movie and episode size in GB, overriding the general limit (0 removes the limit for that profile).
+- Clean up now suggests individual old unwatched seasons of active series too, with Keep and Delete per season, plus filters by Movies, Series and Unwatched.
+- Multi-season packs (such as S01-S03) are now supported, and series have an Interactive search button for searching the whole show at once.
+- Movies and series can be sorted by Last watched.
+- Statistics now have a direct Other versions button on converted movies, and file details warn when a video contains image subtitles (PGS, VOBSUB, DVB) that may cause conversion.
+- Fixed adding missing movies from a collection.
+
 ## 1.2.6 (2026-12-30)
 - The grid of posters is displayed correctly again, 1.2.5 broke it.
 

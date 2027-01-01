@@ -1011,7 +1011,7 @@ max episode ⇒ max. epizóda
 episode without a size limit ⇒ epizóda bez limitu veľkosti
 
 Titles and old seasons nobody has watched or downloaded for a long time, the largest first. Nothing is deleted by itself. ⇒ Tituly a staré série, ktoré nikto dlho nepozeral ani nesťahoval, najväčšie navrchu. Nič sa nemaže samo.
-Never watched ⇒ Nikdy nepozreté
+Unwatched ⇒ Nepozerané
 
 Last watched ⇒ Naposledy pozreté
 Includes image subtitles, may cause conversion ⇒ Obsahuje obrazové titulky, môže spôsobiť konverziu
